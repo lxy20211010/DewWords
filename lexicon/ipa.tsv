@@ -1,0 +1,205 @@
+# 美式宽式 IPA。按完整词形匹配，- 为排除。< 限制左邻词，> 限制右邻词。
+# 常用词采用独立朗读的强式。保留缩写和词尾。
+i	aɪ
+a	eɪ
+an	æn
+the	ðiː
+to	tuː
+it	ɪt
+in	ɪn
+i'm	aɪm
+it's	ɪts
+this	ðɪs
+is	ɪz
+for	fɔːr
+that	ðæt
+and	ænd
+be	biː
+on	ɑːn
+just	dʒʌst
+if	ɪf
+don't	doʊnt
+with	wɪð
+your|you're	jʊr
+good	ɡʊd
+was	wʌz
+what	wʌt
+can	kæn
+are	ɑːr
+really	ˈriːəli
+get	ɡɛt
+today	təˈdeɪ
+been	bɪn
+going	ˈɡoʊɪŋ
+want	wɑːnt
+when	wɛn
+as	æz
+nice	naɪs
+lot	lɑːt
+or	ɔːr
+always	ˈɔːlweɪz
+new	nuː
+did	dɪd
+will	wɪl
+our	aʊr
+around	əˈraʊnd
+her	hɝ
+sometimes	ˈsʌmtaɪmz
+into	ˈɪntuː
+has	hæz
+them	ðɛm
+isn't	ˈɪzənt
+why	waɪ
+than	ðæn
+friends	frɛndz
+us	ʌs
+interesting	ˈɪntrəstɪŋ
+what's	wʌts
+we're	wɪr
+last	læst
+again	əˈɡɛn
+different	ˈdɪfərənt
+didn't	ˈdɪdənt
+actually	ˈæktʃuəli
+tomorrow	təˈmɑːroʊ
+him	hɪm
+while	waɪl
+every	ˈɛvri
+doesn't	ˈdʌzənt
+tonight	təˈnaɪt
+fall	fɔːl
+probably	ˈprɑːbəbli
+remember	rɪˈmɛmbɚ
+before	bɪˈfɔːr
+most	moʊst
+getting	ˈɡɛtɪŋ
+am	æm
+already	ɔːlˈrɛdi
+aren't	ɑːrnt
+his	hɪz
+years	jɪrz
+hello	həˈloʊ
+spring	sprɪŋ
+you'd	juːd
+anyone	ˈɛniwʌn
+where	wɛr
+business	ˈbɪznəs
+family	ˈfæməli
+community	kəˈmjuːnəti
+often	ˈɔːfən
+outside	aʊtˈsaɪd
+trying	ˈtraɪɪŋ
+forget	fɚˈɡɛt
+yourself	jɚˈsɛlf
+enjoy	ɪnˈdʒɔɪ
+knew	nuː
+secret	ˈsiːkrət
+enough	ɪˈnʌf
+fine	faɪn
+next	nɛkst
+we'll	wiːl
+without	wɪˈðaʊt
+during	ˈdʊrɪŋ
+wasn't	ˈwʌzənt
+relax	rɪˈlæks
+usually	ˈjuːʒuəli
+favorite	ˈfeɪvərɪt
+gets	ɡɛts
+sounds	saʊndz
+excited	ɪkˈsaɪtɪd
+haven't	ˈhævənt
+humans	ˈhjuːmənz
+hands	hændz
+enjoying	ɪnˈdʒɔɪɪŋ
+interested	ˈɪntrəstɪd
+it'll	ˈɪtəl
+says	sɛz
+because	bɪˈkʌz
+yesterday	ˈjɛstɚdeɪ
+# 农场、菜单、商品和委托
+ok|okay	oʊˈkeɪ
+inventories	ˈɪnvənˌtɔːriz
+scarecrows	ˈskɛrˌkroʊz
+potato	pəˈteɪtoʊ
+potatoes	pəˈteɪtoʊz
+tomato	təˈmeɪtoʊ
+tomatoes	təˈmeɪtoʊz
+mushroom	ˈmʌʃruːm
+mushrooms	ˈmʌʃruːmz
+village	ˈvɪlɪdʒ
+museum	mjuːˈziːəm
+mineral	ˈmɪnərəl
+minerals	ˈmɪnərəlz
+inventory	ˈɪnvənˌtɔːri
+scarecrow	ˈskɛrˌkroʊ
+iridium	ɪˈrɪdiəm
+artichoke	ˈɑːrtɪtʃoʊk
+pumpkin	ˈpʌmpkɪn
+pumpkins	ˈpʌmpkɪnz
+parsnip	ˈpɑːrsnɪp
+parsnips	ˈpɑːrsnɪps
+current	ˈkɝənt
+current funds	ˈkɝənt fʌndz
+total earnings	ˈtoʊtəl ˈɝnɪŋz
+quail egg	kweɪl ɛɡ
+quail eggs	kweɪl ɛɡz
+quail's egg	kweɪlz ɛɡ
+quail's eggs	kweɪlz ɛɡz
+watering can	ˈwɔːtərɪŋ kæn
+fishing rod	ˈfɪʃɪŋ rɑːd
+water source	ˈwɔːtɚ sɔːrs
+copper ore	ˈkɑːpɚ ɔːr
+iridium ore	ɪˈrɪdiəm ɔːr
+iridium bar	ɪˈrɪdiəm bɑːr
+prismatic shard	prɪzˈmætɪk ʃɑːrd
+prismatic	prɪzˈmætɪk
+project	ˈprɑːdʒɛkt	<	my|latest|new|our|the|this|a
+pickaxe	ˈpɪkˌæks
+slimes	slaɪmz
+festival	ˈfɛstəvəl
+forest	ˈfɔːrəst
+reading	ˈriːdɪŋ
+# 常用表达按整条标注，不机械拼接各词。
+drop off	drɑːp ɔːf
+drop it off	drɑːp ɪt ɔːf
+drop them off	drɑːp ðəm ɔːf
+pick up	pɪk ʌp
+pick it up	pɪk ɪt ʌp
+pick them up	pɪk ðəm ʌp
+a bit	ə bɪt
+a little	ə ˈlɪtəl
+a lot of	ə lɑːt əv
+what kind of	wʌt kaɪnd əv
+kind of	kaɪnd əv
+good morning	ɡʊd ˈmɔːrnɪŋ
+thank you	θæŋk juː
+of course	əv kɔːrs
+how are you	haʊ ɑːr juː
+i'd like to	aɪd laɪk tə
+would you mind	wʊd juː maɪnd
+i wonder if	aɪ ˈwʌndɚ ɪf
+looking for	ˈlʊkɪŋ fɔːr
+could use	kʊd juːz
+get used to	ɡɛt juːst tə
+# 只在有明确线索时显示。独立的 read、bass 等不默认取第一种读音。
+read	riːd	<	to|can|could|will|would|should|might|must|please|did|don't|doesn't|didn't|i'll|you'll
+read	rɛd	<	has|had|have|i've|you've|we've|they've|haven't|hasn't|hadn't
+bass	bæs	<	largemouth|smallmouth|sea|striped
+bass	beɪs	>	guitar|player|drum|line|clef
+wind	wɪnd	<	the|strong|cold|north|south|east|west
+wind	waɪnd	>	up|down
+live	lɪv	>	in|here|there|alone
+live	laɪv	>	music|concert|show|bait
+lead	lɛd	>	bar|pipe|ore|weight|rod
+lead	liːd	>	the|me|you|us|them
+record	ˈrɛkɚd	<	a|the|new|my|your|world|personal
+record	rɪˈkɔːrd	<	to|please|will|can|should
+use	juːz	<	to|please|can|may|should|could|will|don't
+use	juːz	>	it|this|that|your|the|in|them
+use	juːs	<	good|no|any
+close	kloʊz	>	the|your|it
+close	kloʊs	>	friend|friends
+used to	juːst tə	<	i|he|she|we|they|you
+house	haʊs	<	the|my|our|this|a|that|your|her|his|their
+# 明确存在词义、读音或专名风险的项目不自动填充。
+blessed|cursed|row|qi|sows|leads|leading|winding|wounds|doves|used|wound|tears|bow|tear|does|sow|basses	-

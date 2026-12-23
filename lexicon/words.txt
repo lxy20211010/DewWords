@@ -1,0 +1,23 @@
+# Exact spellings only. Do not transfer these senses to a different part of speech.
+adj.|perfect=完美的，正合适的 favorite=最喜欢的 excited=兴奋的，激动的 sweet=甜的，贴心的 safe=安全的，平安的 bored=感到无聊的 boring=令人无聊的 easier=更容易的 hungry=饥饿的，想吃东西的 extra=额外的，多出来的
+adj.|productive=有成效的，高产的 shy=害羞的，腼腆的 surprised=感到惊讶的 medical=医疗的，医学的 mad=生气的，疯狂的 impressed=印象深刻的，佩服的 tough=艰难的，坚强的 hopeful=抱有希望的 sick=生病的，恶心的 disgusting=令人恶心的
+adj.|haunted=闹鬼的，阴魂不散的 free=自由的，空闲的，免费的 depressing=令人沮丧的 delicate=娇嫩的，脆弱的，微妙的 sunburnt=晒伤的，晒红的 exhausted=筋疲力尽的 awful=糟糕的，可怕的 normal=正常的，平常的 cooler=更凉爽的，更酷的 cool=凉爽的，很酷的
+adj.|raw=生的，未经加工的 solid=坚固的，可靠的 rewarding=有收获的，值得的 younger=更年轻的 modern=现代的，新式的 natural=自然的，天生的 interested=感兴趣的 finest=最好的，最优质的 haywire=失控的，乱套的
+n.|guy=小伙子，家伙 guys=大伙儿，你们几个 festival=节日，庆典 clinic=诊所 stuff=东西，事情 soup=汤 children=孩子们 child=孩子，小孩 desert=沙漠 evening=傍晚，晚上
+n.|mess=一团糟，乱摊子 band=乐队，带子 dishes=菜肴，餐具 breeze=微风 present=礼物，现在 tan=晒出的古铜肤色，褐色 trailer=拖车房，拖车 ingredients=食材，原料 aerobics=有氧健身操 angler=钓鱼人，垂钓者
+n.|items=物品，项目 company=陪伴，公司 bicep=肱二头肌 curls=弯举，卷发 abs=腹肌 snowgoon=怪模怪样的雪人 mega-mall=大型购物中心 floaties=游泳用的充气浮具 sec=一秒，一会儿
+v.|trying=在努力，在尝试 beat=击败，打，跳动 save=节省，积攒，挽救 matter=要紧，有关系 noticed=注意到了，发觉了 finished=完成了，做完了 flying=飞行，飞着 pass=经过，传递，过去 hold=拿着，容纳，举行 cut=切，砍，割
+v.|pay=付钱，支付 paid=付了，支付了 appreciate=欣赏，感激 lost=弄丢了，迷路了，输了 watching=观看，观察
+v./n.|watch=看，留意，手表 drink=喝，饮料 set=放置，设定，一套 order=点单，订购，秩序 treat=对待，款待，乐事 fly=飞，苍蝇 produce=生产，农产品
+adj./v.|open=开着的，营业，打开 close=亲近的，近的，关闭 closed=关着的，已打烊，关闭了
+n./v.|lives=生活，生命，居住
+adv.|hardly=几乎不，几乎没有 hopefully=但愿，希望如此 inside=在里面，往里
+prep.|behind=在……后面，落后于
+int.|buh=唉，呼（叹气声） phew=呼（如释重负） ugh=呃，唉（厌恶或烦躁） nah=不，不啦 aaah-mazing=太棒啦（拉长音）
+abbr.|how'd=怎么……的，如何…… name's=名字是，名字的 life's=生活是，生活的 weather's=天气……，天气的 winter's=冬天……，冬天的 fall's=秋天……，秋天的 summer's=夏天……，夏天的 tomorrow's=明天的，明天是 everyone's=大家都，大家的 someone's=有人……，某人的
+abbr.|should've=should~have~本该 could've=本来可以，可能已经 would've=would~have~本来会 might've=可能已经，本来可能 must've=想必已经，一定已经 waddya=what~do~you musn't=切勿（非标准拼写）
+n.|openings=开口，空缺职位 closings=结尾，结束 savings=积蓄，节省的钱 settings=设置，环境 sets=套，组 hopefuls=有希望获胜的人 treats=零食，款待 medicals=体检 sweets=糖果，甜食
+n.|companies=公司，企业 extras=额外的东西，临时演员 holdings=财产，持有物 orderings=顺序，排列 biceps=肱二头肌 stuffings=填料，馅料 cuttings=插条，剪下的东西
+n./v.|watches=手表，观看 orders=订单，点餐 drinks=饮料，喝 flies=苍蝇，飞
+adj.|deserted=荒无人烟的，被遗弃的 stuffed=吃撑的，塞满的 drunk=醉的，喝醉的
+v.|appreciated=欣赏，感激 appreciates=欣赏，感激 appreciating=欣赏，感激 drank=喝了 flew=飞了 opened=打开了，开张了

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <AssemblyName>DewWords</AssemblyName>
+    <LangVersion>10</LangVersion>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <GamePath Condition="'$(GamePath)' == '' and $([System.OperatingSystem]::IsWindows())">C:\Software\Steam\steamapps\common\Stardew Valley</GamePath>
+    <GamePath Condition="'$(GamePath)' == '' and $([System.OperatingSystem]::IsMacOS())">$(HOME)/Library/Application Support/Steam/SteamApps/common/Stardew Valley/Contents/MacOS</GamePath>
+    <SmapiPath Condition="'$(SmapiPath)' == ''">$(GamePath)</SmapiPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Stardew Valley" HintPath="$(GamePath)/Stardew Valley.dll" Private="false"/>
+    <Reference Include="StardewValley.GameData" HintPath="$(GamePath)/StardewValley.GameData.dll" Private="false"/>
+    <Reference Include="MonoGame.Framework" HintPath="$(GamePath)/MonoGame.Framework.dll" Private="false"/>
+    <Reference Include="xTile" HintPath="$(GamePath)/xTile.dll" Private="false"/>
+    <Reference Include="0Harmony" HintPath="$(SmapiPath)/smapi-internal/0Harmony.dll" Private="false"/>
+    <Reference Include="StardewModdingAPI" HintPath="$(SmapiPath)/StardewModdingAPI.dll" Private="false"/>
+    <Reference Include="SMAPI.Toolkit.CoreInterfaces" HintPath="$(SmapiPath)/smapi-internal/SMAPI.Toolkit.CoreInterfaces.dll" Private="false"/>
+    <None Update="manifest.json;assets/*.bin;assets/*.png;licenses/*.txt;说明.txt" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+  <PropertyGroup Condition="'$(CheckMod)' == 'true'">
+    <AssemblyName>DewWordsChecks</AssemblyName>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(CheckMod)' == 'true'">
+    <Reference Include="SMAPI.Toolkit" HintPath="$(SmapiPath)/smapi-internal/SMAPI.Toolkit.dll" Private="false"/>
+    <Compile Include="../bench/*.cs"/>
+  </ItemGroup>
+</Project>

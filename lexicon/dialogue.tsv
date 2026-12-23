@@ -1,0 +1,628 @@
+Abigail	Event_Cave_2	i guess	phr.	我想，大概吧	-	-
+Abigail	Event_Rain_2	ambience	n.	氛围，气氛	-	-
+Abigail	Event_Rain_2	appreciate	v.	欣赏，懂得享受	感激	-
+Abigail	Event_Rain_2	i guess	phr.	我猜，估计	-	-
+Abigail	Event_Rain_2	somber	adj.	阴郁，沉静	-	说的是一种低沉的气氛
+Abigail	Event_Tragic_1	i guess	phr.	我想，大概吧	-	-
+Abigail	Event_VideoGame_No	i guess	phr.	看来，大概吧	-	话里有点无奈
+Abigail	Fri2	hang out	phr.	聚一聚，一起玩	-	-
+Abigail	Fri2	i guess	phr.	我想，大概吧	-	放在句末，给说法留点余地
+Abigail	Fri2	kind of like	phr.	有点像	-	-
+Abigail	GreenRain	kind of	phr.	有点，有些	-	-
+Abigail	GreenRain_2	feel like	phr.	仿佛，好像	想要	后接一个句子，表示自己的感受
+Abigail	Introduction	kind of a shame	phr.	有点可惜	-	这里在惋惜，并没有责备谁
+Abigail	Mon2	hang out	phr.	闲逛，消磨时光	-	-
+Abigail	Mon8	hang out	phr.	聚一聚，一起玩	-	-
+Abigail	Resort_Umbrella_3	cool	adj.	很棒的，很酷的	凉爽的	-
+Abigail	Sun	pushing off	phr.	拖延，往后推	推开	这里说写作业一拖再拖
+Abigail	Sun_27	i guess	phr.	我想，大概吧	-	-
+Abigail	Sun_29	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Abigail	Sun_old	i guess	phr.	我猜，估计	-	-
+Abigail	Thu	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+Abigail	Thu10	feel like	phr.	感觉，觉得	想要	-
+Abigail	Tue2	mean well	phr.	出于好意	-	常用来承认对方的初衷是好的
+Abigail	Tue2	point of view	n.	看法，观点	-	-
+Abigail	Tue4	take my mind off	phr.	暂时不去想，转移注意	-	想换个心情，放下烦心事
+Abigail	breakUp	i guess	phr.	看来，大概吧	-	话里有点无奈
+Abigail	eventSeen_3	mind	n.	意志，想法	头脑	指精灵有自己的主意
+Abigail	eventSeen_733330_memory_oneday	feel like	phr.	感觉，觉得	想要	-
+Abigail	fall_Fri6	feel like	phr.	感觉自己像	想要	-
+Abigail	fall_Sat6	cool	adj.	很棒的，很酷的	凉爽的	-
+Abigail	married_Sebastian	i guess	phr.	看来，照这么说	-	-
+Abigail	married_Sebastian	kind of	phr.	有点，有些	-	-
+Abigail	summer_1	feel like	phr.	仿佛，好像	想要	后接一个句子，表示自己的感受
+Abigail	summer_27	miss	v.	错过	想念	-
+Abigail	summer_Fri	kind of	phr.	有点，倒也有些	-	放在动词前，让表达更含蓄
+Abigail	summer_Mon8	used to	phr.	以前，曾经	习惯于	-
+Abigail	summer_Sat	cool	adj.	凉爽，清凉	很酷的，很棒的	-
+Abigail	summer_Thu	cool	adj.	凉爽，清凉	很酷的，很棒的	-
+Abigail	winter_Wed2	hang out	phr.	闲逛，消磨时光	-	-
+Abigail	winter_Wed6	hang out	phr.	聚一聚，一起玩	-	-
+Alex	AcceptGift_(O)289	bicep curls	n.	肱二头肌弯举	-	弯曲手臂举重的动作
+Alex	AcceptGift_(O)289	could use	phr.	可以拿来用	正需要	这里接 it for，说明用途
+Alex	AcceptGift_(TR)ParrotEgg	i guess	phr.	看来，照这么说	-	-
+Alex	AcceptGift_Negative_book_item	i guess	phr.	或许吧，我想可以	-	带着一点犹豫答应下来
+Alex	Event_beach1	some kind of	phr.	某种，某一类	-	-
+Alex	Event_beach2	some kind of	phr.	某种，某一类	-	-
+Alex	Event_books2	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Alex	Fri	cool	adj.	很棒的，很酷的	凉爽的	-
+Alex	Mon8	used to	phr.	以前，曾经	习惯于	-
+Alex	Resort	get used to	phr.	渐渐习惯，适应	-	后接名词或动名词
+Alex	Resort_Leaving	i guess	phr.	看来，大概吧	-	话里有点无奈
+Alex	Resort_Towel_2	kind of a shame	phr.	有点可惜	-	这里在惋惜，并没有责备谁
+Alex	Resort_Wander_2	go easy	phr.	手下留情，放水	-	-
+Alex	Resort_Wander_2	up for	phr.	愿意参加，有兴致做	-	这里在问有没有人想打排球
+Alex	Tue	cool	adj.	很棒的，很酷的	凉爽的	-
+Alex	Tue	hang out	phr.	闲逛，消磨时光	-	-
+Alex	Tue	soak up some rays	phr.	晒晒太阳	-	-
+Alex	Tue6	right	int.	对吧，是吧	正确的	句末反问，希望对方认同
+Alex	Wed	catch	n.	传接球游戏	收获，捕获物	和 play 连用，指互相抛接球
+Alex	Wed_01_01	i guess	phr.	看来，照这么说	-	-
+Alex	Wed_01_03	never mind	phr.	算了，没什么	-	-
+Alex	divorced	i guess	phr.	看来，大概吧	-	话里有点无奈
+Alex	eventSeen_288847	not used to	phr.	不习惯，不适应	-	后接名词或动名词
+Alex	eventSeen_288847	opening up	phr.	敞开心扉	打开	这里在说向人倾诉心事
+Alex	fall_Wed	some kind of	phr.	某种，某一类	-	-
+Alex	fall_Wed_01_02	yeah right	phr.	得了吧，我才不信	-	看后一句，他在说反话
+Alex	fall_Wed_01_old	kind of	phr.	有点，有些	-	-
+Alex	fishCaught_159	some kind of	phr.	某种，某一类	-	-
+Alex	summer_Mon	cool	adj.	很棒的，很酷的	凉爽的	-
+Alex	summer_Sat10	feel like	phr.	感觉，觉得	想要	-
+Alex	summer_Sun4	i guess	phr.	我想，大概吧	-	放在句末，给说法留点余地
+Alex	summer_Thu4	paying off	phr.	见成效，有回报	还清	这里说干农活对体形有好处
+Alex	summer_Wed8	wouldn't mind	phr.	倒也乐意，不介意	-	用否定说法表达愿意试试
+Alex	winter_1	i guess	phr.	我猜，估计	-	-
+Alex	winter_1	kind of	phr.	有点，有些	-	-
+Alex	winter_1	lame	adj.	无聊，没劲	跛的	这里是口语，表达不喜欢
+Alex	winter_Fri	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Alex	winter_Sat6	i guess	phr.	我想，大概吧	-	-
+Caroline	AcceptBirthdayGift_Positive	kind of you	phr.	你真好，真有心	-	这里用 kind 夸人体贴
+Caroline	AcceptGift_(O)16	foraging	v.	在野外采集	觅食	-
+Caroline	Fri	appreciates	v.	感激，珍惜	欣赏	-
+Caroline	Sat_inlaw_Abigail	used to	phr.	过去常常	习惯于	-
+Caroline	Tue	foraging	n.	野外采集	觅食	-
+Caroline	fall_Tue	foraging	n.	野外采集	觅食	-
+Caroline	fall_Wed6	used to	phr.	以前，曾经	习惯于	-
+Caroline	married_memory_oneweek	i guess	phr.	我想，大概吧	-	-
+Caroline	summer_Mon	keep that in mind	phr.	记住这一点，别忘了	-	-
+Caroline	summer_Tue	foraging	n.	野外采集	觅食	-
+Caroline	winter_Sat	used to	phr.	以前，曾经	习惯于	-
+Caroline	winter_Tue	foraging	n.	野外采集	觅食	-
+Caroline	wonGrange	play it cool	phr.	装作镇定，若无其事	-	表面淡定，心里其实很在意
+Caroline	wonGrange	seething	v.	气得冒火，憋着火	沸腾	把愤怒比作沸腾的水
+Clint	AcceptBirthdayGift_Negative	appreciate	v.	感激，感谢	欣赏	-
+Clint	Fri8	cool	adj.	很棒的，很酷的	凉爽的	-
+Clint	GreenRain	i mean	phr.	我是说，呃	-	用来改口，修正刚说过的话
+Clint	GreenRain_2	feel like	phr.	感觉，觉得	想要	-
+Clint	Thu	could use	phr.	正需要	可以使用	暗示想接点活挣钱
+Clint	Thu8	single	adj.	单身的	单个的	-
+Clint	eventSeen_101_memory_oneweek	better off	phr.	反而更好	经济宽裕	这里说不知道反而更好
+Clint	eventSeen_101_memory_oneweek	date	n.	约会	日期，椰枣	-
+Clint	event_advice1	keep that in mind	phr.	记住这一点，别忘了	-	-
+Demetrius	GreenRain	don't mind me	phr.	不用管我，别在意我	-	-
+Demetrius	Resort_Shore	never mind	phr.	没事了，虚惊一场	-	-
+Demetrius	Sun	i guess	phr.	我猜，估计	-	-
+Demetrius	Sun	kind of	phr.	有点，有些	-	-
+Demetrius	fall_Wed6	company	n.	陪伴，作伴	公司，企业	-
+Demetrius	summer_Tue	water retaining soil	phr.	保水的土壤，保水肥料	-	指浇水后能留住水分的土壤
+Demetrius	winter_Sun	harvest	v.	采集，收集	收割	除了农作物，木材和石料也能采
+Demetrius	winter_Wed	kind of like	phr.	有点像	-	-
+Dwarf	GreenRain	i guess	phr.	我猜，估计	-	-
+Dwarf	Wed_6	i guess	phr.	看来，大概吧	-	话里有点无奈
+Elliott	AcceptGift_Positive_forage_item_beach	fine	adj.	很好的，出色的	精细的	-
+Elliott	Mon	kind of	phr.	有点，有些	-	-
+Elliott	Resort_Bar	never mind	phr.	还是算了吧	-	这里想取消刚才点的酒
+Elliott	Thu6	appreciated	v.	受欢迎，令人感激	欣赏	这里说的是别人对他的夸奖
+Elliott	Thu6	fishing for compliments	phr.	故意讨人夸	-	把赞美比作想钓到的鱼
+Elliott	Thu6	inflated	adj.	过高的，夸大的	充了气的	这里是说把自己看得太高
+Elliott	fall_Wed8	trying my hand at	phr.	试着做，尝试一下	-	-
+Elliott	fall_Wed8	wouldn't mind	phr.	倒也乐意，不介意	-	用否定说法表达愿意试试
+Elliott	summer_Fri	i guess	phr.	我猜，估计	-	-
+Elliott	summer_Mon4	kind of	phr.	算是，有点像	-	形容自己多少有点与众不同
+Elliott	summer_Mon4	oddball	n.	怪人，怪咖	-	-
+Elliott	summer_Sun4	company	n.	陪伴，作伴	公司，企业	他希望有人陪自己说说话
+Elliott	summer_Sun4	could use	phr.	正需要，很想要	可以使用	委婉地说出自己的需要
+Elliott	summer_Wed	from seed to harvest	phr.	从播种到收获	-	-
+Elliott	winter_Mon	cold	n.	寒冷的天气，寒气	感冒	-
+Elliott	winter_Sat	since	conj.	因为，由于	自从	这里解释在室内锻炼的原因
+Emily	Resort_Bar	bar	n.	吧台	酒吧，金属条	这回在吧台另一边当顾客
+Emily	eventSeen_11_memory_oneweek	kind of	phr.	有点，有些	-	-
+Emily	event_dance2	i guess	phr.	看来，大概吧	-	话里有点无奈
+Emily	event_dance2	sorry	adj.	感到遗憾，很抱歉	-	这里也流露出失望
+Emily	summer_Sun6	cool	adj.	很棒的，很酷的	凉爽的	-
+Emily	summer_Sun6	fine with me	phr.	我没意见，我乐意	-	-
+Evelyn	Event_cookies2	used to	phr.	从前那样，像以往那样	习惯于	省略了前面提到的动作或状态
+Evelyn	MovieInvitation	kind of you	phr.	你真好，真有心	-	这里用 kind 夸人体贴
+Evelyn	Sat	used to	phr.	以前，曾经	习惯于	-
+Evelyn	Tue	warm up to	phr.	慢慢与……熟络	-	-
+Evelyn	fall_Mon	appreciate	v.	懂得欣赏	感激	-
+Evelyn	fall_Sat	worries me sick	phr.	让我担心得要命	-	sick 在这里强调担心的程度
+Evelyn	fall_Sun	used to	phr.	过去常常	习惯于	-
+George	Fri10	feel like	phr.	感觉，觉得	想要	-
+George	Fri8	used to	phr.	以前，曾经	习惯于	-
+George	Introduction	buzz off	phr.	走开，别烦我	-	很不客气的赶人说法
+George	Mon	if you don't mind	phr.	请别介意，恕我直言	-	用来缓和可能冒犯对方的话
+George	Sun	used to	phr.	从前那样，像以往那样	习惯于	省略了前面提到的动作或状态
+George	Wed10_inlaw_Alex	changed my mind	phr.	改变了想法	-	-
+George	Wed_inlaw_Alex	i guess	phr.	我想，大概吧	-	-
+Gil	ComeBackLater	you've got	phr.	你有，拿得出	-	此处相当于 you have
+Gus	Resort	bar	n.	吧台	酒吧，金属条	-
+Gus	Resort_Entering	bar	n.	吧台	酒吧，金属条	-
+Gus	Resort_Entering	serving up	phr.	端上，送上	-	-
+Gus	Saloon_Thu	could use	phr.	不妨来点	可以使用	主人借此招呼你喝一杯
+Gus	divorced_once	company	n.	陪伴，作伴	公司，企业	-
+Haley	AcceptGift_(O)88	feel like	phr.	仿佛，好像	想要	后接一个句子，表示自己的感受
+Haley	Event_room1	i guess	phr.	我想，大概吧	-	-
+Haley	Event_room1	used to	phr.	以前，曾经	习惯于	-
+Haley	Fri6	some kind of	phr.	某种，某一类	-	-
+Haley	GreenRain	kind of	phr.	有点，有些	-	-
+Haley	Introduction	never mind	phr.	算了，没什么	-	-
+Haley	Mon6	feel like	phr.	感觉像，好似	想要	-
+Haley	Mon6	used to	phr.	过去常常	习惯于	-
+Haley	Resort_Towel	kind of like	phr.	有点像	-	-
+Haley	Resort_Towel_2	i guess	phr.	我想，大概吧	-	-
+Haley	Sun	i wonder if	phr.	我都有点怀疑	-	吐槽姐妹俩差别很大
+Haley	Sun	related	adj.	有亲缘关系的	相关的	-
+Haley	Tue2	washed up	phr.	被冲上岸	洗过	说的是海浪把贝壳送上沙滩
+Haley	divorced_Emily	kind of	phr.	有点，有些	-	-
+Haley	eventSeen_12_memory_twoweeks	i guess	phr.	我猜，估计	-	-
+Haley	fall_Thu6	used to	phr.	从前那样，像以往那样	习惯于	省略了前面提到的动作或状态
+Haley	married_Emily	i guess	phr.	这么说，也算是	-	在打趣地说起新的身份
+Haley	married_Emily	kind of like	phr.	有点像	-	-
+Haley	summer_Fri4	i guess	phr.	我想，大概吧	-	-
+Haley	summer_Sat_old	i guess	phr.	我猜，估计	-	-
+Haley	summer_Sun6	i guess	phr.	看来，照这么说	-	-
+Haley	summer_Sun6	used to	phr.	以前，曾经	习惯于	-
+Haley	summer_Tue8	i guess	phr.	我想，大概吧	-	-
+Haley	winter_9	never mind	phr.	算了，没什么	-	-
+Harvey	Fri4	hang out	phr.	闲逛，消磨时光	-	-
+Harvey	Mon2	kind of	phr.	有点，有些	-	-
+Harvey	Sat10	kind of	phr.	有点，有些	-	-
+Harvey	Sun	i guess	phr.	我看，恐怕	-	-
+Harvey	Sun	make ends meet	phr.	维持生计，收支相抵	-	说收入刚好够付日常开销
+Harvey	Sun	patients	n.	病人，患者	-	-
+Harvey	breakUp	be sick	phr.	要吐，身体不适	生病	强烈刺激下可能有反胃的意思
+Harvey	dating_Harvey	felt like	phr.	有过……的感觉	当时想要	-
+Harvey	eventSeen_571102_memory	i guess	phr.	我想，大概吧	-	-
+Harvey	event_aerobics1	appreciate	v.	感激，感谢	欣赏	-
+Harvey	fall_Sat	water	v.	浇水，灌溉	-	-
+Harvey	winter_Sun	i guess	phr.	我想，大概吧	-	-
+Jas	AcceptGift_(O)103	kind of	phr.	有点，有些	-	-
+Jas	Resort	cool	adj.	凉爽，清凉	很酷的，很棒的	-
+Jas	Sat8	mean	adj.	刻薄的，不友善的	吝啬的	这里是形容词，和友善相对
+Jodi	Sun8	mean everything to	phr.	对……来说极其重要	-	-
+Jodi	fall_Thu	i guess	phr.	我想，我大概是	-	边想边说，试着解释自己的想法
+Jodi	fall_Thu	spoiled	v.	宠坏了	变质了	-
+Jodi	pamHouseUpgrade	that kind of	phr.	那样的，那么多的	-	这里强调钱的数目之大
+Jodi	pamHouseUpgradeAnonymous	that kind of	phr.	那样的，那么多的	-	这里强调钱的数目之大
+Jodi	winter_Thu8	kind of	phr.	有点，有些	-	-
+Kent	Mon	feel like	phr.	感觉自己像	想要	-
+Kent	Mon4	feels like	phr.	感觉像，仿佛	想要	-
+Kent	Mon4	get used to	phr.	渐渐习惯，适应	-	后接名词或动名词
+Kent	Resort_Chair	appreciate	v.	感激，感谢	欣赏	-
+Kent	Resort_Chair	bond with	phr.	与……增进感情	-	指家人一起相处、拉近距离
+Kent	Resort_Chair	fixing it up	phr.	把它修整一新	-	代词 it 放在动词和副词之间
+Kent	Sun	used to	phr.	已经习惯于	过去常常	这里的 to 后接名词或动名词
+Kent	Tue6	feel like	phr.	感觉，觉得	想要	-
+Kent	Wed6	lost	v.	失去了，痛失	弄丢了	说的是朋友在战斗中牺牲
+Krobus	Sat8	feel like	phr.	感觉，觉得	想要	-
+Krobus	Sun8	appreciate	v.	感激，感谢	欣赏	-
+Leah	Fri8	don't mind me	phr.	不用管我，别在意我	-	-
+Leah	GreenRainFinished	i guess	phr.	我猜，估计	-	-
+Leah	Mon_21	kind of	phr.	有点，有些	-	-
+Leah	Resort_Wander_2	forage	v.	采集野生食物	觅食	-
+Leah	Resort_Wander_2	what kind of	phr.	什么样的，哪种	-	询问事物的类别或特点
+Leah	Sun8	could use	phr.	用得上	正需要	说的是找到的浮木派得上用场
+Leah	Sun8	driftwood	n.	浮木，漂流木	-	-
+Leah	Thu6	foraging	n.	野外采集	觅食	-
+Leah	Thu6	mine	pron.	我的	矿井，开采	跟在 of 后，表示我的一项专长
+Leah	Thu6	specialty	n.	专长，拿手本领	特产，招牌菜	-
+Leah	dating_Leah_memory_oneday	feel like	phr.	觉得，以为	想要	在宽慰对方，不必勉强自己
+Leah	event_parents4	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Leah	event_parents4	kind of	phr.	有点，有些	-	-
+Leah	event_sculpt2	i guess	phr.	我想，我大概是	-	边想边说，试着解释自己的想法
+Leah	event_sculpt2	what i'm saying	phr.	我的意思	-	用来换个说法解释前面的话
+Leah	summer_Fri	harvest	v.	采收，收集	收割	这里说从树上收取糖浆
+Leah	summer_Fri	tapper	n.	采集树液的装置	-	游戏中装在树上用来收取树液
+Leo	Sun	i guess	phr.	看来，大概吧	-	话里有点无奈
+LeoMainland	Fri	kind of	phr.	有点，倒也有些	-	放在动词前，让表达更含蓄
+LeoMainland	Fri8	getting used to	phr.	正慢慢习惯	-	-
+LeoMainland	Thu10	felt like	phr.	曾觉得自己像	当时想要	-
+LeoMainland	Thu8	got used to	phr.	后来习惯了	-	-
+LeoMainland	Tue	up to speed	phr.	赶上进度	-	这里是尽快跟上学习进度
+Lewis	GreenRain	got off the phone	phr.	刚通完电话	-	-
+Lewis	GreenRain_2	i guess	phr.	我猜，估计	-	-
+Lewis	Introduction	used to	phr.	过去常常	习惯于	-
+Lewis	Thu	catch up on	phr.	了解近况，打听近况	补上功课	这里指跟镇民聊聊新鲜事
+Lewis	Tue2	dead crops	n.	枯死的庄稼	-	-
+Lewis	cropMatured_254	back in the day	phr.	从前，当年	-	怀旧地说起以前的事
+Lewis	divorced_once	squared away	phr.	处理妥当，安排好了	-	-
+Lewis	divorced_once	work out	phr.	进展顺利，得到好结果	锻炼	这里说的是两人的关系
+Lewis	fall_Mon	open up to	phr.	向……敞开心扉	-	-
+Lewis	fall_Thu	catch up on	phr.	了解近况，打听近况	补上功课	这里指跟镇民聊聊新鲜事
+Lewis	joja_Begin	i guess	phr.	看来，大概吧	-	话里有点无奈
+Lewis	pamHouseUpgrade	the kind of	phr.	那一类，那种	-	-
+Lewis	pamHouseUpgradeAnonymous	this kind of	phr.	这种，这样的	-	-
+Lewis	summer_Thu	catch up on	phr.	了解近况，打听近况	补上功课	这里指跟镇民聊聊新鲜事
+Linus	AcceptGift_(O)Book_Trash	alley	n.	喜好，专长	小巷	整组短语表示正合我的口味
+Linus	AcceptGift_(O)StardropTea	means a lot	phr.	很有意义，让我很感动	-	-
+Linus	AcceptGift_Positive_category_greens	find	n.	找到的好东西	-	这里是名词，指发现的物品
+Linus	GreenRainFinished	harvest	n.	采集，采收情况	收获季节	-
+Linus	Introduction	don't mind me	phr.	不用管我，别在意我	-	-
+Linus	Mon	by choice	phr.	出于自愿，自己选择的	-	-
+Linus	Mon	crisp	adj.	清新凉爽的	酥脆的	-
+Linus	Sun	wait it out	phr.	耐心等事情过去	-	这里是等到骚扰停止
+Linus	Tue	minding my own business	phr.	只管自己的事	-	强调自己没有干涉旁人
+Linus	Wed2	wary of	phr.	对……保持警惕	-	-
+Linus	cc_Boulder	moved on	phr.	离去了	继续前进	把巨石当作老朋友来告别
+Linus	married	tying the knot	phr.	结婚，喜结连理	打结	用绳结比喻婚姻的联结
+Linus	movieTheater	drama	n.	精彩的戏码	戏剧	把大自然的变化比作一场戏
+Linus	summer_Thu4	best left unsaid	phr.	最好不说出来	-	-
+Linus	summer_Thu4	foraging	n.	野外采集	觅食	-
+Linus	winter_Thu4	forage	v.	采集野生食物	觅食	-
+Linus	winter_Thu4	get by	phr.	勉强度日，凑合过活	-	这里说靠钓鱼和采集过冬
+Marnie	Fair_Judged_PlayerLost_PurpleShorts	never mind	phr.	算了，没什么	-	-
+Marnie	Fri	company	n.	伙伴，玩伴	公司，企业	-
+Marnie	Mon4	sweet	adj.	可爱的，讨人喜欢的	甜的	-
+Marnie	Resort	show off	phr.	展示，秀一秀	炫耀	-
+Marnie	Saloon_Thu	hard	adj.	辛苦的，辛勤的	坚硬的	-
+Marnie	Saloon_Thu	kick back	phr.	放松，歇一歇	-	-
+Marnie	Wed	could use	phr.	正需要	可以使用	-
+MarriageDialogue	Bad_5	used to	phr.	以前，曾经	习惯于	-
+MarriageDialogue	Bad_7	put up with	phr.	忍受，容忍	-	-
+MarriageDialogue	Bad_7	used to	phr.	以前，曾经	习惯于	-
+MarriageDialogue	Bad_8	cold	adj.	冷淡的，冷漠的	寒冷的	形容对人的态度
+MarriageDialogue	Good_7	appreciate	v.	感激，感谢	欣赏	-
+MarriageDialogue	Good_7	hard	adj.	辛苦的，辛勤的	坚硬的	-
+MarriageDialogue	Indoor_Day_Leah	mind if i	phr.	我……可以吗	-	先问对方是否介意，用来征求许可
+MarriageDialogue	Indoor_Day_Maru	crop yield	n.	农作物产量	-	yield 作名词时可指收成
+MarriageDialogue	Indoor_Day_Maru	open to	phr.	愿意接受，乐意尝试	-	这里表示愿意聊这个话题
+MarriageDialogue	Indoor_Night_2	kind of	phr.	有点，有些	-	-
+MarriageDialogue	Indoor_Night_Elliott	hard	adj.	辛苦的，辛勤的	坚硬的	-
+MarriageDialogue	Indoor_Night_Elliott	sweet	adj.	香甜的，甜香的	体贴的	这里形容气味
+MarriageDialogue	Indoor_Night_Harvey	could use	phr.	需要，很适合	可以使用	看你累了，建议你放松一下
+MarriageDialogue	Indoor_Night_Maru	kind of	phr.	有点，有些	-	-
+MarriageDialogue	Neutral_2	i guess	phr.	我想，大概吧	-	-
+MarriageDialogue	Neutral_7	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+MarriageDialogue	Neutral_8	i guess	phr.	我猜，估计	-	-
+MarriageDialogue	Neutral_8	kind of	phr.	有点，有些	-	-
+MarriageDialogue	Outdoor_Sebastian	feel like	phr.	感觉，觉得	想要	-
+MarriageDialogue	Outdoor_Shane	dunno	phr.	不知道	-	口语中把 don’t know 连读
+MarriageDialogue	Outdoor_Shane	used to	phr.	已经习惯于	过去常常	这里的 to 后接名词或动名词
+MarriageDialogue	Rainy_Day_1	water	v.	浇水，灌溉	-	-
+MarriageDialogue	Rainy_Day_Alex	i guess	phr.	看来，大概要	-	后面说的是无奈下的打算
+MarriageDialogue	Rainy_Night_0	feel like	phr.	仿佛，好像	想要	后接一个句子，表示自己的感受
+MarriageDialogue	Rainy_Night_Alex	used to	phr.	过去常常	习惯于	-
+MarriageDialogue	Rainy_Night_Haley	kind of	phr.	有点，有些	-	-
+MarriageDialogue	Rainy_Night_Shane	got off the phone	phr.	刚通完电话	-	-
+MarriageDialogue	fall_Penny	appreciated	v.	体会到……的美好	感激	-
+MarriageDialogue	fall_Sebastian	used to	phr.	过去常常	习惯于	-
+MarriageDialogue	spring_Sebastian	i guess	phr.	我看，恐怕	-	-
+MarriageDialogue	winter_1	i guess	phr.	看来，照这么说	-	-
+MarriageDialogue	winter_Alex	used to	phr.	过去常常	习惯于	-
+MarriageDialogue	winter_Sebastian	up to	phr.	在忙什么，在做什么	-	搭配 what 询问近况或打算
+MarriageDialogue	winter_Sebastian	used to	phr.	以前，曾经	习惯于	-
+MarriageDialogueAbigail	Bad_7	put up with	phr.	忍受，容忍	-	-
+MarriageDialogueAbigail	Bad_7	used to	phr.	以前，曾经	习惯于	-
+MarriageDialogueAbigail	Bad_8	cold	adj.	冷淡的，冷漠的	寒冷的	形容对人的态度
+MarriageDialogueAbigail	Good_7	appreciate	v.	感激，感谢	欣赏	-
+MarriageDialogueAbigail	Good_7	hard	adj.	辛苦的，辛勤的	坚硬的	-
+MarriageDialogueAbigail	Indoor_Day_3	not used to	phr.	不习惯，不适应	-	后接名词或动名词
+MarriageDialogueAbigail	Indoor_Night_2	night owl	n.	夜猫子	-	指习惯很晚才睡的人
+MarriageDialogueAbigail	Indoor_Night_2	used to	phr.	以前，曾经	习惯于	-
+MarriageDialogueAbigail	Neutral_8	i guess	phr.	我猜，估计	-	-
+MarriageDialogueAbigail	Neutral_8	kind of	phr.	有点，有些	-	-
+MarriageDialogueAbigail	Rainy_Day_1	i guess	phr.	我猜，估计	-	-
+MarriageDialogueAbigail	Rainy_Night_4	felt like	phr.	当时想做	觉得像	后接动名词，表示一时兴起
+MarriageDialogueAbigail	Rainy_Night_5	hard at work	phr.	正忙着卖力干活	-	-
+MarriageDialogueAbigail	TwoKids_3	cool	adj.	很棒的，很酷的	凉爽的	-
+MarriageDialogueAbigail	spring_12	go easy on	phr.	对……手下留情	-	-
+MarriageDialogueAlex	Indoor_Day_1	like you mean it	phr.	拿出干劲来，认真点	-	-
+MarriageDialogueAlex	Indoor_Day_3	getting used to	phr.	正慢慢习惯	-	-
+MarriageDialogueAlex	Indoor_Night_0	feel like	phr.	感觉，觉得	想要	-
+MarriageDialogueAlex	Indoor_Night_2	off your chest	phr.	把心事说出来	-	这里在鼓励对方倾诉
+MarriageDialogueAlex	OneKid_0	getting used to	phr.	正慢慢习惯	-	-
+MarriageDialogueAlex	spring_12	i guess	phr.	我想，大概吧	-	-
+MarriageDialogueElliott	Good_0	hard	adj.	辛苦的，辛勤的	坚硬的	-
+MarriageDialogueElliott	Good_2	ivory tower	n.	象牙塔	-	与现实生活隔绝的理想天地
+MarriageDialogueElliott	Indoor_Day_1	robust	adj.	浓郁醇厚的	强壮的	形容咖啡的味道
+MarriageDialogueElliott	Indoor_Day_2	squash	v.	压扁，踩扁	-	作名词还可以指南瓜类蔬菜
+MarriageDialogueElliott	Indoor_Day_4	buzz cut	n.	贴头皮的短寸头	-	-
+MarriageDialogueElliott	Indoor_Night_0	vein	n.	矿脉	静脉	这里指铱矿在岩石中分布的矿带
+MarriageDialogueElliott	Indoor_Night_2	a thing or two	phr.	一点门道，一些窍门	-	-
+MarriageDialogueElliott	Indoor_Night_2	pick up	phr.	不经意地学会	捡起，接人	这里说通过观察学到种植技巧
+MarriageDialogueElliott	Indoor_Night_3	thy	det.	你的	-	带有古典诗歌的语气
+MarriageDialogueElliott	Indoor_Night_4	bars	n.	金属锭	酒吧，条状物	-
+MarriageDialogueElliott	OneKid_3	strong suit	n.	强项，拿手的事	-	前面是否定，谦虚地说不太擅长
+MarriageDialogueElliott	Outdoor_2	surge	n.	一阵涌动，迸发	浪涌	在说突然涌出的创作灵感
+MarriageDialogueElliott	Rainy_Day_2	brew	n.	泡好的咖啡	啤酒，茶	根据上句确定是哪种饮品
+MarriageDialogueElliott	Rainy_Day_3	go limp	phr.	软塌下来	-	说头发遇到湿气后变塌
+MarriageDialogueElliott	Rainy_Day_4	comes and goes	phr.	时有时无，时来时去	-	这里比喻写作灵感不稳定
+MarriageDialogueElliott	Rainy_Day_4	dull	adj.	没灵感的，思路迟钝的	乏味的，暗淡的	-
+MarriageDialogueElliott	Rainy_Night_2	unmatched	adj.	无与伦比的	不相配的	-
+MarriageDialogueElliott	TwoKids_1	could've sworn	phr.	几乎敢肯定	-	很确信，但仍可能听错
+MarriageDialogueElliott	fall_15	set my pride aside	phr.	放下架子，抛开自尊	-	-
+MarriageDialogueElliott	spring_1	new year's resolution	n.	新年决心，新年计划	-	-
+MarriageDialogueElliott	summer_1	foul mood	n.	坏心情，糟糕的心情	-	-
+MarriageDialogueElliott	winter_7	out of practice	phr.	因久未练习而生疏	-	-
+MarriageDialogueElliott	winter_7	stiff competition	n.	强劲的竞争，劲敌	-	带着玩笑的口气说自己是劲敌
+MarriageDialogueEmily	OneKid_1	i guess	phr.	我想，大概吧	-	-
+MarriageDialogueEmily	OneKid_3	ward off	phr.	避开，驱除	-	-
+MarriageDialogueEmily	spring_22	foraged	adj.	野外采来的	-	-
+MarriageDialogueEmily	spring_22	greens	n.	绿叶菜，青菜	-	复数可用来泛指绿叶蔬菜
+MarriageDialogueHaley	Indoor_Day_Haley	felt like	phr.	当时觉得	当时想要	-
+MarriageDialogueHaley	OneKid_3	not used to	phr.	不习惯，不适应	-	后接名词或动名词
+MarriageDialogueHaley	Rainy_Night_Haley	kind of	phr.	有点，有些	-	-
+MarriageDialogueHaley	fall_1	kind of	phr.	有点，有些	-	-
+MarriageDialogueHarvey	Indoor_Day_0	some kind of	phr.	某种，某一类	-	-
+MarriageDialogueHarvey	Outdoor_3	mean the world to	phr.	对……来说无比重要	-	透露对方在自己心中的分量
+MarriageDialogueHarvey	fall_1	up to you	phr.	由你决定，你说了算	-	把选择权交给对方
+MarriageDialogueKrobus	Indoor_Day_2	feel like	phr.	觉得，以为	想要	在宽慰对方，不必勉强自己
+MarriageDialogueKrobus	fall_8	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+MarriageDialogueLeah	Bad_5	used to	phr.	以前，曾经	习惯于	-
+MarriageDialogueLeah	Bad_7	put up with	phr.	忍受，容忍	-	-
+MarriageDialogueLeah	Bad_7	used to	phr.	以前，曾经	习惯于	-
+MarriageDialogueLeah	Bad_8	cold	adj.	冷淡的，冷漠的	寒冷的	形容对人的态度
+MarriageDialogueLeah	Good_0	feel like	phr.	仿佛，好像	想要	后接一个句子，表示自己的感受
+MarriageDialogueLeah	Good_2	found each other	phr.	找到了彼此，走到一起	-	-
+MarriageDialogueLeah	Good_7	appreciate	v.	感激，感谢	欣赏	-
+MarriageDialogueLeah	Good_7	hard	adj.	辛苦的，辛勤的	坚硬的	-
+MarriageDialogueLeah	Neutral_7	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+MarriageDialogueLeah	Neutral_8	i guess	phr.	我猜，估计	-	-
+MarriageDialogueLeah	Neutral_8	kind of	phr.	有点，有些	-	-
+MarriageDialogueLeah	Outdoor_0	cool	adj.	凉爽，清凉	很酷的，很棒的	-
+MarriageDialogueLeah	Rainy_Day_1	used to	phr.	以前，曾经	习惯于	-
+MarriageDialogueLeah	fall_1	fall	n.	秋天	跌倒，下降	for 引出喜欢秋天的理由
+MarriageDialogueLeah	fall_1	mushroom hunting	n.	寻蘑菇，采蘑菇	-	hunting 这里是寻找的意思
+MarriageDialogueLeah	spring_15	i guess	phr.	看来，大概吧	-	话里有点无奈
+MarriageDialogueMaru	Good_6	kind of	phr.	有点，有些	-	-
+MarriageDialogueMaru	funReturn_Maru	fine	adv.	顺利地，挺好	-	说的是爸妈近况不错
+MarriageDialogueMaru	winter_2	foraging	n.	野外采集	觅食	-
+MarriageDialoguePenny	Good_4	feel like	phr.	感觉像，好似	想要	-
+MarriageDialoguePenny	Indoor_Day_0	used to	phr.	以前，曾经	习惯于	-
+MarriageDialoguePenny	Indoor_Night_3	make up for	phr.	弥补，补偿	-	-
+MarriageDialoguePenny	Rainy_Night_3	used to	phr.	以前，曾经	习惯于	-
+MarriageDialoguePenny	Rainy_Night_4	felt like	phr.	当时想做	觉得像	后接动名词，表示一时兴起
+MarriageDialogueSam	Good_4	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+MarriageDialogueSam	Rainy_Day_3	kind of a drag	phr.	有点扫兴	-	形容让人提不起劲的事
+MarriageDialogueSam	fall_1	i guess	phr.	看来，照这么说	-	-
+MarriageDialogueSam	funReturn_Sam	kind of	phr.	有点，有些	-	-
+MarriageDialogueSam	funReturn_Sam	used to	phr.	从前那样，像以往那样	习惯于	省略了前面提到的动作或状态
+MarriageDialogueSam	spring_12	cool	adj.	很棒的，很酷的	凉爽的	-
+MarriageDialogueSam	spring_23	funny	adj.	有趣的，好笑的	奇怪的	他说事情虽有点怪，却也有趣
+MarriageDialogueSam	spring_23	i guess	phr.	我想，大概吧	-	-
+MarriageDialogueSam	summer_27	kind of	phr.	有点，有些	-	-
+MarriageDialogueSam	winter_28	kind of	phr.	有点，有些	-	-
+MarriageDialogueSebastian	Bad_7	feel like	phr.	感觉像，好似	想要	-
+MarriageDialogueSebastian	Good_8	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+MarriageDialogueSebastian	Good_9	i guess	phr.	我想，大概吧	-	-
+MarriageDialogueSebastian	Indoor_Day_3	kind of	phr.	有点，有些	-	-
+MarriageDialogueSebastian	Indoor_Night_1	used to	phr.	过去常常	习惯于	-
+MarriageDialogueSebastian	Indoor_Night_2	feel like	phr.	想做	感觉像	省去了上文已经提过的动作
+MarriageDialogueSebastian	Indoor_Night_2	nagging	v.	唠叨，数落	-	-
+MarriageDialogueSebastian	Indoor_Night_3	kind of	phr.	有点，有些	-	-
+MarriageDialogueSebastian	Indoor_Night_4	feel like	phr.	感觉，觉得	想要	-
+MarriageDialogueSebastian	Neutral_2	kind of	phr.	有点，有些	-	-
+MarriageDialogueSebastian	Neutral_3	up to	phr.	在忙什么，在做什么	-	搭配 what 询问近况或打算
+MarriageDialogueSebastian	Neutral_4	i guess	phr.	或许吧，我想可以	-	带着一点犹豫答应下来
+MarriageDialogueSebastian	OneKid_0	getting used to	phr.	正慢慢习惯	-	-
+MarriageDialogueSebastian	Outdoor_0	feel like	phr.	感觉，觉得	想要	-
+MarriageDialogueSebastian	Outdoor_1	used to	phr.	已经习惯于	过去常常	这里的 to 后接名词或动名词
+MarriageDialogueSebastian	Outdoor_4	kind of	phr.	有点，有些	-	-
+MarriageDialogueSebastian	Rainy_Day_1	kind of	phr.	有点，有些	-	-
+MarriageDialogueSebastian	fall_1	i guess	phr.	看来，照这么说	-	-
+MarriageDialogueSebastian	fall_15	catch up	phr.	聊聊近况	追上，赶上	和老朋友见面时聊最近的生活
+MarriageDialogueSebastian	fall_15	hang out	phr.	聚一聚，一起玩	-	-
+MarriageDialogueSebastian	summer_27	kind of	phr.	有点，倒也有些	-	放在动词前，让表达更含蓄
+MarriageDialogueShane	Good_8	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+MarriageDialogueShane	Indoor_Day_0	feels like	phr.	感觉像，仿佛	想要	-
+MarriageDialogueShane	Indoor_Day_4	appreciate	v.	感激，感谢	欣赏	-
+MarriageDialogueShane	Indoor_Night_4	dough	n.	面团	钱	用软面团来比喻两腿发软
+MarriageDialogueShane	Indoor_Night_4	feel like	phr.	感觉像，好似	想要	-
+MarriageDialogueShane	Indoor_Night_4	take it easy	phr.	歇一歇，放松一下	别紧张	这里是想让身体休息
+MarriageDialogueShane	Neutral_0	kind of	phr.	有点，有些	-	-
+MarriageDialogueShane	Neutral_2	kind of	phr.	有点，有些	-	-
+MarriageDialogueShane	Neutral_6	company	n.	陪伴，作伴	公司，企业	-
+MarriageDialogueShane	Neutral_6	tall boys	n.	大罐啤酒	高个子男孩	美式口语，可指大罐装的啤酒
+MarriageDialogueShane	Rainy_Day_3	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+MarriageDialogueShane	Rainy_Night_2	i guess	phr.	我想，大概吧	-	-
+Maru	Event_Space2	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Maru	Fri4	i guess	phr.	我想，大概吧	-	-
+Maru	GreenRain_2	counts	v.	很重要，不能浪费	数数	-
+Maru	Resort_Towel	never mind	phr.	没事了，虚惊一场	-	-
+Maru	Wed8	feel like	phr.	感觉，觉得	想要	-
+Maru	event_robot1	appreciate	v.	感激，感谢	欣赏	-
+Maru	event_robot1	gadgets	n.	小装置，小玩意儿	-	-
+Maru	event_robot1	means a lot	phr.	意义很大	-	表示很看重对方的这份心意
+Maru	event_robot1	return the favor	phr.	回报对方的人情	-	-
+Maru	event_robot1	your kind of thing	phr.	你感兴趣或擅长的事	-	前面加否定，指不太对胃口
+Maru	event_robot3	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Maru	fall_Wed	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+Maru	married_Penny	mean it	phr.	说真的，出于真心	-	-
+Maru	married_Sebastian	i guess	phr.	这么说，也算是	-	在打趣地说起新的身份
+Maru	summer_Fri	i guess	phr.	看来，照这么说	-	-
+Maru	summer_Wed2	i guess	phr.	我猜，估计	-	-
+Maru	winter_Fri6	i guess	phr.	我猜，估计	-	-
+Maru	winter_Mon8	kind of like	phr.	有点像	-	-
+Maru	winter_Wed	i guess	phr.	我想，大概吧	-	-
+Mister Qi	QiNutRoom_Fri	used to	phr.	以前，曾经	习惯于	-
+Pam	GreenRainFinished	i guess	phr.	我猜，估计	-	-
+Pam	Tue2	used to	phr.	过去常常	习惯于	-
+Pam	Wed	laid off	phr.	被裁员，被解雇	-	一般指岗位削减导致失业
+Pam	Wed	up and running	phr.	正常运转，恢复运行	-	这里说公交车又能开了
+Pam	fall_Sun4	used to	phr.	过去常常	习惯于	-
+Pam	fall_Tue4	used to	phr.	以前，曾经	习惯于	-
+Pam	fall_Wed	i guess	phr.	看来，大概要	-	后面说的是无奈下的打算
+Pam	pamHouseUpgrade	catch	n.	隐藏的麻烦，附加条件	收获，捕获物	担心好事背后另有条件
+Pam	pamHouseUpgrade	not used to	phr.	不习惯，不适应	-	后接名词或动名词
+Pam	pamHouseUpgradeAnonymous	not used to	phr.	不习惯，不适应	-	后接名词或动名词
+Pam	pamHouseUpgradeAnonymous	some kind of	phr.	某种，某一类	-	-
+Pam	winter_Tue4	feels like	phr.	感觉像，仿佛	想要	-
+Pam	winter_Wed	up to	phr.	在忙什么，在做什么	-	搭配 what 询问近况或打算
+Pam	wonIceFishing	fair and square	phr.	堂堂正正，凭真本事	-	-
+Penny	AcceptBirthdayGift_Loved	not used to	phr.	不习惯，不适应	-	后接名词或动名词
+Penny	AcceptBirthdayGift_Negative	kind of you	phr.	你真好，真有心	-	这里用 kind 夸人体贴
+Penny	Mon_old	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Penny	Resort_Towel_2_Married	do you mind	phr.	可以麻烦你……吗	-	用问对方是否介意来提出请求
+Penny	Wed4	i guess	phr.	看来，大概吧	-	话里有点无奈
+Penny	eventSeen_34_memory_twoweeks	feel like	phr.	感觉，觉得	想要	-
+Penny	eventSeen_35_memory_oneweek	i guess	phr.	我想，大概吧	-	-
+Penny	event_cook1	mean it	phr.	说真的，出于真心	-	-
+Penny	event_family3	i see	phr.	原来如此，我明白了	-	-
+Penny	event_mail2	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Penny	event_old1	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Penny	event_old2	i guess	phr.	我想，大概吧	-	-
+Penny	event_speaker_kids1	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Penny	event_speaker_kids6	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Penny	event_speaker_kids6	kind of	phr.	有点，有些	-	-
+Penny	event_speaker_no	i guess	phr.	那就……吧	-	道别时语气有点迟疑
+Penny	fall_Mon4	kind of	phr.	有点，有些	-	-
+Penny	summer_Fri	used to	phr.	过去常常	习惯于	-
+Penny	summer_Mon4	i guess	phr.	这么说，也算是	-	在打趣地说起新的身份
+Penny	summer_Mon4	kind of	phr.	多少算是	-	夸人的语气比较轻松
+Pierre	Event_naga1	appreciate	v.	感激，感谢	欣赏	-
+Pierre	Fri	selection	n.	可供挑选的货品	选择	说的是对手店里的商品种类
+Pierre	Fri	slow	adj.	清淡的，不景气的	缓慢的	店主说最近顾客少了
+Pierre	Fri	spruce things up	phr.	让一切焕然一新	-	-
+Pierre	Sat	off your hands	phr.	从你手里接过来	-	这里是商人愿意把货收下
+Pierre	Sat	produce	n.	农产品，山货	-	这里指采集到的野生物产
+Pierre	Thu	fair	adj.	公道的，合理的	晴朗的，浅色的	这里说的是给出的价格
+Pierre	Thu	produce	n.	农产品，果蔬	-	这里是名词，重音在前
+Pierre	Thu2	appreciate	v.	感激，感谢	欣赏	-
+Pierre	Thu2	business	n.	惠顾，光顾	生意，企业	店主用来感谢顾客消费
+Pierre	Thu2	turning a decent profit	phr.	赚到一笔像样的利润	-	这里的 turn 表示获得
+Pierre	Tue6	used to	phr.	以前，曾经	习惯于	-
+Pierre	fall_Fri	spruce things up	phr.	让一切焕然一新	-	-
+Pierre	summer_Mon	stock up	phr.	囤货，备足存货	-	-
+Robin	AcceptGift_(O)Book_Woodcutting	what kind of	phr.	什么样的，哪种	-	询问事物的类别或特点
+Robin	Fri	warm up to	phr.	慢慢与……熟络	-	-
+Robin	Fri4	opens up to	phr.	向……敞开心扉	-	-
+Robin	cc_Begin	used to	phr.	以前，曾经	习惯于	-
+Robin	fall_Fri	i guess	phr.	我想，大概吧	-	-
+Robin	structureBuilt_Stable_memory_oneweek	get used to	phr.	渐渐习惯，适应	-	后接名词或动名词
+Sam	Event_band1	the kind of	phr.	那一类，那种	-	-
+Sam	Event_band2	the kind of	phr.	那一类，那种	-	-
+Sam	Event_band3	the kind of	phr.	那一类，那种	-	-
+Sam	Event_band4	the kind of	phr.	那一类，那种	-	-
+Sam	Fri	used to	phr.	以前，曾经	习惯于	-
+Sam	Fri4	used to	phr.	以前，曾经	习惯于	-
+Sam	Resort	cool	adj.	很棒的，很酷的	凉爽的	-
+Sam	Resort	some kind of	phr.	某种，某一类	-	-
+Sam	Resort_Shore	save up for	phr.	攒钱买	-	-
+Sam	Thu6_1	i guess	phr.	我猜，估计	-	-
+Sam	Thu6_2	i guess	phr.	我猜，估计	-	-
+Sam	Tue4	hang out	phr.	聚一聚，一起玩	-	-
+Sam	Wed6	cool	adj.	很棒的，很酷的	凉爽的	-
+Sam	breakUp	i guess	phr.	看来，大概吧	-	话里有点无奈
+Sam	breakUp	way off	phr.	大错特错	相距很远	这里说自己之前完全想错了
+Sam	eventSeen_4081148_memory_oneday	kind of	phr.	有点，有些	-	-
+Sam	eventSeen_45_memory_oneweek	cool	adj.	很棒的，很酷的	凉爽的	-
+Sam	eventSeen_733330_memory_oneday	i mean	phr.	我是说，呃	-	用来改口，修正刚说过的话
+Sam	fall_16	i guess	phr.	看来，照这么说	-	-
+Sam	fall_Fri	i guess	phr.	我猜，估计	-	-
+Sam	fall_Fri	used to	phr.	以前，曾经	习惯于	-
+Sam	fall_Sat4	i guess	phr.	我猜，估计	-	-
+Sam	fall_Thu6	i guess	phr.	我看，恐怕	-	-
+Sam	fall_Thu6_1	i guess	phr.	我想，大概吧	-	-
+Sam	fall_Thu6_1	kind of	phr.	有点，有些	-	-
+Sam	fall_Tue4	hang out	phr.	聚一聚，一起玩	-	-
+Sam	fall_Tue4	stop by	phr.	顺路来看看	-	-
+Sam	married_Sebastian	got hitched	phr.	结婚了	-	朋友谈论婚事时的随意说法
+Sam	married_Sebastian	hang out	phr.	聚一聚，一起玩	-	-
+Sam	spring_23	get work off	phr.	请假，不用去上班	-	-
+Sam	summer_Fri	used to	phr.	以前，曾经	习惯于	-
+Sam	summer_Tue4	hang out	phr.	聚一聚，一起玩	-	-
+Sam	winter_Thu6	getting used to	phr.	正慢慢习惯	-	-
+Sam	winter_Thu6	i guess	phr.	看来，照这么说	-	-
+Sam	winter_Tue4	catch up on	phr.	补上，补足	了解近况	这里说的是把欠的觉补回来
+Sam	winter_Tue4	hang out	phr.	聚一聚，一起玩	-	-
+Sam	winter_Tue4	missed	v.	少睡了，没补上的	错过，想念	-
+Sandy	Fri4	gotten used to	phr.	已经适应了	-	gotten 是美式过去分词
+Sandy	Thu4	some kind of	phr.	某种，某一类	-	-
+Sebastian	AcceptBirthdayGift_Negative	appreciate	v.	感激，领情	欣赏	客气地感谢对方的心意
+Sebastian	AcceptBirthdayGift_Negative	thought	n.	心意	想法	感谢对方费心挑选礼物
+Sebastian	AcceptGift_(O)227	get used to	phr.	渐渐习惯，适应	-	后接名词或动名词
+Sebastian	Fri_bad	i guess	phr.	我想，大概吧	-	放在句末，给说法留点余地
+Sebastian	Fri_old	hang out	phr.	闲逛，消磨时光	-	-
+Sebastian	GreenRain	kind of	phr.	有点，倒也有些	-	放在动词前，让表达更含蓄
+Sebastian	GreenRain_2	appreciate	v.	懂得珍惜	感激	-
+Sebastian	Resort_Wander_2	cool	adj.	很棒的，很酷的	凉爽的	-
+Sebastian	Sun4	i guess	phr.	我想，大概吧	-	放在句末，给说法留点余地
+Sebastian	Tue6	hang out	phr.	聚一聚，一起玩	-	-
+Sebastian	Wed2	never mind	phr.	算了，没什么	-	-
+Sebastian	breakUp	i guess	phr.	那就……吧	-	道别时语气有点迟疑
+Sebastian	eventSeen_4081148	kind of	phr.	有点，有些	-	-
+Sebastian	event_garage2	never mind	phr.	算了，没什么	-	-
+Sebastian	fall_26	feel like	phr.	仿佛，好像	想要	后接一个句子，表示自己的感受
+Sebastian	fall_Mon4	i guess	phr.	我看，恐怕	-	-
+Sebastian	fall_Tue10	felt like	phr.	曾觉得自己像	当时想要	-
+Sebastian	fall_Tue10	underdog	n.	不被看好的人	-	常指比赛中处于劣势的一方
+Sebastian	firstVisit_Railroad	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+Sebastian	summer_10	i guess	phr.	我想，大概吧	-	-
+Sebastian	summer_Mon6	i guess	phr.	我想，大概吧	-	-
+Sebastian	summer_Sun4	i guess	phr.	我猜，估计	-	-
+Sebastian	summer_Thu10	i guess	phr.	或许吧，我想可以	-	带着一点犹豫答应下来
+Sebastian	summer_Tue4	i guess	phr.	我想，大概吧	-	放在句末，给说法留点余地
+Sebastian	summer_Wed10	i guess	phr.	我想，大概吧	-	-
+Sebastian	winter_Mon8	i guess	phr.	看来，大概吧	-	话里有点无奈
+Sebastian	winter_Sat6	i guess	phr.	我猜，估计	-	-
+Sebastian	winter_Sat6	used to	phr.	已经习惯于	过去常常	这里的 to 后接名词或动名词
+Shane	Fri10	feels like	phr.	感觉，觉得	想要	-
+Shane	GreenRain_2	some kind of	phr.	某种，某一类	-	-
+Shane	Mon10	feel like	phr.	感觉，觉得	想要	-
+Shane	Mon4	came off as	phr.	给人……的印象	-	在为初次见面时的态度道歉
+Shane	Mon4	warm up to	phr.	慢慢喜欢，逐渐熟络	-	原本拘谨，后来放松亲近了
+Shane	Resort_Chair	hams	n.	大腿	火腿	把自己的腿比作火腿，带点自嘲
+Shane	Resort_Chair	marinating	v.	泡着，待着	腌制	拿自己当作浸在腌料里的火腿
+Shane	Sun	feel like	phr.	想要，有兴致做	觉得好像	后接动名词，说想不想做某事
+Shane	Thu4	i guess	phr.	我想，我大概是	-	边想边说，试着解释自己的想法
+Shane	Thu8	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Shane	Tue10	father figure	n.	像父亲一样的人	-	-
+Shane	Tue10	kind of like	phr.	有点像	-	-
+Shane	Wed8	feels like	phr.	感觉像，仿佛	想要	-
+Shane	Wed8	grown attached to	phr.	逐渐对……有了感情	-	这里说的是慢慢产生依恋
+Shane	Wed8	i guess	phr.	看来，照这么说	-	-
+Shane	Wed8	kind of	phr.	有点，有些	-	-
+Shane	Wed8	ragtag	adj.	杂七杂八凑在一起的	-	-
+Shane	breakUp	i guess	phr.	看来，大概吧	-	话里有点无奈
+Shane	event_room2	cool	adj.	很棒的，很酷的	凉爽的	-
+Shane	event_stadium1	i guess	phr.	嗯，也许吧	-	表示接受，但语气还有些保留
+Shane	pamHouseUpgrade	could use	phr.	也想要，正需要	可以使用	半开玩笑地说自己也缺钱
+Shane	pamHouseUpgradeAnonymous	that kind of	phr.	那样的，那种	-	-
+Vincent	Mon	big brother	n.	哥哥	-	这里的 big 指年龄较大
+Vincent	Mon	wanna	phr.	想要	-	want to 的口语写法
+Vincent	Sat	pick	v.	挑选，选定	采摘	指自己决定要读哪本书
+Vincent	Tue	gummies	n.	软糖	-	-
+Vincent	Tue6	wanna	phr.	想要	-	want to 的口语写法
+Vincent	Wed	bugs	n.	小虫子	程序错误	-
+Vincent	Wed	gets mad	phr.	生气，发火	-	-
+Vincent	Wed	wanna	phr.	想要	-	want to 的口语写法
+Vincent	reject_869	find	n.	找到的好东西	-	这里是名词，指发现的物品
+Willy	AcceptGift_(O)682	what kind of	phr.	什么样的，哪种	-	询问事物的类别或特点
+Willy	AcceptGift_(O)SkillBook_1	a pretty penny	phr.	一大笔钱	-	表示很贵，语气轻松
+Willy	AcceptGift_(O)SkillBook_1	angler	n.	钓鱼人，钓手	-	-
+Willy	AcceptGift_(O)SkillBook_1	bobber	n.	钓鱼用的浮漂	-	-
+Willy	Fair_Judged	i guess	phr.	我猜，估计	-	-
+Willy	Fri	biting	v.	咬钩，上钩	咬，叮	-
+Willy	Mon4	set your mind to	phr.	下决心做，专心去做	-	-
+Willy	MovieInvitation	head over	phr.	动身过去	-	这里的 head 表示前往
+Willy	MovieInvitation	kind of ye	phr.	你真好，真有心	-	方言里的 ye 就是 you
+Willy	Sun	bite	v.	咬钩，上钩	咬，叮	-
+Willy	Sun	line	n.	钓线，鱼线	线条，队伍	-
+Willy	Sun	tackle	n.	钓具，钓鱼配件	-	作动词也可指着手处理难题
+Willy	Sun10	skipper	n.	船长，老船长	-	这里用船长来亲切地称呼对方
+Willy	Thu2	in these parts	phr.	在这一带	-	-
+Willy	Thu2	stand a chance	phr.	有机会，有希望成功	-	这里指有机会钓到珍稀鱼
+Willy	Wed6	special kind of	phr.	一种特殊的	-	-
+Willy	accept_869	could use	phr.	能用得上	正需要	对方猜这东西会对你有用
+Willy	accept_869	washed up	phr.	被冲上岸	洗过	-
+Wizard	AcceptGift_(O)StardropTea	fine	adj.	很好的，出色的	精细的	-
+Wizard	Fri6	split	v.	分手，分开了	劈开，分裂	说的是感情上的分离
+Wizard	GreenRain_2	trifled with	phr.	被轻视，被随便对待	-	前面是否定，意为不可小觑
+Wizard	Sat2	headway	n.	进展，进步	-	常和 make 搭配
+Wizard	Tue	leave me be	phr.	别打扰我	-	语气生硬，想独处时用
+Wizard	Tue8	dabbling in	phr.	略有涉猎，尝试接触	-	-
+Wizard	accept_868	infused with	phr.	注入了，充满	-	-
+Wizard	roommates_Krobus	parties	n.	双方，当事人	聚会，政党	指共同生活的两个人
+rainy	Maru	kind of	phr.	有点，有些	-	-
+rainy	Sandy	kind of	phr.	有点，倒也有些	-	放在动词前，让表达更含蓄

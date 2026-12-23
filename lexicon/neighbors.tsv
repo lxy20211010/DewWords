@@ -1,0 +1,43 @@
+# 左侧词 | 右侧词 | 匹配内容 | 词性 | 主释义 | 其他义 | 语感。列以 Tab 分隔，- 不限制，^ 页首，同行优先。
+-	you|i|we|they|she|he|it	can	aux.	能不能，可以	-	-
+a|the|tin	-	can	n.	罐子	-	-
+the|a|our|my	-	well	n.	水井	-	-
+how|very|so|quite|pretty	-	well	adv.	好，顺利	-	-
+^	-	well	int.	嗯，好吧	-	-
+is|was|it's|that's|are|were	-	mine	pron.	我的	矿井	-
+a|the|this	-	mine	n.	矿井	-	-
+-	copper|iron|ore|gold	mine	v.	开采，挖矿	-	-
+a|the|my	-	saw	n.	锯子	-	-
+i|we|you|they|he|she|never	-	saw	v.	看见了 (see)	锯子	-
+in|this|next|last|during|the	-	fall	n.	秋天	落下	-
+-	leaves|festival|season|crops	fall	n.	秋季	-	-
+-	down|off|over|into	fall	v.	跌落，倒下	秋天	-
+in|this|next|last|during|every	-	spring	n.	春天	泉水	-
+turn|your|my	-	left	adv.	向左，左边	-	-
+the	-	left	n.	左边	-	-
+she|he|we|they|i	-	left	v.	离开了，留下了	左边	-
+the|some|of|cold|hot|fresh|drinking	-	water	n.	水	-	-
+-	the|my|your|our|these|those|crops|flowers|plants	water	v.	给……浇水	水	-
+-	sad|funny|hard|scary|difficult|like|weird|tired|lonely|hungry|cool|busy|nervous|nice|dirty|cute|sick|worried|cold|warm|strange|boring|sweet|shy|embarrassed|late|quiet	kind of	adv.	有点，有些	-	让后面的语气更缓和
+is|are|was|were|be|been|being|it's|they're	build|catch|clear|chop|cut|make|keep|grow|open|cook|craft|find|plant|collect|harvest|store|water|turn|help|create|repair|clean|carry|feed|pick|remove|protect|hold|break|dig|unlock|power|process|move|take|do	used to	phr.	被用来	过去常常	这里说明某物的用途
+am|is|are|was|were|be|been|being|i'm|he's|she's|it's|you're|we're|they're|not|still|already|never	waking|getting|having|being|seeing|hearing|opening|cooking|fishing|going|living|eating|working|sleeping|walking|running|riding|growing|doing|it|this|that|the|my|our|people|life	used to	phr.	习惯于	过去常常	强调对某事的熟悉程度
+-	doing|going|eating|taking|getting|seeing|having|playing|talking|walking|fishing|sleeping|cooking|buying|leaving|staying|running|swimming|dancing|working	feel like	phr.	想要做，有兴致做	觉得好像	后接动名词，表达意愿
+-	i|we|you|he|she|they|it's|i'm|you're|we're|he's|she's|they're|my|everything	feel like	phr.	觉得，感觉好像	想要	-
+-	it|this|them|that	could use	phr.	可以使用	-	-
+-	good|well|bad|nice|big|cool|sure|much|late|hard|great|far|easy|quiet|peaceful|busy|funny|happy|tough|small|close|hot|cold|tired|scary|sweet|sad|cheap|important|interesting|strong|rare|early|excited	pretty	adv.	相当，挺	漂亮的	-
+-	face|girl|flowers|dress|flower|eyes|picture|hair	pretty	adj.	漂亮的	-	-
+-	on|in|at|here|there	right	adv.	正好，就在	右边	-
+turn|your|my	-	right	adv.	向右，右边	-	-
+you're|that's|exactly|absolutely	-	right	adj.	正确的，对的	右边	-
+# 任务信、日志与物品说明
+^	-	journal	n.	任务日志	日记，期刊	-
+-	pumpkins	carving	v.	雕刻，刻出图案	-	-
+cow's	-	delight	n.	喜爱的东西	喜悦	-
+-	fish	causes	v.	使，让	引起	后接对象和带 to 的动词
+causes	to	fish	n.	鱼	钓鱼	这里的单复数形式相同
+to	faster|even	bite	v.	咬钩，上钩	咬	-
+bite	-	faster	adv.	更快地	-	-
+first	a|the|your	be attached to	phr.	被装到……上	-	这里指把鱼饵挂到鱼竿上
+^|can	water	used to	phr.	用于，用来	过去常常	工具说明里省略了主语和系动词
+it	be	can	aux.	可以，能够	-	-
+be	-	refilled	v.	重新装满	-	前缀 re- 表示再一次

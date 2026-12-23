@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+*.dll
+*.pdb
+/art/
+/sound/
+/ecdict.csv
+/pixel.ttf
+/*forms.tsv
+/formcounts.tsv
+/src/config.json
+/src/.config-*.tmp
+/src/settings.json
+/src/record-*.json
