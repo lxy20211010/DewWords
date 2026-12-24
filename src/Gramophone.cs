@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using StardewValley.Locations;
 using StardewValley.Objects;
 
 namespace DewWords;
@@ -18,20 +20,20 @@ internal sealed class Gramophone
     internal const string Definition=@"Pelican Town Gramophone/decor/1 2/1 1/1/0/0/Pelican Town Gramophone/0/Mods\"+Id+"/false";
     private readonly IModHelper helper;
     private readonly IMonitor log;
+    private readonly string modId;
     private string? key;
+    private int retries;
     private bool checkedWorld,notified,recordReadOnly;
     internal ListeningDay? Today {get;private set;}
     internal RecordSide? Yesterday {get;private set;}
-    internal static bool Solo=>Context.IsMainPlayer&&!Context.IsMultiplayer&&!Context.IsSplitScreen;
-
-    internal Gramophone(IModHelper helper,IMonitor log)
+    internal Gramophone(IModHelper helper,IMonitor log,string modId)
     {
-        this.helper=helper;this.log=log;
+        this.helper=helper;this.log=log;this.modId=modId;
         // Keep the item definition available when learning is off, including during save loading.
         helper.Events.Content.AssetRequested+=Request;
         helper.Events.GameLoop.Saved+=Saved;
-        helper.Events.GameLoop.ReturnedToTitle+=(_,_)=>{key=null;Today=null;Yesterday=null;checkedWorld=notified=false;};
-        helper.ConsoleCommands.Add("dewwords_claim","Claim an undelivered gramophone in your farmhouse.",Claim);
+        helper.Events.GameLoop.ReturnedToTitle+=(_,_)=>{CancelDelivery();key=null;Today=null;Yesterday=null;checkedWorld=notified=false;};
+        helper.ConsoleCommands.Add("dewwords_claim","Claim an undelivered gramophone in your farmhouse or cabin.",Claim);
     }
     private static void Request(object? sender,AssetRequestedEventArgs e)
     {
@@ -42,9 +44,9 @@ internal sealed class Gramophone
     }
     internal void StartDay()
     {
-        if(!Solo)return;
+        if(Context.IsSplitScreen)return;
         int day=Game1.Date.TotalDays;
-        if(Today?.Day==day)return;
+        if(Today?.Day==day){CheckHome();return;}
         Today=new ListeningDay(day);
         if(key==null){
             key=RecordKey(Game1.uniqueIDForThisGame,Game1.player.UniqueMultiplayerID);
@@ -60,12 +62,13 @@ internal sealed class Gramophone
             }
         }
         if(Yesterday?.ValidFor(day)!=true)Yesterday=null;
-        Deliver(false);
+        CheckHome();
     }
     internal static string RecordKey(ulong game,long farmer)=>$"record-{game}-{farmer}";
     private void Saved(object? sender,SavedEventArgs e)
     {
-        if(!Solo||Today==null||key==null)return;
+        CancelDelivery();
+        if(Context.IsSplitScreen||Today==null||key==null)return;
         var record=Today.Finish();
         Today=null;
         if(record==null&&Yesterday==null)return;
@@ -76,49 +79,122 @@ internal sealed class Gramophone
     }
     private void Claim(string command,string[] args)
     {
-        if(Today==null||!Context.IsPlayerFree||!Solo||Game1.currentLocation!=Utility.getHomeOfFarmer(Game1.player)){
-            log.Log("Use this command at home in single-player.",LogLevel.Info);
+        if(Today==null||Context.IsSplitScreen||!Context.IsPlayerFree||
+            Game1.currentLocation is not FarmHouse home||home.NameOrUniqueName!=Game1.player.homeLocation.Value){
+            log.Log("Use this command in your own farmhouse or cabin.",LogLevel.Info);
             return;
         }
-        Deliver(true);
+        if(!Deliver(true))log.Log("Waiting for your cabin and the host's DewWords installation.",LogLevel.Info);
     }
-    internal void Deliver(bool inventory)
+
+    // A new farmhand may still be creating their character at DayStarted.
+    // Retry briefly after control returns. No polling once the cabin is ready.
+    internal void CheckHome()
     {
-        var player=Game1.player;
-        if(player.modData.ContainsKey(Delivered)){
-            if(inventory)log.Log("Gramophone already delivered.",LogLevel.Info);
+        CancelDelivery();
+        if(Context.IsSplitScreen||Deliver(false))return;
+        retries=5;
+        helper.Events.GameLoop.OneSecondUpdateTicked+=Retry;
+    }
+    internal void CancelDelivery()
+    {
+        if(retries==0)return;
+        helper.Events.GameLoop.OneSecondUpdateTicked-=Retry;
+        retries=0;
+    }
+    private void Retry(object? sender,OneSecondUpdateTickedEventArgs e)
+    {
+        if(Context.IsSplitScreen||Today==null){CancelDelivery();return;}
+        if(!Context.IsPlayerFree)return;
+        if(Deliver(false)){CancelDelivery();return;}
+        if(retries>1){retries--;return;}
+        CancelDelivery();
+        log.LogOnce("Gramophone delivery pending. Re-enter your home. In co-op, check that the host has DewWords.",LogLevel.Info);
+    }
+
+    internal static bool OwnCabin(Cabin cabin,Farmer player)=>
+        player.isCustomized.Value&&!string.IsNullOrEmpty(player.homeLocation.Value)&&cabin.NameOrUniqueName==player.homeLocation.Value&&
+        cabin.owner?.UniqueMultiplayerID==player.UniqueMultiplayerID;
+
+    // A receipt belongs to the resident of this cabin. A move, demolition
+    // or reassignment must not transfer the old resident's entitlement.
+    internal static bool Received(FarmHouse home,Farmer player)=>home is Cabin
+        ?home.modData.TryGetValue(Delivered,out var resident)&&resident==player.UniqueMultiplayerID.ToString(CultureInfo.InvariantCulture)
+        :player.modData.ContainsKey(Delivered);
+    internal static void MarkDelivered(FarmHouse home,Farmer player)
+    {
+        if(home is Cabin)home.modData[Delivered]=player.UniqueMultiplayerID.ToString(CultureInfo.InvariantCulture);
+        else player.modData[Delivered]="1";
+    }
+
+    private bool LegacyItemExists(Farmer player)
+    {
+        foreach(var item in player.Items)
+            if(item is Furniture furniture&&IsGramophone(furniture))return true;
+        // A farm opened in single-player can still contain other players' cabins.
+        if(!Context.IsMainPlayer||Context.IsMultiplayer||checkedWorld)return false;
+        checkedWorld=true;
+        foreach(var farmer in Game1.getAllFarmers())
+            if(farmer.UniqueMultiplayerID!=player.UniqueMultiplayerID)return false;
+        return Utility.doesItemExistAnywhere("(F)"+Id);
+    }
+
+    // Only the local resident places furniture, using the game's synchronized
+    // fields. A farmhand must be in the live cabin, never a remote map copy.
+    private bool Deliver(bool inventory)
+    {
+        try{
+            var player=Game1.player;
+            FarmHouse home;
+            if(Context.IsMainPlayer){
+                home=Utility.getHomeOfFarmer(player);
+                if(home==null||home is Cabin)return false;
+            }else{
+                if(!Context.IsPlayerFree||string.IsNullOrEmpty(player.homeLocation.Value))return false;
+                if(Game1.currentLocation is not Cabin cabin||cabin.NameOrUniqueName!=player.homeLocation.Value)return true;
+                if(cabin.Root==null||!OwnCabin(cabin,player))return false;
+                home=cabin;
+            }
+            if(Received(home,player)){
+                if(inventory)log.Log("Gramophone already delivered.",LogLevel.Info);
+                return true;
+            }
+            if(home is Cabin&&helper.Multiplayer.GetConnectedPlayer(Game1.MasterPlayer.UniqueMultiplayerID)?.GetMod(modId)==null)
+                return false;
+            if(ExistsAtHome(home)||LegacyItemExists(player)){
+                MarkDelivered(home,player);
+                log.Log("Existing gramophone found. Delivery restored.",LogLevel.Info);
+                return true;
+            }
+            Place(home,player,inventory);
+            return true;
+        }catch(Exception ex){
+            log.LogOnce("Gramophone unavailable: "+ex.Message,LogLevel.Warn);
+            return false;
+        }
+    }
+
+    private void Place(FarmHouse home,Farmer player,bool inventory)
+    {
+        var item=ItemRegistry.Create<Furniture>("(F)"+Id,allowNull:true);
+        if(item==null||item.getTilesWide()!=1||item.getTilesHigh()!=1)
+            throw new InvalidOperationException("Check the gramophone furniture asset.");
+        string destination="backpack";
+        if(inventory){
+            if(!player.addItemToInventoryBool(item,false)){
+                log.Log("Make room in your backpack first.",LogLevel.Info);
+                return;
+            }
+        }else if(!GramophonePlacement.TryPlace(home,item,out destination)){
+            if(!notified){
+                Game1.showGlobalMessage("DewWords: Clear a table or some floor space, then re-enter your home.");
+                log.Log("No safe spot for the gramophone. Clear space and re-enter, or use dewwords_claim at home.",LogLevel.Info);
+                notified=true;
+            }
             return;
         }
-        try{
-            var home=Utility.getHomeOfFarmer(player);
-            if(home==null)return;
-            // Older saves can lack the receipt. Check other rooms and storage only once per load.
-            if(ExistsAtHome(home)||(!checkedWorld&&Utility.doesItemExistAnywhere("(F)"+Id))){
-                player.modData[Delivered]="1";
-                log.Log("Existing gramophone found. Delivery restored.",LogLevel.Info);
-                return;
-            }
-            checkedWorld=true;
-            var item=ItemRegistry.Create<Furniture>("(F)"+Id,allowNull:true);
-            if(item==null||item.getTilesWide()!=1||item.getTilesHigh()!=1)
-                throw new InvalidOperationException("Check the gramophone furniture asset.");
-            string destination="backpack";
-            if(inventory){
-                if(!player.addItemToInventoryBool(item,false)){
-                    log.Log("Make room in your backpack first.",LogLevel.Info);
-                    return;
-                }
-            }else if(!GramophonePlacement.TryPlace(home,item,out destination)){
-                if(!notified){
-                    Game1.showGlobalMessage("DewWords: Clear a table or some floor space, then re-enter your home.");
-                    log.Log("No safe spot for the gramophone. Clear space and re-enter, or use dewwords_claim at home.",LogLevel.Info);
-                    notified=true;
-                }
-                return;
-            }
-            player.modData[Delivered]="1";
-            log.Log("Gramophone delivered to "+destination+".",LogLevel.Info);
-        }catch(Exception ex){log.LogOnce("Gramophone unavailable: "+ex.Message,LogLevel.Warn);}
+        MarkDelivered(home,player);
+        log.Log("Gramophone delivered to "+destination+".",LogLevel.Info);
     }
     internal static bool ExistsAtHome(GameLocation home)
     {

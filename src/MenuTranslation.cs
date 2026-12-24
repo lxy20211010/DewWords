@@ -12,9 +12,10 @@ namespace DewWords;
 // spelling with conflicting translations in one table is not a reliable match.
 internal sealed partial class MenuTranslation
 {
-    internal readonly Translation Dialogue=new();
+    internal readonly Translation Dialogue;
+    internal MenuTranslation()=>Dialogue=new Translation(DialogueParameter);
     private readonly Dictionary<string,OfficialText> pairs=new(StringComparer.Ordinal);
-    private OfficialText Pair(string name)
+    internal OfficialText Pair(string name)
     {
         if(!pairs.TryGetValue(name,out var pair))
             pairs[name]=pair=name=="Strings/Objects"?Pickups.Names:new OfficialText(name);
@@ -24,7 +25,7 @@ internal sealed partial class MenuTranslation
     private readonly Dictionary<string,string> menuFormats=new(StringComparer.Ordinal);
     private readonly Dictionary<string,string> itemFormats=new(StringComparer.Ordinal);
     private static readonly Regex AttributeLine=new(@"\A([+-]?[0-9]+(?:\.[0-9]+)?)(?:-([0-9]+))?( [A-Za-z. ]+)\z");
-    private static readonly Regex Money=new(@"^(Current Funds|Total Earnings): ([0-9]{1,3}(?:,[0-9]{3})*|[0-9]+)g$");
+    private static readonly Regex Money=new(@"^(Current Funds|Total Earnings|Your Funds|Farm Earnings): ([0-9]{1,3}(?:,[0-9]{3})*|[0-9]+)g$");
     private static readonly Regex DateLine=new(@"^Day ([1-9]|1[0-9]|2[0-8]) of (Spring|Summer|Fall|Winter), Year ([1-9][0-9]*)$");
     private static readonly Regex Days=new(@"\A(0|[1-9][0-9]*) (Days?)\z");
     private static readonly Regex Age=new(@"\AAge: (?:1 month|([2-9]|[1-9][0-9]+) months)( \(Baby\))?\z");
@@ -54,13 +55,15 @@ internal sealed partial class MenuTranslation
 
     internal void Clear()
     {
-        tables.Clear();pairs.Clear();menuFormats.Clear();itemFormats.Clear();ClearItemText();
+        tables.Clear();pairs.Clear();menuFormats.Clear();itemFormats.Clear();letterFormats.Clear();ClearItemText();
         Dialogue.Clear();QuestTranslation.Clear();ClearEventText();
     }
 
     private static void Add(Dictionary<string,string?> table,string en,string zh)
     {
-        string key=Key(en);
+        // SpriteText uses ^ for a line break. Keep raw NPC scripts out of
+        // this conversion: Translation.Match handles their gender switches.
+        string key=Key(en.Replace('^','\n'));
         zh=zh.Trim().Replace('^','\n');
         if(key.Length==0||zh.Length==0||key==zh||zh.IndexOfAny(Control)>=0)return;
         // A numeric percentage is ordinary prose. Never display an unresolved %command.
@@ -93,7 +96,7 @@ internal sealed partial class MenuTranslation
     private Dictionary<string,string?> Index(string name)
     {
         if(tables.TryGetValue(name,out var found))return found;
-        var result=new Dictionary<string,string?>(StringComparer.Ordinal);
+        var result=new Dictionary<string,string?>(name=="Buildings"?StringComparer.OrdinalIgnoreCase:StringComparer.Ordinal);
         tables[name]=result;
         try{
             if(name is "Data/SecretNotes" or "Data/Achievements"){
@@ -103,7 +106,7 @@ internal sealed partial class MenuTranslation
                     if(!localized.TryGetValue(id,out var zh))continue;
                     if(name=="Data/SecretNotes"){
                         string player=Game1.player?.Name??"@";
-                        Add(result,en.Split('%',2)[0].Replace('^','\n').Replace("@",player),zh.Split('%',2)[0].Replace("@",player));
+                        Add(result,en.Split('%',2)[0].Replace("@",player),zh.Split('%',2)[0].Replace("@",player));
                     }
                     else{
                         var a=en.Split('^');var b=zh.Split('^');
@@ -117,13 +120,14 @@ internal sealed partial class MenuTranslation
             }
             // Discard raw tables that are only needed to construct the lookup index.
             string path=name.StartsWith("Data/",StringComparison.Ordinal)?name:"Strings/"+name;
-            var pair=name is "UI" or "StringsFromCSFiles" or "Objects" or "Tools" or "Locations" or
+            var pair=name is "UI" or "StringsFromCSFiles" or "Objects" or "Tools" or "Locations" or "Buildings" or "FarmAnimals" or
                 "1_6_Strings" or "SpecialOrderStrings" or "BigCraftables" or "Data/Boots" or "Data/hats"
                 ?Pair(path):new OfficialText(path);
             foreach(var (id,en) in pair.English){
                 if(string.IsNullOrEmpty(en)||!pair.Chinese.TryGetValue(id,out string? zh)||string.IsNullOrEmpty(zh))continue;
                 // Keep only known formats from the same local resource pass.
                 if(name=="UI"&&id is ("Inventory_FarmName" or "Inventory_CurrentFunds" or "Inventory_TotalEarnings" or
+                    "Inventory_CurrentFunds_Separate" or "Inventory_TotalEarnings_Separate" or
                     "AnimalQuery_AgeN" or "Billboard_Year" or "Billboard_Birthday" or "Billboard_SBirthday")||
                     name=="StringsFromCSFiles"&&id is ("Utility.cs.5678" or "Utility.cs.5680" or "Utility.cs.5681" or
                     "Utility.cs.5682" or "Utility.cs.5683" or "QuestLog.cs.11374" or "QuestLog.cs.11375"))
@@ -147,7 +151,13 @@ internal sealed partial class MenuTranslation
                         Add(result,string.Format(ui.English[label],a[slot]),string.Format(ui.Chinese[label],b[slot]));
                     }
                 }
-                else if(name=="Notes")Add(result,en.Replace('^','\n'),zh);
+                else if(name=="Locations"&&id.StartsWith("ScienceHouse_Renovation_",StringComparison.Ordinal)||
+                    name=="1_6_Strings"&&id.StartsWith("Renovation_",StringComparison.Ordinal)){
+                    // The catalogue, tooltip and placement prompt use separate fields.
+                    var a=en.Split('/');var b=zh.Split('/');
+                    if(a.Length==3&&b.Length==3)
+                        for(int i=0;i<3;i++)Add(result,a[i],b[i]);
+                }
                 else if(name=="Data/Quests"){
                     var english=en.Split('/');var chinese=zh.Split('/');
                     for(int i=1;i<=3&&i<english.Length&&i<chinese.Length;i++)Add(result,english[i],chinese[i]);
@@ -159,7 +169,7 @@ internal sealed partial class MenuTranslation
                         s=Regex.Replace(s,@"%item\b.*?%%","",RegexOptions.Singleline);
                         return s.Replace('^','\n').Replace("@",Game1.player?.Name??"@");
                     }
-                    Add(result,Body(ea[0]),Body(ca[0]));
+                    AddLetter(result,Body(ea[0]),Body(ca[0]));
                 }
                 else Add(result,en,zh);
             }
@@ -212,8 +222,15 @@ internal sealed partial class MenuTranslation
         return null;
     }
 
-    private string? InventoryLine(string text)
+    private string? InventoryLine(string text,bool tip=false)
     {
+        if(tip){
+            // InventoryPage joins the level and farmer rank into one tooltip.
+            if(!text.StartsWith("Level ",StringComparison.Ordinal))return null;
+            int line=text.IndexOf('\n');
+            if(line<1||CounterText(text[..line].Trim(),"Inventory_PortraitHover_Level") is not string level)return null;
+            return FarmerRank(Key(text[(line+1)..])) is string rank?level+"\n"+rank:null;
+        }
         // Only use values from the captured line, even if the player's balance changed.
         if(text.EndsWith(" Farm",StringComparison.Ordinal)&&text.Length>5){
             Index("UI");
@@ -236,7 +253,7 @@ internal sealed partial class MenuTranslation
     internal string? Resolve(string source,IClickableMenu? menu,bool item=false)
     {
         try{
-            string key=Key(source);
+            string key=Key(source.Replace('^','\n'));
             if(key.Length==0)return null;
             if(menu is DialogueBox box){
                 if(key==Sample.Practice.Replace('^',' '))return TranslationPanel.Example;
@@ -244,6 +261,7 @@ internal sealed partial class MenuTranslation
                 if(NpcText(key,box) is string reaction)return reaction;
                 if(Translation.CurrentLine(box.characterDialogue) is string line&&Key(line).Contains(key,StringComparison.Ordinal)
                     &&Dialogue.Resolve(box) is string dialogue)return dialogue;
+                if(PromptText(key,box,source) is string prompt)return prompt;
                 if(box.characterDialogue?.TranslationKey==null&&key.Length>8){
                     string? extra=Index("Data/ExtraDialogue").GetValueOrDefault(key);
                     if(extra!=null)return extra;
@@ -271,7 +289,8 @@ internal sealed partial class MenuTranslation
             if(item&&ItemAttribute(key) is string stat)return stat;
             if(!item&&menu is (SpecialOrdersBoard or QuestLog)&&
                 Index("SpecialOrderStrings").GetValueOrDefault(key) is string order)return order;
-            if(!item&&menu is GameMenu game&&game.currentTab==GameMenu.inventoryTab&&InventoryLine(source) is string field)return field;
+            if((visible is InventoryPage||menu is GameMenu game&&game.currentTab==GameMenu.inventoryTab)&&
+                InventoryLine(source,item) is string field)return field;
             if(menu is GameMenu&&Index("Data/Achievements").GetValueOrDefault(key) is string achievement)return achievement;
             if(menu is QuestLog&&Index("Data/Quests").GetValueOrDefault(key) is string quest)return quest;
             if(LevelText(key,menu,item) is string level)return level;

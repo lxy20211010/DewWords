@@ -64,7 +64,7 @@ public sealed class ModEntry: Mod,IHudBlit
     {
         settings=new PlayerSettings(helper.Data,helper.DirectoryPath,message=>Monitor.Log(message,LogLevel.Warn));
         config=settings.Load();
-        gramophone=new Gramophone(helper,Monitor);
+        gramophone=new Gramophone(helper,Monitor,ModManifest.UniqueID);
         voice=new Voice();
         voice.Configure(config);
         if(config.VoiceEnabled)_=new SpeechMixer(voice,helper.Events.GameLoop,Monitor);
@@ -83,8 +83,8 @@ public sealed class ModEntry: Mod,IHudBlit
         helper.Events.Player.Warped+=(_,e)=>{
             if(!e.IsLocalPlayer)return;
             voice.Stop();
-            if(enabled&&e.NewLocation is FarmHouse&&gramophone.Today!=null&&Gramophone.Solo)
-                gramophone.Deliver(false);
+            if(enabled&&config.GramophoneEnabled&&e.NewLocation is FarmHouse&&gramophone.Today!=null)
+                gramophone.CheckHome();
         };
         helper.Events.Display.MenuChanged+=(_,e)=>{
             menus.Cancel();preview=false;Clear();
@@ -98,7 +98,7 @@ public sealed class ModEntry: Mod,IHudBlit
 
     private void StartWelcome(object? sender,SaveLoadedEventArgs args)
     {
-        if(!English||!Gramophone.Solo)return;
+        if(!English||Context.IsSplitScreen)return;
         Helper.Events.GameLoop.SaveLoaded-=StartWelcome;
         var hint=new BindingHint(config.Bindings,config.ControllerEnabled);
         bool drawn=false;
@@ -205,7 +205,7 @@ public sealed class ModEntry: Mod,IHudBlit
             return;
         }
         if(hud){
-            try{pickups.Prepare();}
+            try{pickups.Prepare(translation);}
             catch(Exception ex){
                 pickupFault=true;
                 Monitor.Log("Pickup names unavailable: "+ex.Message,LogLevel.Warn);
@@ -238,7 +238,7 @@ public sealed class ModEntry: Mod,IHudBlit
         if(gramophone.Today==null)return;
         bool padAction=e.Button==SButton.ControllerA;
         if(padAction ? !config.ControllerEnabled : !Bound(e.Button,Game1.options.actionButton))return;
-        if(!Context.IsPlayerFree||!Gramophone.Solo||Game1.eventUp||
+        if(!Context.IsPlayerFree||Context.IsSplitScreen||Game1.eventUp||
            Game1.player.UsingTool||Game1.player.isEating)return;
         // A gamepad can leave the cursor over an unrelated object. Only consider the facing tile.
         var tile=padAction?Utility.getTranslatedVector2(Game1.player.Tile,Game1.player.FacingDirection,1):
@@ -290,6 +290,7 @@ public sealed class ModEntry: Mod,IHudBlit
             Helper.Input.Suppress(e.Button);
             enabled=!enabled;preview=false;Clear();
             if(!enabled){
+                gramophone.CancelDelivery();
                 voice.Stop();
                 menus.Cancel();
                 MenuLookup.Active?.exitThisMenu(false);
@@ -349,7 +350,7 @@ public sealed class ModEntry: Mod,IHudBlit
         if(index>=0)day.Word(current.Lookup(index),male);
         else{
             string? line=Translation.CurrentLine(owner?.characterDialogue);
-            day.Line(text,line?.Trim()==text.Trim()?translation.Dialogue.Resolve(owner!):null,male);
+            day.Line(text,line!=null&&line.Trim()==text.Trim()?translation.Resolve(line,owner):null,male);
         }
     }
     internal static bool UseMaleVoice(Gender? gender)=>gender==Gender.Male;

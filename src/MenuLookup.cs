@@ -23,7 +23,7 @@ internal sealed class MenuLookup
     {
         this.mod=mod;this.log=log;this.options=options;this.voice=voice;
         helper.Events.GameLoop.GameLaunched+=(_,_)=>{
-            try{MenuCapture.Install(id);available=true;}
+            try{MenuCapture.Install(id,message=>log.Log(message,LogLevel.Warn));available=true;}
             catch(Exception ex){log.Log("Menu lookup unavailable. Dialogue and board lookup still work. "+ex,LogLevel.Warn);}
         };
         helper.Events.Display.RenderingActiveMenu+=(_,e)=>Begin(e.SpriteBatch);
@@ -34,29 +34,39 @@ internal sealed class MenuLookup
     {
         capture.Clear();probe.Clear();requested=probing=false;target=null;sign=default;
     }
-    internal static ReadingMenu? Active=>Game1.activeClickableMenu?.GetChildMenu() as ReadingMenu;
+    // The vanilla carpenter can open paint, then appearance, on top of
+    // the same parent. Never traverse or replace an unknown child.
+    internal static IClickableMenu? Focus(IClickableMenu? root)
+    {
+        if(root is CarpenterMenu&&root.GetChildMenu() is BuildingPaintMenu paint)root=paint;
+        if(root is CarpenterMenu or BuildingPaintMenu&&root.GetChildMenu() is BuildingSkinMenu skin)return skin;
+        return root;
+    }
+    private static IClickableMenu? Current=>Focus(Game1.activeClickableMenu);
+    internal static ReadingMenu? Active=>Current?.GetChildMenu() as ReadingMenu;
     internal void ShowSign(SpriteBatch batch)
     {
-        target=Game1.activeClickableMenu;
+        target=Current;
         sign=mod.DrawHint(batch);
     }
     // Only a real parent menu can own a reader. Never inspect the world HUD or claim its buttons.
-    internal static bool Supports(IClickableMenu? menu)=>
+    internal static bool Supports(IClickableMenu? menu,bool duringEvent=false)=>
         menu!=null&&menu is not (RecordMenu or ReadingMenu or DialogueBox{transitioning:true})&&menu.GetChildMenu()==null&&
+        (!duringEvent||menu is ShopMenu or ItemGrabMenu or StorageContainer or ItemListMenu or TutorialMenu or DialogueBox {isQuestion:true})&&
         !(menu is DialogueBox box&&ModEntry.PlainDialogue(box,box))&&
         !(menu is Billboard board&&Board.Daily(board)&&Game1.questOfTheDay!=null);
-    private bool Allowed(IClickableMenu? menu)=>available&&Supports(menu)&&Context.IsWorldReady&&!Game1.eventUp&&
+    private bool Allowed(IClickableMenu? menu)=>available&&Supports(menu,Game1.eventUp)&&Context.IsWorldReady&&
         !(menu is GameMenu&&GameMenu.forcePreventClose)&&!Game1.game1.takingMapScreenshot&&Game1.game1.IsActiveNoOverlay&&!Game1.IsChatting&&Game1.textEntry==null&&
         Game1.keyboardDispatcher?.Subscriber is not TextBox {Selected:true}&&Game1.uiViewport.Width>=310&&Game1.uiViewport.Height>=200;
     internal bool Clicked(SButton button)
     {
-        if(button!=SButton.MouseLeft||sign.W==0||target==null||target!=Game1.activeClickableMenu)return false;
+        if(button!=SButton.MouseLeft||sign.W==0||target==null||target!=Current)return false;
         var mouse=Game1.getMousePosition(true);
         return sign.Hit(mouse.X,mouse.Y);
     }
     internal bool TryOpen(SButton button)
     {
-        var menu=Game1.activeClickableMenu;
+        var menu=Current;
         if(menu==null)return false;
         if(!Clicked(button)&&!StudyControls.Opens(button,options,mod.Controls,menu))return false;
         if(options.LookupHint&&(target!=menu||sign.W==0))return false;
@@ -66,7 +76,7 @@ internal sealed class MenuLookup
     }
     private void Begin(SpriteBatch batch)
     {
-        var menu=Game1.activeClickableMenu;
+        var menu=Current;
         sign=default;
         if(requested){
             if(menu==target)capture.Begin(batch,Game1.uiViewport.Width,Game1.uiViewport.Height,target);
@@ -74,20 +84,20 @@ internal sealed class MenuLookup
         }
         if(!mod.CanHint(batch)||!Allowed(menu))return;
         target=menu;probing=true;
-        probe.Probe(batch,Game1.uiViewport.Width,Game1.uiViewport.Height);
+        probe.Probe(batch,Game1.uiViewport.Width,Game1.uiViewport.Height,menu);
     }
     private void End(SpriteBatch batch)
     {
         if(probing){
             probe.End();probing=false;
-            if(probe.HasText&&target==Game1.activeClickableMenu&&mod.CanHint(batch))
+            if(probe.HasText&&target==Current&&mod.CanHint(batch))
                 ShowSign(batch);
             return;
         }
         if(!requested)return;
         capture.End();
         try{
-            if(target==null||Context.IsSplitScreen||Game1.activeClickableMenu!=target||!Allowed(target))return;
+            if(target==null||Context.IsSplitScreen||Current!=target||!Allowed(target))return;
             if(capture.Lines.Count==0){
                 Game1.showGlobalMessage("DewWords: point to visible English text and try again.");
                 return;

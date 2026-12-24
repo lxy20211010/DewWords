@@ -36,8 +36,13 @@ internal sealed class Translation
 {
     private string? asset, lastKey, lastLine, lastResult;
     private OfficialText? source;
+    private readonly Func<string,int,string,string?>? parameter;
     private static readonly char[] Breaks={'#','|'};
     private static readonly char[] Unsupported={'$','#','|','[',']','{','}','^','¦','@','%'};
+    private static readonly string[] Variables={"%year","%season","%time","%adj","%noun"};
+
+    internal Translation(){}
+    internal Translation(Func<string,int,string,string?> parameter)=>this.parameter=parameter;
 
     internal void Clear()
     {
@@ -78,7 +83,9 @@ internal sealed class Translation
             string id=key[(colon+1)..];
             if(pair==null||!pair.English.TryGetValue(id,out var en)||
                 !pair.Chinese.TryGetValue(id,out var zh))return null;
-            return lastResult=Match(en,zh,line,d);
+            return lastResult=(en.Contains("$y '",StringComparison.Ordinal)
+                ?MenuTranslation.QuickText(en,zh,MenuTranslation.Key(line),box):null)
+                ??Match(en,zh,line,d,parameter);
         }
         // Missing assets or unexpected dialogue formats must not disable lookup.
         catch(Exception){return null;}
@@ -93,7 +100,7 @@ internal sealed class Translation
 
     // Match only text already selected by the game. Never re-create a Dialogue,
     // evaluate a condition, advance the RNG or execute an item/action command.
-    internal static string? Match(string en,string zh,string current,Dialogue d)
+    internal static string? Match(string en,string zh,string current,Dialogue d,Func<string,int,string,string?>? parameter=null)
     {
         var source=en.Split(Breaks);
         var target=zh.Split(Breaks);
@@ -103,13 +110,75 @@ internal sealed class Translation
         for(int i=0;i<source.Length;i++){
             if(source[i].Length==0||source[i][0]=='$'&&!source[i].StartsWith("${",StringComparison.Ordinal))continue;
             if(i>0&&source[i-1].StartsWith("$r ",StringComparison.Ordinal))continue;
-            if(MenuTranslation.Key(Clean(source[i],d))!=current)continue;
-            string translated=Clean(target[i],d);
+            string? translated;
+            if(parameter!=null&&source[i].Contains('%')&&Array.Exists(Variables,source[i].Contains)){
+                translated=FillVariables(source[i],target[i],current,d,parameter);
+                if(translated==null)continue;
+            }
+            else{
+                string pattern=MenuTranslation.Key(Clean(source[i],d));
+                if(pattern==current)translated=Clean(target[i],d);
+                else{
+                    if(parameter==null||!pattern.Contains('{')||d.TranslationKey is not string key)continue;
+                    translated=Fill(pattern,Clean(target[i],d),current,key.Replace('\\','/'),parameter);
+                    if(translated==null)continue;
+                }
+            }
             if(translated.Length==0||translated.IndexOfAny(Unsupported)>=0||translated==current)return null;
             if(found!=null&&translated!=found)return null;
             found=translated;
         }
         return found;
+
+    }
+
+    // Time and random nouns are already visible. Never sample the clock or
+    // reroll a dialogue to reconstruct what the player was shown.
+    private static string? FillVariables(string pattern,string target,string line,Dialogue d,Func<string,int,string,string?> parameter)
+    {
+        if(pattern.Contains('{')||target.Contains('{'))return null;
+        for(int i=0;i<Variables.Length;i++){
+            string token=Variables[i];
+            if(!pattern.Contains(token,StringComparison.Ordinal))continue;
+            string slot="{"+i+"}";
+            pattern=pattern.Replace(token,slot);
+            target=target.Replace(token,slot);
+        }
+        return Fill(MenuTranslation.Key(Clean(pattern,d)),Clean(target,d),line,"",(_,slot,value)=>parameter(Variables[slot],slot,value));
+    }
+
+    // FromTranslation keeps the key but discards its arguments. Recover only
+    // values bounded by exact literal text in the selected dialogue segment.
+    internal static string? Fill(string pattern,string target,string line,string key,Func<string,int,string,string?> parameter)
+    {
+        int slot=pattern.IndexOf('{');
+        if(slot<0||pattern.Length==3||!line.AsSpan().StartsWith(pattern.AsSpan(0,slot)))return null;
+        Span<(int Start,int Length)> seen=stackalloc (int,int)[10];
+        seen.Clear();
+        int start=slot;
+        while(slot>=0){
+            if(slot+2>=pattern.Length||pattern[slot+1] is < '0' or > '9'||pattern[slot+2]!='}')return null;
+            int next=pattern.IndexOf('{',slot+3);
+            var separator=pattern.AsSpan(slot+3,(next<0?pattern.Length:next)-slot-3);
+            var remaining=line.AsSpan(start);
+            if(next>=0&&separator.IsEmpty||next<0&&!remaining.EndsWith(separator))return null;
+            int length=next<0?remaining.Length-separator.Length:remaining.IndexOf(separator);
+            if(length<=0||remaining[..length].IndexOfAny(Unsupported)>=0)return null;
+            int index=pattern[slot+1]-'0';
+            var previous=seen[index];
+            if(previous.Length>0){
+                if(!remaining[..length].SequenceEqual(line.AsSpan(previous.Start,previous.Length)))return null;
+            }
+            else{
+                seen[index]=(start,length);
+                string? value=parameter(key,index,line.Substring(start,length));
+                if(value==null||value.Contains('{')||value.Contains('}'))return null;
+                target=target.Replace(pattern.Substring(slot,3),value);
+            }
+            start+=length+separator.Length;
+            slot=next;
+        }
+        return string.IsNullOrWhiteSpace(target)||target.Contains('{')||target.Contains('}')?null:target;
     }
 
     private static string Clean(string text,Dialogue d)
@@ -119,6 +188,8 @@ internal sealed class Translation
             text=Regex.Replace(text,@"\$(?:[hslauk]|\d+)|\[\d[\d ]*\]","");
         if(text.Contains('%')){
             text=text.Replace("%noturn","").Replace("%fork","");
+            if(text.Contains("%revealtaste:",StringComparison.Ordinal))
+                text=Regex.Replace(text,@"%revealtaste:[A-Za-z0-9_]+:[0-9]+\z","");
             // A leading % also marks narration. Keep unknown %tokens unresolved.
             if(text.Length>1&&text[0]=='%'&&text[1] is not (>= 'a' and <= 'z'))text=text[1..];
         }

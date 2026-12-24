@@ -40,6 +40,18 @@ internal static class ItemTranslationTests
             Expect(shop,"Fish Smoker (Recipe)","熏鱼机（配方）",tip);
             Expect(shop,"Apple Wine x12","苹果果酒 x12",tip);
         }
+        Expect(shop,"Requires 5\nOmni Geode","需要 5 个\n万象晶球");
+        Expect(shop,"Requires 10\nDiamond","需要 10 个\n钻石");
+        Expect(shop,"Requires 0\nDiamond",null);
+        Expect(shop,"Requires 3\nUnknown Object",null);
+        Expect(bag,"Requires 5\nOmni Geode",null);
+        var code=new OfficialText("Strings/StringsFromCSFiles");
+        const string donation="Object.cs.13078";
+        string unsold="Quartz x1\n\n"+code.English[donation];
+        Expect(shop,unsold,"石英 x1\n\n"+code.Chinese[donation]);
+        Expect(shop,unsold+"!",null);
+        Expect(shop,unsold.Replace("x1","x0"),null);
+        Expect(bag,unsold,null);
         Expect(craft,"Number Crafted: 3","已打造数目：3");
         Expect(craft,"Times Cooked: 14","烹饪次数：14");
         Expect(craft,"Bait x5","鱼饵 x5");

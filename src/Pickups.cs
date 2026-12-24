@@ -15,20 +15,34 @@ internal sealed class Pickups
     private static OfficialText? names;
     internal static OfficialText Names=>names??=new OfficialText("Strings/Objects");
     private readonly Dictionary<string,string> notices=new(StringComparer.Ordinal);
-    private static readonly string[] NoticeKeys={
-        "Crop.cs.588","WateringCan.cs.14335","Slingshot.cs.14254",
-        "HoeDirt.cs.13915","HoeDirt.cs.13924","HoeDirt.cs.13925","Farmer.cs.2011","Quest.cs.13636"
-    };
-
-    internal void Prepare()
+    internal void Prepare(MenuTranslation translation)
     {
         _=Names;
         if(notices.Count!=0)return;
-        var messages=new OfficialText("Strings/StringsFromCSFiles");
-        foreach(string key in NoticeKeys)
-            if(messages.English.TryGetValue(key,out var en)&&messages.Chinese.TryGetValue(key,out var zh)&&
-                !string.IsNullOrEmpty(en)&&!string.IsNullOrEmpty(zh)&&zh.Length<=18)
+        // Fixed text from showRedMessage. Load at activation, not during HUD draw.
+        void Register(string file,params string[] fields){
+            var messages=translation.Pair("Strings/"+file);
+            foreach(string key in fields){
+                if(!messages.English.TryGetValue(key,out var en)||string.IsNullOrEmpty(en)||
+                    !messages.Chinese.TryGetValue(key,out var zh)||string.IsNullOrEmpty(zh)||zh.Length>18||
+                    en.Contains('{')||zh.Contains('{'))continue;
                 notices[en]=zh;
+            }
+        }
+        Register("StringsFromCSFiles","Crop.cs.588","WateringCan.cs.14335","Slingshot.cs.14254",
+            "HoeDirt.cs.13915","HoeDirt.cs.13924","HoeDirt.cs.13925","Farmer.cs.2011","Quest.cs.13636",
+            "RenovationBlocked","PurchaseAnimalsMenu.cs.11308","PurchaseAnimalsMenu.cs.11321",
+            "Furniture.cs.12629","Furniture.cs.12632","Furniture.cs.12633","Furniture_Outdoors_Message",
+            "Object.cs.13021","Object.cs.13053","Object.cs.13060","Object.cs.13060_Fruit","Object.cs.13068",
+            "HoeDirt.cs.13916","TreeFertilizer1","TreeFertilizer2","FishTank_Full","NoSprinklers",
+            "OnlyPlaceOnFarm","OnlyPlaceTwo","MiniObelisk_NeedsPair","MiniObelisk_NeedsSpace","MustBePlacedInBarn");
+        Register("Buildings","DismountBeforeEntering","CantEnter");
+        Register("UI","AnimalQuery_Moving_BuildingFull","AnimalQuery_Moving_AlreadyHome","Bed_InUse",
+            "Bed_CantMoveOthersBeds","Bed_NeedsUpgrade","Kitchen_InUse","MiniFridge_NoKitchen","Item_CantBeUsedHere",
+            "JunimoNote_MustBeAtCC","JunimoNote_MustBeAtAJM","Workbench_Chest_Warning",
+            "Mini_JukeBox_NotFarmPlay","Mini_JukeBox_OutdoorRainy");
+        Register("1_6_Strings","Tent_Blocked","FestivalTentWarning","Anvil_wrongtrinket");
+        Register("Objects","CaskNoCellar");
     }
     internal void ClearLabels()=>cache.Clear();
     internal void Clear(){ClearLabels();notices.Clear();names=null;}

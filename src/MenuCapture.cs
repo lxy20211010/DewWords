@@ -16,14 +16,23 @@ internal sealed class MenuCapture
     private const int MaxBlocks=80, MaxBlockLength=4096, MaxChars=8192;
     [ThreadStatic] private static MenuCapture? active;
     private static bool installed;
+    private static readonly AccessTools.FieldRef<SpriteBatch,RasterizerState>? BatchState=FindBatchState();
     private SpriteBatch? batch;
     private int width,height,chars,tooltipDepth,tip;
     private IClickableMenu? menu;
-    private bool probing;
+    private bool probing,waitingForChild;
     internal List<MenuField> Lines {get;}=new();
     internal bool HasText {get;private set;}
 
-    internal static void Install(string id)
+    // Deferred batches don't apply their rasterizer to the device until End.
+    // Bind once, read only. Keep device clipping on other MonoGame versions.
+    private static AccessTools.FieldRef<SpriteBatch,RasterizerState>? FindBatchState()
+    {
+        try{return AccessTools.FieldRefAccess<SpriteBatch,RasterizerState>("_rasterizerState");}
+        catch(Exception){return null;}
+    }
+
+    internal static void Install(string id,Action<string> warn)
     {
         if(installed)return;
         var harmony=new Harmony(id+".MenuCapture");
@@ -51,6 +60,13 @@ internal sealed class MenuCapture
             harmony.UnpatchAll(harmony.Id);
             throw;
         }
+        if(BatchState==null)warn("Using device clipping. Some menus with multiple drawing regions may miss text.");
+        // SMAPI brackets the entire menu stack. Skip underlying blueprints
+        // until the visible child starts drawing. Isolate optional hooks.
+        foreach(var type in new[]{typeof(BuildingPaintMenu),typeof(BuildingSkinMenu)}){
+            try{harmony.Patch(AccessTools.DeclaredMethod(type,"draw",new[]{typeof(SpriteBatch)}),Hook(nameof(EnterChild)));}
+            catch(Exception ex){warn($"Lookup in {type.Name} unavailable: {ex.Message}");}
+        }
     }
 
     internal void Begin(SpriteBatch batch,int width,int height,IClickableMenu? parent=null)
@@ -59,20 +75,21 @@ internal sealed class MenuCapture
         Clear();
         if(batch==null||width<=0||height<=0)return;
         menu=MenuSection.VisiblePage(parent);
+        waitingForChild=parent is BuildingPaintMenu or BuildingSkinMenu&&parent.GetParentMenu()!=null;
         this.batch=batch;
         this.width=width;
         this.height=height;
         active=this;
     }
 
-    internal void Probe(SpriteBatch batch,int width,int height)
+    internal void Probe(SpriteBatch batch,int width,int height,IClickableMenu? parent=null)
     {
         // An explicit lookup takes precedence over a passive hint on the same screen.
         if(active!=null&&!active.probing){
             if(active!=this)Clear();
             return;
         }
-        Begin(batch,width,height);
+        Begin(batch,width,height,parent is BuildingPaintMenu or BuildingSkinMenu?parent:null);
         probing=active==this;
     }
 
@@ -81,7 +98,7 @@ internal sealed class MenuCapture
         if(active!=this)return;
         active=null;
         batch=null;
-        probing=false;
+        probing=waitingForChild=false;
         menu=null;
         tip=tooltipDepth=0;
     }
@@ -92,6 +109,11 @@ internal sealed class MenuCapture
         Lines.Clear();
         HasText=false;
         chars=0;
+    }
+
+    private static void EnterChild(IClickableMenu __instance)
+    {
+        if(active is {waitingForChild:true} c&&c.menu==__instance)c.waitingForChild=false;
     }
 
     private static void EnterTip(SpriteBatch b)
@@ -125,7 +147,8 @@ internal sealed class MenuCapture
     private Rectangle VisibleArea()
     {
         var device=batch!.GraphicsDevice;
-        if(device?.RasterizerState?.ScissorTestEnable!=true)return new(0,0,width,height);
+        if(device==null||(BatchState==null?device.RasterizerState:BatchState(batch))?.ScissorTestEnable!=true)
+            return new(0,0,width,height);
         var view=device.Viewport;
         var clip=Rectangle.Intersect(view.Bounds,device.ScissorRectangle);
         if(view.Width<=0||view.Height<=0)return Rectangle.Empty;
@@ -135,7 +158,7 @@ internal sealed class MenuCapture
 
     private void Read(object source,float x,float y,SpriteFont? font,Vector2 scale,int count)
     {
-        if(count<=0||!float.IsFinite(x)||!float.IsFinite(y)||!(scale.X>0&&scale.Y>0))return;
+        if(waitingForChild||count<=0||!float.IsFinite(x)||!float.IsFinite(y)||!(scale.X>0&&scale.Y>0))return;
         try
         {
             var clip=VisibleArea();

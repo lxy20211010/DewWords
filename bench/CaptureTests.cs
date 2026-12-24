@@ -108,6 +108,35 @@ sealed partial class Check
         var clip=new Rectangle(0,24,120,24);
         CheckThat(!visible("Above^1^Below",100,true,0,24,clip)&&visible("1^Visible^2",100,true,0,24,clip),
             "hint scissor clipping");
+        // Robin's left preview clips its own batch. The deferred batch for
+        // the right panel hasn't yet applied its new state to the device.
+        static void Field<T>(T obj,string name,object value)=>typeof(T)
+            .GetField(name,BindingFlags.NonPublic|BindingFlags.Instance)!.SetValue(obj,value);
+        var device=Empty<GraphicsDevice>();
+        GC.SuppressFinalize(device);
+        var split=Empty<SpriteBatch>();
+        GC.SuppressFinalize(split);
+        Field<GraphicsResource>(split,"graphicsDevice",device);
+        Field(device,"_viewport",new Viewport(0,0,1280,960));
+        Field(device,"_scissorRectangle",new Rectangle(0,0,640,960));
+        var clipped=new RasterizerState{ScissorTestEnable=true};
+        var full=RasterizerState.CullNone;
+        foreach(var oldState in new[]{clipped,full})
+        foreach(var state in new[]{clipped,full}){
+            Field(device,"_rasterizerState",oldState);
+            Field(split,"_rasterizerState",state);
+            void Right()=>plain(split,font,"Coop",new Vector2(420,150),Color.White);
+            probe.Probe(split,640,480);
+            Right();probe.End();
+            CheckThat(probe.HasText==!state.ScissorTestEnable,"current batch hint");
+            capture.Begin(split,640,480);
+            Right();
+            plain(split,font,"Left",new Vector2(50,150),Color.White);
+            capture.End();
+            CheckThat(capture.Lines.Count==(state.ScissorTestEnable?1:2)&&capture.Lines[^1].Text=="Left",
+                "current batch scissor and UI scale");
+        }
+        clipped.Dispose();
         label.Append("Bait");
         void ProbeFrame()
         {

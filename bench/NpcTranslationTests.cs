@@ -72,6 +72,79 @@ internal static class NpcTranslationTests
                 break;
             }
         }
+        // Recreate visible, already substituted messages from the installed files.
+        // Robin uses lower-case display names and slot 1 for upgrade targets.
+        int buildings=0;
+        pair=new OfficialText("Data/ExtraDialogue");
+        var names=new OfficialText("Strings/Buildings");
+        static string Display(string s)=>s.Replace("$h","").Trim();
+        Speaker("Robin");
+        foreach(var (id,pattern) in pair.English){
+            if(!pattern.Contains('{')||!id.StartsWith("Robin_",StringComparison.Ordinal)&&
+                !id.StartsWith("Farm_RobinWorking",StringComparison.Ordinal))continue;
+            SetKey(@"Data\ExtraDialogue:"+id);
+            foreach(var (field,name) in names.English){
+                if(!field.EndsWith("_Name",StringComparison.Ordinal))continue;
+                string en=name.ToLowerInvariant(),zh=names.Chinese[field];
+                bool upgrade=id.StartsWith("Robin_Upgrade",StringComparison.Ordinal);
+                string line=Display(string.Format(pattern,en,upgrade?en:"3"));
+                string expected=Display(string.Format(pair.Chinese[id],zh,upgrade?zh:"3"));
+                Line(line.Replace(' ','\n'));
+                Require(translator.Resolve(line,box)==expected,"building "+id+" "+field);
+                buildings++;
+            }
+        }
+        Require(buildings>0,"construction coverage");
+        SetKey("Data/ExtraDialogue:Robin_Instant");
+        string cabin=Display(pair.English["Robin_Instant"]);
+        foreach(string unknown in new[]{"Unlisted building","{0}","$h"}){
+            Line(string.Format(cabin,unknown));
+            Require(translator.Dialogue.Resolve(box)==null,"unknown building");
+        }
+        Line(string.Format(cabin,"cabin")+"!");
+        Require(translator.Dialogue.Resolve(box)==null,"edited construction message");
+        var tools=new OfficialText("Strings/Tools");
+        SetKey("Data/ExtraDialogue:Clint_StillWorking");
+        Line(string.Format(pair.English["Clint_StillWorking"],tools.English["Axe_Copper_Name"]));
+        Require(translator.Dialogue.Resolve(box)==string.Format(pair.Chinese["Clint_StillWorking"],tools.Chinese["Axe_Copper_Name"]),"tool argument");
+        static string? Fill(string pattern,string zh,string line)=>Translation.Fill(pattern,zh,line,"test",(_,_,arg)=>arg);
+        Require(Fill("{1} of {0}","{0} 的 {1}","2 of 3")=="3 的 2","reordered placeholders");
+        Require(Fill("{1} / {1}","{1}","3 / 3")=="3","repeated argument");
+        Require(Fill("{1} / {1}","{1}","2 / 3")==null,"inconsistent argument");
+        Require(Fill("Hello {0}","你好{1}","Hello Sky")==null,"missing argument");
+        Require(Fill("Hello {0}","你好{0}","Hello @")==null,"unresolved player token");
+        Require(Fill("Hello {0}{1}","你好{0}{1}","Hello Sky")==null,"ambiguous boundary");
+
+        // The two pages on a $y prompt use context-specific answers. The
+        // subsequent NPC dialogue has no resource key, even in vanilla.
+        const string jas="Characters/Dialogue/Jas",fairy="cropMatured_595";
+        pair=new OfficialText(jas);
+        static string[] Fields(string text)=>text[4..^1].Split('_');
+        var question=Fields(pair.English[fairy]);var answers=Fields(pair.Chinese[fairy]);
+        Speaker("Jas");
+        SetKey(jas+":"+fairy);
+        box.isQuestion=true;
+        Line(question[0]);
+        box.responses=new[]{new Response("quickResponse1","\n"+question[1]+" "),new Response("quickResponse3",question[3])};
+        Require(translator.Resolve(question[0].Replace(' ','\n'),box)==answers[0],"quick question");
+        Require(translator.Resolve(question[1],box)==answers[1]&&translator.Resolve(question[3],box)==answers[3],"localized choices");
+        Require(translator.Resolve(Display(question[2]),box)==null,"hidden reply");
+        Line(question[0]+"!");
+        Require(translator.Resolve(question[1],box)!=answers[1],"changed question");
+        Line(question[0]);
+        Array.Reverse(box.responses);
+        Require(translator.Resolve(question[1],box)!=answers[1],"changed response order");
+        SetKey(null);
+        box.isQuestion=false;
+        for(int i=2;i<question.Length;i+=2){
+            string reply=Display(question[i]).Replace("$s","");
+            Line(reply);
+            Require(translator.Resolve(reply,box)==Display(answers[i]).Replace("$s",""),"selected quick reply");
+            Speaker("Abigail");
+            Require(translator.Resolve(reply,box)==null,"wrong quick reply speaker");
+            Speaker("Jas");
+        }
+
         const string asset="Characters/Dialogue/Abigail";
         pair=new OfficialText(asset);
         box.isQuestion=true;
@@ -93,6 +166,6 @@ internal static class NpcTranslationTests
             }
         }
         Require(gifts>0&&engaged>0&&responses>0&&!ran,"coverage and no dialogue actions");
-        Console.WriteLine($"NPC matching: {gifts} gifts, {engaged} engagement lines, {responses} responses and negative cases OK.");
+        Console.WriteLine($"NPC matching: {gifts} gifts, {engaged} engagement lines, {responses} responses, {buildings} building combinations and negative cases OK.");
     }
 }

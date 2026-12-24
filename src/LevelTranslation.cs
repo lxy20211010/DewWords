@@ -15,6 +15,7 @@ internal sealed partial class MenuTranslation
         // The same English word can be a farmer rank or a profession. Only
         // skills tooltips and the level-up chooser use the profession label.
         if(item&&key[0]=='+')return SkillBonus(key);
+        if(!upgrade&&!item&&FarmerRank(key) is string rank)return rank;
         string table=upgrade?"#level":item?"#skillTip":"#skills";
         if(!tables.TryGetValue(table,out var labels)){
             labels=LevelLabels(upgrade,item);
@@ -22,6 +23,21 @@ internal sealed partial class MenuTranslation
         }
         if(labels.TryGetValue(key,out string? text))return text;
         return upgrade?LearnedRecipe(key,false)??LearnedRecipe(key,true):null;
+    }
+
+    // Inventory and Skills both use Farmer.getTitle, which can differ from profession names.
+    private string? FarmerRank(string text)
+    {
+        if(!tables.TryGetValue("#ranks",out var ranks)){
+            var code=Pair("Strings/StringsFromCSFiles");
+            ranks=new(StringComparer.Ordinal);
+            for(int i=2016;i<=2032;i++){
+                string id="Farmer.cs."+i;
+                if(code.English.TryGetValue(id,out var en)&&code.Chinese.TryGetValue(id,out var zh))Add(ranks,en,zh);
+            }
+            tables["#ranks"]=ranks;
+        }
+        return ranks.GetValueOrDefault(text);
     }
 
     private Dictionary<string,string?> LevelLabels(bool upgrade,bool item)
@@ -55,11 +71,6 @@ internal sealed partial class MenuTranslation
                     Add(labels,string.Format(ui.English["LevelUp_Title"],level,en),string.Format(ui.Chinese["LevelUp_Title"],level,zh));
             }
         }else if(!item){
-            // Farmer.getTitle supplies the rank beside the portrait.
-            for(int i=2016;i<=2032;i++){
-                string id="Farmer.cs."+i;
-                if(code.English.TryGetValue(id,out var en)&&code.Chinese.TryGetValue(id,out var zh))Add(labels,en,zh);
-            }
             const string house="Inventory_PortraitHover_Level";
             for(int level=1;level<=4;level++)
                 Add(labels,string.Format(ui.English[house],level),string.Format(ui.Chinese[house],level));

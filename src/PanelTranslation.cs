@@ -60,18 +60,49 @@ internal sealed partial class MenuTranslation
         return string.Join("\n\n",parts);
     }
 
+    private readonly List<(string Pattern,string Target,bool Gift)> letterFormats=new();
+
+    private void AddLetter(Dictionary<string,string?> table,string en,string zh)
+    {
+        // Winter Star letters and medical invoices reveal their final values only at display time.
+        const string guest="%secretsanta";
+        bool gift=en.Contains(guest,StringComparison.Ordinal);
+        if(gift||en.Contains("{0}g",StringComparison.Ordinal)){
+            if(gift){en=en.Replace(guest,"{0}");zh=zh.Replace(guest,"{0}");}
+            string literal=zh.Replace("{0}","");
+            if(literal!=zh&&literal.IndexOfAny(Control)<0&&!literal.Contains('%'))
+                letterFormats.Add((Key(en),zh.Trim(),gift));
+            return;
+        }
+        // In the Skull Cavern letter a standalone dollar sign is the game's coin glyph.
+        Add(table,en,en.Contains(" $ ",StringComparison.Ordinal)?zh.Replace(" $ ","金币"):zh);
+    }
+
+    private string? LetterBody(string key)
+    {
+        if(Index("Data/mail").GetValueOrDefault(key) is string mail)return mail;
+        foreach(var (pattern,target,gift) in letterFormats){
+            if(!Unwrap(key,pattern,out var value))continue;
+            if(gift&&value!="???"){
+                if(Index("NPCNames").GetValueOrDefault(value) is not string who)continue;
+                value=who;
+            }else if(!gift&&!WholeNumber(value))continue;
+            return target.Replace("{0}",value);
+        }
+        return Index("Data/SecretNotes").GetValueOrDefault(key)??Index("Notes").GetValueOrDefault(key)
+            ??Index("1_6_Strings").GetValueOrDefault(key);
+    }
+
     private string? LetterText(string key,IClickableMenu? menu)
     {
         // The English and Chinese pages need not break at the same character.
         // Only match a whole document if this exact field is the current page.
-        string? Body(string s)=>Index("Data/mail").GetValueOrDefault(s)
-            ??Index("Data/SecretNotes").GetValueOrDefault(s)??Index("Notes").GetValueOrDefault(s);
         if(menu is LetterViewerMenu letter){
             if(letter.mailMessage is {Count:>1} pages&&(uint)letter.page<(uint)pages.Count&&
                 Key(pages[letter.page].Replace('^','\n'))==key&&
-                Body(Key(string.Concat(pages).Replace('^','\n'))) is string full)
+                LetterBody(Key(string.Concat(pages).Replace('^','\n'))) is string full)
                 return "全文\n"+full;
-            if(Body(key) is string text)return text;
+            if(LetterBody(key) is string text)return text;
             var ui=Pair("Strings/UI");
             const string learned="LetterViewer_LearnedRecipe",name="LetterViewer_LearnedRecipeName",money="LetterViewer_MoneyIncluded";
             if(Unwrap(key,ui.English[learned],out var kind)){

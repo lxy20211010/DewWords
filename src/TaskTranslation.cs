@@ -15,7 +15,19 @@ internal sealed partial class MenuTranslation
 
     private string? TaskText(string key,IClickableMenu? menu,bool item)
     {
-        if(menu is AnimalQueryMenu animal)return AnimalText(key,animal);
+        // These menus send the same labels through both normal text and hover text.
+        switch(MenuSection.VisiblePage(menu)){
+            case CarpenterMenu:
+                return Field(key,"UI","Carpenter_Upgrade")??Field(key,"UI","Carpenter_SelectBuilding_Upgrade")
+                    ??Index("Buildings").GetValueOrDefault(key);
+            case BuildingPaintMenu:return Index("Buildings").GetValueOrDefault(key);
+            case BuildingSkinMenu:return Field(key,"Buildings","BuildingSkinMenu_ChooseAppearance");
+            case DialogueBox {isQuestion:true}:
+                return Field(key,"UI","Carpenter_DemolishCabinConfirm")??Field(key,"Locations","ScienceHouse_Carpenter_UpgradeHouse2");
+            case AnimalPage:return Index("FarmAnimals").GetValueOrDefault(key);
+            case AnimalQueryMenu animal:return AnimalText(key,animal);
+            case PurchaseAnimalsMenu:return AnimalText(key,null);
+        }
         if(item)return null;
         switch(menu){
             case QuestLog:return JournalText(key)??OrderItemText(key);
@@ -29,11 +41,6 @@ internal sealed partial class MenuTranslation
                 string? product=ItemLabel(name);
                 string money=Pair("Strings/StringsFromCSFiles").Chinese["LoadGameMenu.cs.11020"];
                 return product==null?null:product+" × "+string.Format(money,price.Groups[2].Value);
-            case CarpenterMenu:
-                const string upgrade="Carpenter_SelectBuilding_Upgrade";
-                var ui=Pair("Strings/UI");
-                return Unwrap(key,ui.English[upgrade],out var house)&&Index("Buildings").GetValueOrDefault(house) is string building
-                    ?string.Format(ui.Chinese[upgrade],building):null;
             case ProfileMenu:
                 var date=BirthdayDate.Match(key);
                 if(date.Success&&Index("StringsFromCSFiles").GetValueOrDefault(date.Groups[1].Value) is string season)
@@ -97,20 +104,41 @@ internal sealed partial class MenuTranslation
         return string.IsNullOrEmpty(target)?null:string.Format(titles.Chinese[id],target);
     }
 
-    private string? AnimalText(string key,AnimalQueryMenu menu)
+    private string? Field(string key,string table,string id)
     {
+        var pair=Pair("Strings/"+table);
+        if(!pair.English.TryGetValue(id,out var en)||!pair.Chinese.TryGetValue(id,out var zh))return null;
+        return Translation.Fill(en,zh,key,id,Parameter);
+
+        string? Parameter(string field,int slot,string value)=>field switch{
+            "Carpenter_DemolishCabinConfirm"=>value,
+            "ScienceHouse_Carpenter_UpgradeHouse2"=>(slot==0?CoinAmount(value):WholeNumber(value))?value:null,
+            "AnimalQuery_Moving_CantLiveThere" or "PurchaseAnimalsMenu.cs.11326"=>Index("FarmAnimals").GetValueOrDefault(value),
+            _=>Index(slot==0?"Buildings":"FarmAnimals").GetValueOrDefault(value)
+        };
+    }
+
+    private string? AnimalText(string key,AnimalQueryMenu? menu)
+    {
+        if(Index("FarmAnimals").GetValueOrDefault(key) is string type)return type;
+        if(menu==null){
+            const string code="StringsFromCSFiles";
+            // FarmAnimal combines two localized sentences, then wraps them to the card.
+            var text=Pair("Strings/"+code);
+            string? Description(string id){
+                if(!text.English.TryGetValue(id,out var home)||!key.EndsWith(" "+home,StringComparison.Ordinal))return null;
+                string? first=Index(code).GetValueOrDefault(key[..^(home.Length+1)]);
+                return first!=null&&text.Chinese.TryGetValue(id,out var second)?first+"\n"+second:null;
+            }
+            return Field(key,code,"PurchaseAnimalsMenu.cs.11355")??Field(key,code,"PurchaseAnimalsMenu.cs.11326")
+                ??Description("PurchaseAnimalsMenu.cs.11335")??Description("PurchaseAnimalsMenu.cs.11344");
+        }
         var ui=Pair("Strings/UI");
         const string parent="AnimalQuery_Parent",sell="AnimalQuery_Sell",choose="AnimalQuery_ChooseBuilding";
         if(Unwrap(key,ui.English[parent],out var name))return string.Format(ui.Chinese[parent],name);
         if(Unwrap(key,ui.English[sell],out var amount)&&uint.TryParse(amount,System.Globalization.NumberStyles.None,null,out _))
             return string.Format(ui.Chinese[sell],amount);
-        const string prefix="Please choose a ",separator=" for your ";
-        if(key.StartsWith(prefix,StringComparison.Ordinal)){
-            int split=key.IndexOf(separator,StringComparison.Ordinal);
-            if(split>prefix.Length&&Index("Buildings").GetValueOrDefault(key[prefix.Length..split]) is string house&&
-                Index("FarmAnimals").GetValueOrDefault(key[(split+separator.Length)..]) is string type)
-                return string.Format(ui.Chinese[choose],house,type);
-        }
+        if((Field(key,"UI",choose)??Field(key,"UI","AnimalQuery_Moving_CantLiveThere")) is string move)return move;
         // Calling FarmAnimal.getMoodMessage again can change the animal's state.
         var moods=Pair("Strings/FarmAnimals");
         foreach(var (id,en) in moods.English)
@@ -149,15 +177,7 @@ internal sealed partial class MenuTranslation
             string? name=shown;
             if(pending&&amount is not ("a" or "an")){
                 if(!WholeNumber(amount)||amount is "0" or "1")continue;
-                if(!tables.TryGetValue("#pondPlurals",out var plural)){
-                    plural=new(StringComparer.Ordinal);
-                    foreach(string singular in names.Keys){
-                        string form=GameLexicon.makePlural(singular,false);
-                        if(!plural.TryAdd(form,singular))plural[form]=null;
-                    }
-                    tables["#pondPlurals"]=plural;
-                }
-                name=plural.GetValueOrDefault(shown);
+                name=SingularItem(names,shown);
             }else if(pending&&GameLexicon.getProperArticleForWord(shown)!=amount)continue;
             if(name==null||names.GetValueOrDefault(name) is not string item||
                 GameLexicon.capitalize(string.Format(en,shown,amount,name))!=key)continue;
@@ -165,5 +185,18 @@ internal sealed partial class MenuTranslation
             return string.Format(zh,item,count,item);
         }
         return null;
+    }
+
+    private string? SingularItem(Dictionary<string,string?> names,string shown)
+    {
+        if(!tables.TryGetValue("#itemPlurals",out var plural)){
+            plural=new(StringComparer.Ordinal);
+            foreach(string singular in names.Keys){
+                string form=GameLexicon.makePlural(singular,false);
+                if(!plural.TryAdd(form,singular))plural[form]=null;
+            }
+            tables["#itemPlurals"]=plural;
+        }
+        return plural.GetValueOrDefault(shown);
     }
 }

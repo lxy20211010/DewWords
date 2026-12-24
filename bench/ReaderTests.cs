@@ -34,6 +34,22 @@ sealed partial class Check
         var archive=Empty<GameMenu>();
         archive.pages=new(){collection};
         CheckThat(tr.Resolve(original,archive)==reply,"same letter in the collections tab");
+        string Body(string id)=>mail.English[id].Split("[#]")[0].Split("%item")[0].Replace("@","Sky").Replace('^','\n');
+        foreach(string id in new[]{"passedOut1_Billed_Male","passedOut1_Billed_Female","passedOut3_Billed"}){
+            string bill=Body(id);
+            CheckThat(tr.Resolve(bill.Replace("{0}","543"),letter)?.Contains("543 金")==true&&
+                tr.Resolve(bill.Replace("{0}","-5"),letter)==null,"keep only the billed amount "+id);
+        }
+        CheckThat(tr.Resolve(Body("skullCave"),letter)?.Contains("金币")==true,"letter with coin symbol");
+        string winter=Body("winter_24");
+        CheckThat(tr.Resolve(winter.Replace("%secretsanta","Robin"),letter)?.Contains("罗宾")==true&&
+            tr.Resolve(winter.Replace("%secretsanta","???"),letter)?.Contains("???")==true&&
+            tr.Resolve(winter.Replace("%secretsanta","Unknown"),letter)==null,"only the displayed gift recipient");
+        string invitation=Body("winter_18").Replace("%secretsanta","Robin");
+        int mark=invitation.IndexOf("Robin",StringComparison.Ordinal);
+        letter.mailMessage=new(){invitation[..mark],invitation[mark..]};
+        CheckThat(tr.Resolve(letter.mailMessage[0],archive)?.Contains("罗宾")==true,"multi-page Winter Star letter");
+        letter.mailMessage.Clear();
         CheckThat(MenuTranslation.MatchLayout("A\n\n  B","甲\n乙")=="甲\n\n  乙","blank lines");
         CheckThat(MenuTranslation.MatchLayout("one\nwrapped line","原文")=="原文","soft wrap");
         var questData=new OfficialText("Data/Quests");
@@ -64,6 +80,11 @@ sealed partial class Check
         var farm=new[]{"Hill Farm","Current Funds: 10,771g","Total Earnings: 32,084g","Day 21 of Fall, Year 1"};
         var chineseFarm=new[]{"Hill农场","目前持有现金：10,771金","总收入：32,084 金","第 1 年秋季 21 日"};
         for(int i=0;i<farm.Length;i++)CheckThat(tr.Resolve(farm[i],book)==chineseFarm[i],"inventory translation "+i);
+        CheckThat(tr.Resolve("Your Funds: 9,999g",book)=="你的资金：9,999 金"&&
+            tr.Resolve("Farm Earnings: 123g",book)=="农场收入：123 金"&&tr.Resolve("Your Funds: 2,5g",book)==null,"separate wallets");
+        CheckThat(tr.Resolve("Level 3\nGreenhorn",book,true)=="等级 3\n新手"&&
+            tr.Resolve("Level 12\nRancher",book,true)=="等级 12\n牧场主"&&
+            tr.Resolve("Level 12\nLevel 3",book,true)==null&&tr.Resolve("Level 3\nGreenhorn",book)==null,"portrait uses farmer ranks");
         CheckThat(tr.Resolve("Day 32 of Fall, Year 1",book)==null&&tr.Resolve("Current Funds: 2g extra",book)==null&&
             tr.Resolve(farm[1],book,true)==null&&tr.Resolve(farm[1],chest)==null,"reject unrelated inventory templates");
         CheckThat(tr.Resolve("Greenhorn (15k)",book)?.StartsWith("新手")==true,"achievement");

@@ -155,11 +155,43 @@ sealed partial class Check
         Expect("谷语","谷语");
         var carpenter=Empty<CarpenterMenu>();
         var wood=Empty<StardewValley.Object>();
+        var stone=Empty<StardewValley.Object>();
         wood.displayName="Wood";
-        typeof(CarpenterMenu).GetField(nameof(CarpenterMenu.ingredients))!.SetValue(carpenter,new List<Item>{wood});
+        stone.displayName="Stone";
+        typeof(CarpenterMenu).GetField(nameof(CarpenterMenu.ingredients))!.SetValue(carpenter,new List<Item>{wood,stone});
         Begin(carpenter);
-        Text("Coop");Text("Wood");
-        Expect("建筑说明","所需材料");
+        var coop=new[]{"Coop","Houses 4 coop-dwelling\nanimals.","3 Days"};
+        foreach(string field in coop)Text(field);
+        Text("Wood");Text("Stone");
+        Pages(carpenter,"coop",("建筑说明",coop),("所需材料",new[]{"Wood","Stone"}));
+
+        var paint=Empty<BuildingPaintMenu>();
+        var skin=Empty<BuildingSkinMenu>();
+        var enter=Hook<Action<IClickableMenu>>("EnterChild");
+        carpenter.SetChildMenu(paint);
+        paint.SetChildMenu(skin);
+        CheckThat(MenuLookup.Focus(carpenter)==skin,"deepest appearance menu");
+        capture.Probe(batch,w,h,skin);
+        Text("Coop");enter(paint);Text("Roof");
+        CheckThat(!capture.HasText,"parent cannot supply child hint");
+        enter(skin);Text("Select an appearance for your Coop.");
+        CheckThat(capture.HasText,"appearance hint");
+        Begin(skin);
+        Text("Coop");enter(paint);Text("Roof");enter(skin);Text("Select an appearance for your Coop.");
+        Pages(skin,"appearance",("谷语",new[]{"Select an appearance for your Coop."}));
+        CheckThat(MenuLookup.Focus(carpenter)==skin&&paint.GetChildMenu()==skin,"child survives reader close");
+        paint.SetChildMenu(null);
+        CheckThat(MenuLookup.Focus(carpenter)==paint,"paint menu restored");
+        Begin(paint);
+        Text("Coop");enter(paint);Text("Roof");
+        Pages(paint,"paint",("谷语",new[]{"Roof"}));
+        carpenter.SetChildMenu(Empty<LetterViewerMenu>());
+        CheckThat(!MenuLookup.Supports(MenuLookup.Focus(carpenter)),"leave unknown child to the game");
+        foreach(var menu in new IClickableMenu[]{shop,Empty<ItemGrabMenu>(),Empty<StorageContainer>(),
+            Empty<ItemListMenu>(),Empty<TutorialMenu>(),question})
+            CheckThat(MenuLookup.Supports(menu,true),"event menu "+menu.GetType().Name);
+        CheckThat(!MenuLookup.Supports(Empty<NamingMenu>(),true)&&!MenuLookup.Supports(Empty<StrengthGame>(),true),
+            "leave event input and minigames alone");
         foreach(var menu in new IClickableMenu[]{Empty<GeodeMenu>(),Empty<ForgeMenu>(),Empty<TailoringMenu>(),
             Empty<CraftingPage>(),Empty<ItemGrabMenu>(),Empty<JunimoNoteMenu>(),Empty<PondQueryMenu>()}){
             Begin(menu);

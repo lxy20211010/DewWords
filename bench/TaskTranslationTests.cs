@@ -105,6 +105,44 @@ internal static class TaskTranslationTests
             Expect(Empty<ProfileMenu>(),"Single","单身");
             var pond=Empty<PondQueryMenu>();
             var ui=new OfficialText("Strings/UI");
+            PromptTests.Run(translation);
+            var carpenter=Empty<CarpenterMenu>();
+            var buildings=new OfficialText("Strings/Buildings");
+            foreach(var (field,label) in buildings.English)
+                if(!label.Contains('{')&&buildings.Chinese.TryGetValue(field,out string? zh)&&label!=zh)
+                    Expect(carpenter,label.Replace(' ','\n'),zh.Trim().Replace('^','\n'));
+            Expect(carpenter,"Upgrade from Coop","升级鸡舍",true);
+            Expect(carpenter,"Upgrade from Unlisted Building",null,true);
+            Expect(Empty<BuildingSkinMenu>(),"Select an appearance for your Coop.","选择鸡舍的外观");
+            var confirm=Empty<DialogueBox>();
+            confirm.isQuestion=true;
+            var locations=new OfficialText("Strings/Locations");
+            const string nursery="ScienceHouse_Carpenter_UpgradeHouse2",remove="Carpenter_DemolishCabinConfirm";
+            Expect(confirm,string.Format(ui.English[remove],"Sky"),string.Format(ui.Chinese[remove],"Sky"));
+            Expect(confirm,string.Format(locations.English[nursery],"65,000",100),string.Format(locations.Chinese[nursery],"65,000",100));
+            Expect(confirm,string.Format(locations.English[nursery],"65,00",100),null);
+            foreach(string field in new[]{"ScienceHouse_Carpenter_CommunityUpgrade1","ScienceHouse_Carpenter_CommunityUpgrade2"})
+                Expect(confirm,locations.English[field].Replace('^','\n'),locations.Chinese[field].Replace('^','\n'));
+            Expect(Empty<GeodeMenu>(),ui.English["GeodeMenu_Description"],ui.Chinese["GeodeMenu_Description"].Replace('^','\n'));
+            var catalogue=Empty<ShopMenu>();
+            var placement=Empty<RenovateMenu>();
+            foreach(var (pair,prefix) in new[]{(locations,"ScienceHouse_Renovation_"),(new OfficialText("Strings/1_6_Strings"),"Renovation_")}){
+                foreach(var (id,english) in pair.English){
+                    if(!id.StartsWith(prefix,StringComparison.Ordinal))continue;
+                    var a=english.Split('/');var b=pair.Chinese[id].Split('/');
+                    Expect(catalogue,a[0],b[0]);
+                    Expect(catalogue,a[1],b[1],true);
+                    Expect(placement,a[2],b[2]);
+                }
+            }
+            var purchase=Empty<PurchaseAnimalsMenu>();
+            var farm=new OfficialText("Strings/FarmAnimals");
+            foreach(var (id,label) in farm.English)
+                if(id.StartsWith("DisplayType_",StringComparison.Ordinal))Expect(purchase,label,farm.Chinese[id]);
+            Expect(purchase,"Choose a Coop for your new White Chicken","选择一个鸡舍来安置你的新白色的鸡");
+            Expect(purchase,"White Chickens Can't Live There.","白色的鸡不能住在那里。");
+            const string chicken="PurchaseAnimalsMenu.cs.11334",home="PurchaseAnimalsMenu.cs.11335";
+            Expect(purchase,source.English[chicken]+"\n"+source.English[home],source.Chinese[chicken]+"\n"+source.Chinese[home],true);
             var objects=new OfficialText("Strings/Objects");
             string gem=objects.Chinese["Diamond_Name"];
             foreach(var (id,en) in ui.English){

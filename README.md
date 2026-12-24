@@ -1,8 +1,8 @@
-# 谷语 DewWords 1.0.1
+# 谷语 DewWords 1.0.2
 
 在《星露谷物语》里学英语。和村民聊天时查短语、听英文、对照游戏里的中文。收到任务信、翻日志或查看背包物品时，也能把眼前的英文放进阅读框。第二天回到农舍，还可以用留声机重听昨天常查的词和句子。
 
-**[下载 1.0.1 安装包](https://github.com/lxy20211010/DewWords/releases/download/v1.0.1/DewWords-1.0.1-Mod.zip) · [最新版本](https://github.com/lxy20211010/DewWords/releases/latest) · [玩家手册与按键表](docs/guide.md) · [安装包内的纯文字说明](src/说明.txt) · [按键速查 PDF](docs/controls.pdf)**
+**[下载 1.0.2 安装包](https://github.com/lxy20211010/DewWords/releases/download/v1.0.2/DewWords-1.0.2-Mod.zip) · [最新版本](https://github.com/lxy20211010/DewWords/releases/latest) · [玩家手册与按键表](docs/guide.md) · [安装包内的纯文字说明](src/说明.txt) · [按键速查 PDF](docs/controls.pdf)**
 
 *DewWords helps Chinese speakers learn English through Stardew Valley. Look up words in dialogue, letters, quests and item descriptions, listen to English speech, and revisit yesterday’s lookups at the farmhouse gramophone. Definitions and translations are in Simplified Chinese.*
 
@@ -10,13 +10,13 @@
 
 ## 先试一次查词
 
-1. 本版支持 Windows，新增 macOS 测试支持。目标环境为 Stardew Valley 1.6.15 和 [SMAPI](https://smapi.io/) 4.5.2。备份存档后，将 `DewWords-1.0.1-Mod.zip` 里的 `DewWords` 文件夹解压到 `Mods`，用 SMAPI 启动。升级时请先看[保留设置和唱片](docs/guide.md#升级时保留设置和唱片)。
+1. 本版支持 Windows，macOS 仍在测试中。目标环境为 Stardew Valley 1.6.15 和 [SMAPI](https://smapi.io/) 4.5.2。备份存档后，将 `DewWords-1.0.2-Mod.zip` 里的 `DewWords` 文件夹解压到 `Mods`，用 SMAPI 启动。升级时请先看[保留设置和唱片](docs/guide.md#升级时保留设置和唱片)。
 2. 在主标题页按 **F6** 打开练习。按一下 **R3（按下右摇杆）或 Q** 进入查词，用十字键或鼠标选中 `drop off`。送鸡蛋的语境里，这个短语表示「顺路送到」。按 **X** 或左键点词听短语，再按 **Y** 或空格听整页。
-3. 再按一次 **R3 或 Q** 退出查词，按 **F6** 关闭练习。正式游玩请使用 **English** 界面和单人模式。只用手柄也可以直接找村民对话。
+3. 再按一次 **R3 或 Q** 退出查词，按 **F6** 关闭练习。正式游玩请使用 **English** 界面。只用手柄也可以直接找村民对话。
 
 **Mac 玩家**　两个系统共用同一个安装包。先按 [SMAPI 的 Mac 指南](https://stardewvalleywiki.com/Modding:Installing_SMAPI_on_Mac) 安装前置，再看[安装和快捷开关](docs/guide.md#安装和快捷开关)。Mac 版尚待实机验证。功能键可能需要同时按住 Fn。
 
-首次安装后，第一次进入英文单人存档并能自由行动时，左上角会短暂提示查词键和改键位置。按键和其他 Mod 冲突时，到农舍留声机打开「设置 → 按键设置」。提示会自动消失，升级保留原有配置。
+首次安装后，第一次进入英文存档并能自由行动时，左上角会短暂提示查词键和改键位置。按键和其他 Mod 冲突时，到家中留声机打开「设置 → 按键设置」。提示会自动消失，升级保留原有配置。
 
 ![练习页选中 drop off 后显示音标、短语释义与小灯泡](docs/lookup.png)
 
@@ -47,7 +47,9 @@
 
 ## 农舍的留声机
 
-留声机优先放在能走到的空桌上。没有合适的桌子时会找一块安全的地板，保留原有摆件。家里实在放不下时，清出空间后重新进门即可重试。已领过的留声机可以自由搬动，每份存档发放一次。
+留声机优先放在能走到的空桌上。没有合适的桌子时会找一块安全的地板，保留原有摆件。家里实在放不下时，清出空间后重新进门即可重试。已领过的留声机可以自由搬动，搬走后不会自动补发。
+
+**联机小屋** 请房主和加入的玩家都安装 1.0.2。房主的农舍和每位玩家入住的小屋分别检查。已有小屋无需重建，创建好角色后回自己家即可。唱片只保存在各自电脑上。暂不支持同机分屏。
 
 站在旁边面对留声机按 **A**，或右键点它。正常过夜保存后，「昨日唱片」可回放前一天常查的词和句子，各最多三条。F6 练习不计入。
 
@@ -70,7 +72,7 @@
 
 ## 更新与反馈
 
-从 1.0.1 起，谷语在清单中提供 GitHub 更新源。启用更新检查的 SMAPI 可在发现新版时提醒你。请从[发行页](https://github.com/lxy20211010/DewWords/releases)下载新版并按上面的升级说明安装。早期本地测试版需要手动更新一次。
+启用更新检查后，SMAPI 会在发现新版时提醒你，安装时间由你决定。从 1.0.2 起，谷语同时提供 Nexus Mods 和 GitHub 两个更新来源。请从 [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57575) 或 [GitHub 发行页](https://github.com/lxy20211010/DewWords/releases)下载新版，按上面的升级说明安装。早期本地测试版需要手动更新一次。
 
 [提交使用反馈](https://github.com/lxy20211010/DewWords/issues) · [查看按键速查表](docs/controls.pdf)
 
@@ -82,6 +84,6 @@
 
 美式音标取自 [CMUdict](https://github.com/cmusphinx/cmudict) 并离线转换，补充了部分语境读音。词典基于 [ECDICT](https://github.com/skywind3000/ECDICT)，字图使用 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)。详见[第三方许可](src/licenses)。本项目使用了生成式 AI 协助开发和制作说明材料。
 
-每个发布版本均使用本地 Git 保存。先完成测试、核对源码和安装包，再以清晰的版本说明提交，并创建与 manifest.json 一致的附注标签（如 `v1.0.1`）。旧标签不移动。V0.1 至 V0.4 由原始源码 ZIP 还原。
+每个发布版本均使用本地 Git 保存。先完成测试、核对源码和安装包，再以清晰的版本说明提交，并创建与 manifest.json 一致的附注标签（如 `v1.0.2`）。旧标签不移动。V0.1 至 V0.4 由原始源码 ZIP 还原。
 
 使用 .NET 6 引用包和本机游戏库，在此目录运行 `dotnet build src/DewWords.csproj -c Release`。更换游戏路径时可设置 MSBuild 属性 GamePath。不要将游戏或第三方 Mod 的文件提交到此目录。

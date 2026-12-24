@@ -1,10 +1,10 @@
 {
   "Name": "DewWords",
   "Author": "DewWords",
-  "Version": "1.0.1",
+  "Version": "1.0.2",
   "Description": "Learn English with Chinese glosses, offline speech and dialogue translations. Open the farmhouse gramophone to review yesterday's lookups or read the in-game guide.",
   "UniqueID": "DewWords.ValleyEnglish",
   "EntryDll": "DewWords.dll",
   "MinimumApiVersion": "4.5.2",
-  "UpdateKeys": [ "GitHub:lxy20211010/DewWords" ]
+  "UpdateKeys": [ "Nexus:57575", "GitHub:lxy20211010/DewWords" ]
 }

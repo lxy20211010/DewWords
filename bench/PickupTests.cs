@@ -28,7 +28,7 @@ internal static class PickupTests
             Game1.objectData=local.Load<Dictionary<string,ObjectData>>("Data/Objects");
             var lang=LocalizedContentManager.CurrentLanguageCode;
             var overlay=new Pickups();
-            overlay.Prepare();
+            overlay.Prepare(new MenuTranslation());
             Check(overlay.Name("388","Wood")=="木材","plain name");
             var item=Game1.objectData["388"];
             string original=item.DisplayName;
@@ -81,6 +81,11 @@ internal static class PickupTests
             Check(sink.MinY==740&&sink.Opacity==.6f&&sink.MaxX-sink.MinX==art.Length("物品栏已满",2)+44,"inventory warning placement");
             warning.message="Inventory Full!";
             Check(!overlay.HasLabels(),"no approximate matches");
+            foreach(string text in new[]{"Remove all items from the renovation area.","Dismount before entering",
+                "That Building Is Full","Can't be planted here.","Needs more space to deploy.","Only works in Cellar."}){
+                warning.message=text;
+                Check(overlay.HasLabels(),text);
+            }
             warning.message="Out of water";
             Check(overlay.HasLabels(),"related red warning");
             warning.noIcon=true;

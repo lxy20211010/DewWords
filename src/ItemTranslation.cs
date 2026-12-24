@@ -139,17 +139,30 @@ internal sealed partial class MenuTranslation
         return Format(trinkets,"FairyBox_Description2")??Format(trinkets,"IridiumSpur_Description");
     }
 
+    private string? StackLabel(string key)
+    {
+        int count=key.LastIndexOf(" x",StringComparison.Ordinal);
+        if(count<=0)return null;
+        string n=key[(count+2)..];
+        return n!="0"&&WholeNumber(n)&&ItemLabel(key[..count]) is string title?title+key[count..]:null;
+    }
+
     // Called only after the ordinary exact lookups failed.
     private string? ItemText(string source,IClickableMenu? menu,bool item)
     {
-        if(!item&&menu is not (ShopMenu or GameMenu or CraftingPage))return null;
+        if(!item&&menu is not (ShopMenu or GameMenu or CraftingPage or CarpenterMenu))return null;
         string key=Key(source);
-        int count=key.LastIndexOf(" x",StringComparison.Ordinal);
-        if(count>0){
-            string n=key[(count+2)..];
-            if(n!="0"&&WholeNumber(n)&&ItemLabel(key[..count]) is string title)return title+key[count..];
-        }
+        if(StackLabel(key) is string stack)return stack;
         var resources=Pair("Strings/StringsFromCSFiles");
+        if(menu is ShopMenu&&item){
+            const string trade="ItemHover_Requirements",donate="Object.cs.13078";
+            var labels=Pair("Strings/UI");
+            if(Translation.Fill(Key(labels.English[trade]),labels.Chinese[trade],key,trade,
+                (_,i,value)=>i==0?(value!="0"&&WholeNumber(value)?value:null):ItemLabel(value)) is string cost)return cost;
+            int split=source.IndexOf("\n\n",StringComparison.Ordinal);
+            if(split>0&&Key(source[(split+2)..])==Key(resources.English[donate])&&
+                StackLabel(Key(source[..split])) is string mineral)return mineral+"\n\n"+resources.Chinese[donate];
+        }
         if(resources.English.TryGetValue("Object.cs.12657",out var suffix)&&key.EndsWith(suffix,StringComparison.Ordinal))
             return ItemLabel(key);
         if(!item)return menu is ShopMenu?Product(key):null;

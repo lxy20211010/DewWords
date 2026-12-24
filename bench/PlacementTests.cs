@@ -1,15 +1,80 @@
 using System;
+using System.Reflection;
+using System.Runtime.Serialization;
 using Microsoft.Xna.Framework;
+using Netcode;
 using DewWords;
 using StardewValley;
+using StardewValley.Locations;
 using StardewValley.Objects;
 
 sealed partial class Check
 {
     // Keep actual furniture collections without invoking OnAdded on an unloaded farmer.
     private sealed class TestHome:GameLocation{protected override void initNetFields(){}}
+    private sealed class TestCabin:Cabin
+    {
+        internal Farmer? Resident;
+        public override Farmer owner=>Resident!;
+    }
+    private static void CabinDelivery()
+    {
+        static Farmer Resident(long id){
+            var player=(Farmer)FormatterServices.GetUninitializedObject(typeof(Farmer));
+            typeof(Farmer).GetField("uniqueMultiplayerID")!.SetValue(player,new NetLong(id));
+            typeof(Farmer).GetField("isCustomized")!.SetValue(player,new NetBool());
+            typeof(Farmer).GetField("homeLocation")!.SetValue(player,new NetString());
+            typeof(Character).GetField("<modData>k__BackingField",BindingFlags.NonPublic|BindingFlags.Instance)!
+                .SetValue(player,new StardewValley.Mods.ModDataDictionary());
+            return player;
+        }
+        // Cabin's constructor requires loaded chest and map data. Initialize
+        // only the synchronized fields used by the delivery checks.
+        static T Home<T>(string name){
+            var home=(T)FormatterServices.GetUninitializedObject(typeof(T));
+            typeof(GameLocation).GetField("uniqueName")!.SetValue(home,new NetString(name));
+            typeof(GameLocation).GetField("furniture")!.SetValue(home,new NetCollection<Furniture>());
+            typeof(GameLocation).GetField("<modData>k__BackingField",BindingFlags.NonPublic|BindingFlags.Instance)!
+                .SetValue(home,new StardewValley.Mods.ModDataDictionary());
+            return home;
+        }
+        var host=Resident(5);
+        var guest=Resident(-27);
+        var other=Resident(69);
+        var house=Home<FarmHouse>("FarmHouse");
+        var cabin=Home<TestCabin>("CabinOne");
+        var second=Home<TestCabin>("CabinTwo");
+        cabin.Resident=guest;
+        second.Resident=other;
+        guest.homeLocation.Value=cabin.NameOrUniqueName;
+        other.homeLocation.Value=second.NameOrUniqueName;
+        CheckThat(!Gramophone.OwnCabin(cabin,guest),"unclaimed cabin");
+        guest.isCustomized.Value=other.isCustomized.Value=true;
+        CheckThat(Gramophone.OwnCabin(cabin,guest)&&!Gramophone.OwnCabin(second,guest),"resident only");
+        house.furniture.Add(new Furniture{ItemId=Gramophone.Id});
+        Gramophone.MarkDelivered(house,host);
+        CheckThat(Gramophone.Received(house,host)&&!Gramophone.Received(cabin,guest),"host receipt independent");
+        CheckThat(!Gramophone.ExistsAtHome(cabin),"host furniture not in cabin");
+        var table=new Furniture{ItemId="1120"};
+        table.heldObject.Value=new Furniture{ItemId=Gramophone.Id};
+        cabin.furniture.Add(table);
+        CheckThat(Gramophone.ExistsAtHome(cabin),"recover an existing cabin gramophone");
+        Gramophone.MarkDelivered(cabin,guest);
+        table.heldObject.Value=null;
+        var reconnect=Resident(guest.UniqueMultiplayerID);
+        CheckThat(Gramophone.Received(cabin,reconnect),"reconnect after moving furniture");
+        CheckThat(!Gramophone.Received(second,other)&&!Gramophone.Received(second,guest),"second cabin independent");
+        cabin.Resident=other;
+        CheckThat(!Gramophone.OwnCabin(cabin,guest)&&!Gramophone.OwnCabin(cabin,other),"stale assignment");
+        other.homeLocation.Value=cabin.NameOrUniqueName;
+        CheckThat(Gramophone.OwnCabin(cabin,other)&&!Gramophone.Received(cabin,other),"reassigned cabin");
+        cabin.Resident=null;
+        CheckThat(!Gramophone.OwnCabin(cabin,other),"missing owner");
+        Console.WriteLine("Cabins: local resident, setup, two homes, host receipt, recovery, reconnect and reassignment OK");
+    }
     static void PlacementTests()
     {
+        CabinDelivery();
         var home=new TestHome();
         var furniture=new Furniture{ItemId="1120"};
         furniture.furniture_type.Value=Furniture.table;

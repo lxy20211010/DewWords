@@ -33,35 +33,36 @@ internal sealed partial class MenuTranslation
         var dialogue=box.characterDialogue;
         if(scene is {isFestival:true,id:string id}&&id.StartsWith("festival_",StringComparison.Ordinal)&&dialogue!=null){
             string date=id["festival_".Length..];
-            if(!ValidEventFile(date))return null;
+            if(!ValidAssetName(date))return null;
             string file="Data/Festivals/"+date;
             if(dialogue.TranslationKey is not string reference)
-                return ActorText(EventSource(file),dialogue,key,null);
+                return ActorText(EventSource(file),box,key,null);
             reference=reference.Replace('\\','/');
             if(!reference.StartsWith(file+":",StringComparison.Ordinal))return null;
             string field=reference[(file.Length+1)..];
             var pair=EventSource(file);
             return pair.English.TryGetValue(field,out var en)&&pair.Chinese.TryGetValue(field,out var zh)
-                ?Translation.Match(en,zh,key,dialogue):null;
+                ?ChoiceText(en,zh,key,box)??Translation.Match(en,zh,key,dialogue):null;
         }
         if(!string.IsNullOrEmpty(dialogue?.TranslationKey))return null;
         bool screening=scene?.id=="MovieTheaterScreening";
         if(screening||scene==null&&location is MovieTheater){
-            if(dialogue?.speaker!=null)return ActorText(Pair("Strings/MovieReactions"),dialogue,key,screening);
+            if(dialogue?.speaker!=null)return ActorText(Pair("Strings/MovieReactions"),box,key,screening);
             return screening?Index("Movies").GetValueOrDefault(key):null;
         }
         if(scene?.fromAssetName==null||string.IsNullOrEmpty(scene.id))return null;
         const string prefix="Data/Events/";
         string asset=scene.fromAssetName.Replace('\\','/');
-        if(!asset.StartsWith(prefix,StringComparison.Ordinal)||!ValidEventFile(asset[prefix.Length..]))return null;
-        return ScriptText(EventSource(asset),scene,dialogue,key);
+        if(!asset.StartsWith(prefix,StringComparison.Ordinal)||!ValidAssetName(asset[prefix.Length..]))return null;
+        return ScriptText(EventSource(asset),scene,box,key);
     }
 
-    private static bool ValidEventFile(string leaf)=>
+    private static bool ValidAssetName(string leaf)=>
         leaf.Length>0&&!leaf.Contains('/')&&!leaf.Contains('\\')&&!leaf.Contains(':')&&!leaf.Contains('.');
 
-    private static string? ActorText(OfficialText pair,Dialogue dialogue,string key,bool? screening)
+    private string? ActorText(OfficialText pair,DialogueBox box,string key,bool? screening)
     {
+        var dialogue=box.characterDialogue;
         string? who=dialogue.speaker?.Name;
         if(string.IsNullOrEmpty(who))return null;
         string prefix=who+"_";
@@ -70,8 +71,10 @@ internal sealed partial class MenuTranslation
             if(field!=who&&!field.StartsWith(prefix,StringComparison.Ordinal))continue;
             if(screening.HasValue&&screening!=field.EndsWith("_DuringMovie",StringComparison.Ordinal))continue;
             // Avoid expanding player-dependent tokens in unrelated lines.
-            if(!Key(en).Contains(key,StringComparison.Ordinal)||!pair.Chinese.TryGetValue(field,out var zh)||
-                Translation.Match(en,zh,key,dialogue) is not string result)continue;
+            if(!pair.Chinese.TryGetValue(field,out var zh))continue;
+            string? result=ChoiceText(en,zh,key,box);
+            if(result==null&&Key(en).Contains(key,StringComparison.Ordinal))result=Translation.Match(en,zh,key,dialogue);
+            if(result==null)continue;
             if(found!=null&&found!=result)return null;
             found=result;
         }
@@ -114,8 +117,9 @@ internal sealed partial class MenuTranslation
         eventScript=(scene.id,scene.eventCommands,selected.Commands,translated);
     }
 
-    private string? ScriptText(OfficialText pair,Event scene,Dialogue? dialogue,string key)
+    private string? ScriptText(OfficialText pair,Event scene,DialogueBox box,string key)
     {
+        var dialogue=box.characterDialogue;
         int index=scene.CurrentCommand;
         if(scene.eventCommands==null||(uint)index>=(uint)scene.eventCommands.Length)return null;
         if(eventScript?.Id!=scene.id||eventScript?.Live!=scene.eventCommands)SelectScript(pair,scene);
@@ -130,7 +134,7 @@ internal sealed partial class MenuTranslation
         }
         if(source.Length<3||source[1]!=target[1]||dialogue?.speaker?.Name!=source[1].TrimEnd('?'))return null;
         if(source[0].Equals("speak",StringComparison.OrdinalIgnoreCase))
-            return Translation.Match(source[2],target[2],key,dialogue);
+            return ChoiceText(source[2],target[2],key,box)??Translation.Match(source[2],target[2],key,dialogue);
         if(!source[0].Equals("splitSpeak",StringComparison.OrdinalIgnoreCase))return null;
         var choices=source[2].Split('~');var answers=target[2].Split('~');
         if(choices.Length!=answers.Length)return null;

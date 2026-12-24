@@ -17,9 +17,13 @@
 - 按照 [GitHub 发布说明](https://docs.github.com/zh/repositories/releasing-projects-on-github/managing-releases-in-a-repository)上传安装包。GitHub 自动生成的 Source code 压缩包不能直接安装。
 - 新版本正式发布后，在已启用更新检查、安装了带更新来源的旧版本环境里启动 SMAPI，核实提示的版本号和下载链接。此前的 1.0.0 本地测试版没有更新键，需手动升级。
 
-## 后续增加 Nexus Mods
+## 同步到 Nexus Mods
 
-新建星露谷物语作品页，完成第一步即可从地址取得作品数字编号，上传文件之前就能使用。把 `"Nexus:作品数字编号"` 加到同一数组里，保留原有 GitHub 来源。多个来源同时存在时，SMAPI 选择最高版本，同版本优先显示排在前面的来源。两边保持相同的版本和安装包。先前只有 GitHub 更新键的玩家仍需靠 GitHub Release 得到提醒。
+谷语在 [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57575) 的作品编号是 57575。1.0.1 之后的正式版使用 `Nexus:57575` 和 `GitHub:lxy20211010/DewWords`。SMAPI 选择可见的最高版本，同版本优先显示排在前面的来源。先前只有 GitHub 更新键的玩家仍通过 GitHub Release 得到提醒。
+
+正式版在本地完成编译、离线回归、SMAPI 加载和升级检查后创建附注标签。两站共用经过检查的同一份安装包和更新说明。GitHub 仅同步公开源码范围，发布 Release 前要核对回下载的附件。N 站在已有主文件下添加版本，保留旧版并更新作品版本号。任何一站失败都要明确记录进度，检查已有结果后再续传。普通提交、本地试玩包和预发布标签不得公开。作者端的授权、测试回执和发布工具均不进入玩家安装包。
+
+在作者的本地开发仓库，使用 `publishing/README.md` 中的 `release` 命令完成上述流程。该命令已包含编译、打包和附注标签步骤，执行前不要另外创建同名正式包或版本标签。独立公开仓库不含这套本机工具。
 
 ## Windows 与 macOS 共用安装包
 

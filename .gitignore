@@ -2,6 +2,7 @@
 **/obj/
 *.dll
 *.pdb
+__pycache__/
 /art/
 /sound/
 /ecdict.csv
