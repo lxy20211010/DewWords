@@ -99,6 +99,21 @@ internal sealed class Page
     private readonly string lower;
     public readonly string VoiceText;
     private static bool Alpha(char c)=>c is >= 'a' and <= 'z';
+
+    // Leave repeated false starts in the original dialogue, but focus the complete word.
+    // Only skip an unknown short prefix followed by a longer matching word.
+    private static bool IsFalseStart(string text,int start,int end,Lexicon lex)
+    {
+        if(end==text.Length)return false;
+        bool dashed=text[end]=='-';
+        if(!dashed&&(end-start>2||text[end]!='.'))return false;
+        var tail=text.AsSpan(dashed?end+1:end);
+        if(!tail.StartsWith("...",StringComparison.Ordinal))return false;
+        tail=tail[3..].TrimStart(' ');
+        var prefix=text.AsSpan(start,end-start);
+        return tail.Length>prefix.Length&&Alpha(tail[prefix.Length])&&tail.StartsWith(prefix,StringComparison.Ordinal)&&lex.Find(prefix)<0;
+    }
+
     // The gold suffix belongs to the amount, not to the selectable words.
     internal static bool GoldSuffix(string text,int i)=>i>0&&text[i] is 'g' or 'G'&&
         text[i-1] is >= '0' and <= '9'&&(i+1==text.Length||!char.IsLetter(text[i+1]));
@@ -106,14 +121,15 @@ internal sealed class Page
     {
         Text=text;
         sounds=lex.Sounds;
-        lower=text.ToLowerInvariant().Replace('’','\'').Replace('‘','\'');
+        lower=text.ToLowerInvariant().Replace('’','\'').Replace('‘','\'').Replace('\u2010','-').Replace('\u2011','-');
         VoiceText=text.Replace('^',' ').Replace('\r',' ').Replace('\n',' ').Replace('~',' ');
         float pen=0, begin=0;
         int start=-1;
         void Complete(int end)
         {
             if(start<0)return;
-            Marks.Add(new Mark(start,end,new Area(x+(int)begin,y,Math.Max(1,(int)pen-(int)begin),metrics.Height)));
+            if(!IsFalseStart(lower,start,end,lex))
+                Marks.Add(new Mark(start,end,new Area(x+(int)begin,y,Math.Max(1,(int)pen-(int)begin),metrics.Height)));
             start=-1;
         }
         for(int i=0;i<text.Length;i++)
@@ -124,7 +140,12 @@ internal sealed class Page
                 Complete(i); y+=metrics.Height; pen=0;
                 if(c is ' ' or '^' or '\n')continue;
             }
-            bool inWord=Alpha(c)&&!GoldSuffix(text,i)||((c=='\''||c=='-')&&start>=0&&i+1<lower.Length&&Alpha(lower[i+1]));
+            // Include the apostrophe in jack-o'-lantern, but leave quotes and trailing dashes out.
+            bool join=start>=0&&(c is '\'' or '-')&&i+1<lower.Length&&
+                (Alpha(lower[i+1])||c=='\''&&lower[i+1]=='-'&&i+2<lower.Length&&Alpha(lower[i+2]));
+            // Only join dotted initials when the dictionary has the abbreviation (a.m., p.m.).
+            bool dotted=c=='.'&&start>=0&&i==start+1&&i+2<lower.Length&&lower[i+2]=='.'&&lex.Find(lower.AsSpan(start,3))>=0;
+            bool inWord=Alpha(c)&&!GoldSuffix(text,i)||join||dotted;
             if(inWord&&start<0){start=i;begin=pen;}
             if(!inWord)Complete(i);
             pen+=metrics.Step(text,i);
@@ -168,6 +189,10 @@ internal sealed class Page
             if(rule!=null&&end-start+1==rule.Words)return FromRule(start,rule);
             int id=lex.Find(Span(start,end));
             if(id<0&&end>start)continue;
+            // Match ordinal suffixes only next to numbers, never as standalone words.
+            int offset=Marks[start].Start;
+            if(id<0&&offset>0&&char.IsDigit(lower[offset-1])&&Marks[end].End-offset==2)
+                id=lex.Find(string.Concat("-",Span(start,end)));
             var (tag,meaning)=lex.ReadTerms(id);
             return new Entry(Head(start,end),tag,meaning,end);
         }

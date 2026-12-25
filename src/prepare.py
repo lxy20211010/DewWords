@@ -61,13 +61,15 @@ if '--ipa-only' in sys.argv or '--glyphs-only' in sys.argv:
     write_type(glyphs,extra_characters() if '--glyphs-only' in sys.argv else set())
     sys.exit()
 
-forms={}
-if (env/'formcounts.tsv').exists():
-    forms={w:int(n) for w,n in (r.split() for r in (env/'formcounts.tsv').read_text().splitlines())}
-extra=env/'extraforms.tsv'
-targets=set(forms)
-if extra.exists():
-    targets.update(row.split()[0] for row in extra.read_text().splitlines() if row)
+def frequencies(name):
+    rows=(env/name).read_text(encoding='utf-8-sig').splitlines()
+    if not rows:raise ValueError('Empty word list: '+name)
+    return {word:int(count) for word,count in (row.split() for row in rows)}
+
+# Require every source on a full rebuild. Missing inputs used to silently shrink the lexicon.
+corpora={name:frequencies(name+'.tsv') for name in ('formcounts','extraforms','festivalforms')}
+forms=corpora['formcounts']
+targets=set().union(*corpora.values())
 def overrides(path):
     for row in path.read_text(encoding='utf8').splitlines():
         if not row or row.startswith('#'):continue
@@ -145,6 +147,12 @@ for w in list(words):
     if len(w)>25:words.pop(w)
 # Corrections for an individual spelling must not change derivations or drop inflections.
 words.update(overrides(env_rules/'words.txt'))
+for name,counts in corpora.items():
+    missed=counts.keys()-words.keys()
+    print(name,len(counts)-len(missed),'/',len(counts),'forms. Missing:',sorted(missed)[:60])
+    required=missed if name=='festivalforms' else {w for w in missed if '-' in w}
+    if required:
+        raise ValueError('Review missing words in '+name+': '+', '.join(sorted(required)))
 items=sorted(words.items())
 records=bytearray()
 offsets=[]
@@ -166,7 +174,3 @@ offsets.append(len(records))
 print(len(items),'entries',len(records),'bytes')
 if '--lex-only' in sys.argv:sys.exit()
 write_type({},charset)
-if forms:
-    missed=[(k,n) for k,n in forms.items() if k not in words]
-    print('known',len(forms)-len(missed),sum(forms.values())-sum(n for k,n in missed),'/',sum(forms.values()),missed[:60])
-    print('top:', ' '.join(k+'='+words[k][1] for k in list(forms)[:280] if k in words))

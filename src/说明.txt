@@ -1,4 +1,4 @@
-谷语 DewWords 1.0.2　｜　Windows / macOS 测试版 · 英文游戏 · Xbox 手柄键名
+谷语 DewWords 1.0.3　｜　Windows / macOS 测试版 · 英文游戏 · Xbox 手柄键名
 
 第一次用
 • 新装后第一次进入英文存档并能自由行动时，左上角会提示约 10 秒。
@@ -118,13 +118,13 @@
 • 左下角出现原版拾取提示时，普通物品会在英文名旁自动显示中文，随原提示淡出。
   打开铁匠铺等菜单时也有效。物品栏已满、水壶没水等图标提示共用「拾取中文」开关。
   例如 Wood 对应木材，Parsnip 对应防风草。自定义名称、带口味的加工品、大型工艺品及空间不足时跳过。
-• 词典含 23,588 条单词、词形和短语。可试 quail（鹌鹑）、quail eggs（鹌鹑蛋）。
+• 词典含 25,914 条单词、词形和短语。可试 quail（鹌鹑）、jack-o-lanterns（南瓜灯）。
   简明释义仅供参考。未收录的词仍能朗读。遇到选项时请先退出查词，再用游戏原来的按键回答。
 
 升级或安装
 1. 本版使用《星露谷物语》1.6.15 和 SMAPI 4.5.2 的接口。已装好 SMAPI 的电脑无需再装前置。
    首次使用 SMAPI 可从 https://smapi.io/ 获取对应系统的安装程序。
-   Windows 与 macOS 共用 DewWords-1.0.2-Mod.zip。可从 N 站或 GitHub 发行页下载。
+   Windows 与 macOS 共用 DewWords-1.0.3-Mod.zip。可从 N 站或 GitHub 发行页下载。
    https://www.nexusmods.com/stardewvalley/mods/57575
    https://github.com/lxy20211010/DewWords/releases/latest
    从 1.0.1 起提供 SMAPI 更新提醒，玩家自行选择何时升级。
@@ -136,7 +136,7 @@
    从 V0.8.0 或更早版本升级时，务必保留原 config.json。若先移除旧版，启动前请把它复制回来。
    若访达替换了整个文件夹，请在启动前从备份放回 config.json。
    检查 Mods/DewWords/manifest.json 和 DewWords.dll 同级。不要同时加载两个版本。
-3. 照常通过 SMAPI 启动。日志应显示 DewWords 1.0.2。无需更换存档。
+3. 照常通过 SMAPI 启动。日志应显示 DewWords 1.0.3。无需更换存档。
 4. 标题页中英文界面均可练习。在英文游戏中自由行走时也可按 F6 练习，退出查词后用原有翻页键结束。
 
    Mac 可用 Fn 配合功能键，触控板辅助点按看译文，双指滚动翻页，连续同向滚动会合并。

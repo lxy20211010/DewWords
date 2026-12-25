@@ -1,8 +1,8 @@
-# 谷语 DewWords 1.0.2
+# 谷语 DewWords 1.0.3
 
 在《星露谷物语》里学英语。和村民聊天时查短语、听英文、对照游戏里的中文。收到任务信、翻日志或查看背包物品时，也能把眼前的英文放进阅读框。第二天回到农舍，还可以用留声机重听昨天常查的词和句子。
 
-**[下载 1.0.2 安装包](https://github.com/lxy20211010/DewWords/releases/download/v1.0.2/DewWords-1.0.2-Mod.zip) · [最新版本](https://github.com/lxy20211010/DewWords/releases/latest) · [玩家手册与按键表](docs/guide.md) · [安装包内的纯文字说明](src/说明.txt) · [按键速查 PDF](docs/controls.pdf)**
+**[下载 1.0.3 安装包](https://github.com/lxy20211010/DewWords/releases/download/v1.0.3/DewWords-1.0.3-Mod.zip) · [最新版本](https://github.com/lxy20211010/DewWords/releases/latest) · [玩家手册与按键表](docs/guide.md) · [安装包内的纯文字说明](src/说明.txt) · [按键速查 PDF](docs/controls.pdf)**
 
 *DewWords helps Chinese speakers learn English through Stardew Valley. Look up words in dialogue, letters, quests and item descriptions, listen to English speech, and revisit yesterday’s lookups at the farmhouse gramophone. Definitions and translations are in Simplified Chinese.*
 
@@ -10,7 +10,7 @@
 
 ## 先试一次查词
 
-1. 本版支持 Windows，macOS 仍在测试中。目标环境为 Stardew Valley 1.6.15 和 [SMAPI](https://smapi.io/) 4.5.2。备份存档后，将 `DewWords-1.0.2-Mod.zip` 里的 `DewWords` 文件夹解压到 `Mods`，用 SMAPI 启动。升级时请先看[保留设置和唱片](docs/guide.md#升级时保留设置和唱片)。
+1. 本版支持 Windows，macOS 仍在测试中。目标环境为 Stardew Valley 1.6.15 和 [SMAPI](https://smapi.io/) 4.5.2。备份存档后，将 `DewWords-1.0.3-Mod.zip` 里的 `DewWords` 文件夹解压到 `Mods`，用 SMAPI 启动。升级时请先看[保留设置和唱片](docs/guide.md#升级时保留设置和唱片)。
 2. 在主标题页按 **F6** 打开练习。按一下 **R3（按下右摇杆）或 Q** 进入查词，用十字键或鼠标选中 `drop off`。送鸡蛋的语境里，这个短语表示「顺路送到」。按 **X** 或左键点词听短语，再按 **Y** 或空格听整页。
 3. 再按一次 **R3 或 Q** 退出查词，按 **F6** 关闭练习。正式游玩请使用 **English** 界面。只用手柄也可以直接找村民对话。
 
@@ -49,7 +49,7 @@
 
 留声机优先放在能走到的空桌上。没有合适的桌子时会找一块安全的地板，保留原有摆件。家里实在放不下时，清出空间后重新进门即可重试。已领过的留声机可以自由搬动，搬走后不会自动补发。
 
-**联机小屋** 请房主和加入的玩家都安装 1.0.2。房主的农舍和每位玩家入住的小屋分别检查。已有小屋无需重建，创建好角色后回自己家即可。唱片只保存在各自电脑上。暂不支持同机分屏。
+**联机小屋** 请房主和加入的玩家都安装 1.0.3。房主的农舍和每位玩家入住的小屋分别检查。已有小屋无需重建，创建好角色后回自己家即可。唱片只保存在各自电脑上。暂不支持同机分屏。
 
 站在旁边面对留声机按 **A**，或右键点它。正常过夜保存后，「昨日唱片」可回放前一天常查的词和句子，各最多三条。F6 练习不计入。
 
@@ -84,6 +84,6 @@
 
 美式音标取自 [CMUdict](https://github.com/cmusphinx/cmudict) 并离线转换，补充了部分语境读音。词典基于 [ECDICT](https://github.com/skywind3000/ECDICT)，字图使用 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)。详见[第三方许可](src/licenses)。本项目使用了生成式 AI 协助开发和制作说明材料。
 
-每个发布版本均使用本地 Git 保存。先完成测试、核对源码和安装包，再以清晰的版本说明提交，并创建与 manifest.json 一致的附注标签（如 `v1.0.2`）。旧标签不移动。V0.1 至 V0.4 由原始源码 ZIP 还原。
+每个发布版本均使用本地 Git 保存。先完成测试、核对源码和安装包，再以清晰的版本说明提交，并创建与 manifest.json 一致的附注标签（如 `v1.0.3`）。旧标签不移动。V0.1 至 V0.4 由原始源码 ZIP 还原。
 
 使用 .NET 6 引用包和本机游戏库，在此目录运行 `dotnet build src/DewWords.csproj -c Release`。更换游戏路径时可设置 MSBuild 属性 GamePath。不要将游戏或第三方 Mod 的文件提交到此目录。

@@ -133,6 +133,8 @@ minerals	ˈmɪnərəlz
 inventory	ˈɪnvənˌtɔːri
 scarecrow	ˈskɛrˌkroʊ
 iridium	ɪˈrɪdiəm
+cauldron	ˈkɔːldrən
+cauldrons	ˈkɔːldrənz
 artichoke	ˈɑːrtɪtʃoʊk
 pumpkin	ˈpʌmpkɪn
 pumpkins	ˈpʌmpkɪnz
@@ -203,3 +205,5 @@ used to	juːst tə	<	i|he|she|we|they|you
 house	haʊs	<	the|my|our|this|a|that|your|her|his|their
 # 明确存在词义、读音或专名风险的项目不自动填充。
 blessed|cursed|row|qi|sows|leads|leading|winding|wounds|doves|used|wound|tears|bow|tear|does|sow|basses	-
+acc|au|co|fe|su|tue|ii|iv	-
+a.m|p.m|p.s|e.g|i.e	-

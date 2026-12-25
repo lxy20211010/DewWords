@@ -82,6 +82,19 @@ internal static class EventTranslationTests
         Expect(line,target,"Abigail");
         scene.id="festival_fall27";
         Expect(line,null,"Abigail",refKey);
+        var eve=new OfficialText("Data/Festivals/fall27");
+        var lex=new Lexicon("src/assets/lex.bin");
+        var font=new EnglishMetrics(StardewValley.BellsAndWhistles.SpriteText.FontPixelZoom);
+        foreach(string actor in new[]{"Clint","Emily","Penny"}){
+            string source=eve.English[actor];
+            Expect(source,eve.Chinese[actor],actor,"Data/Festivals/fall27:"+actor);
+            var page=new Page(Plain(source),0,0,720,font,lex);
+            for(int i=0;i<page.Marks.Count;){
+                var entry=page.Lookup(i);
+                if(entry.Meaning=="暂未收录")throw new Exception($"Missing festival word for {actor}: {entry.Head}");
+                i=entry.Last+1;
+            }
+        }
         scene=map.currentEvent=Empty<Event>();
         scene.id="MovieTheaterScreening";
         var film=new OfficialText("Strings/Movies");

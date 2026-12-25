@@ -21,3 +21,210 @@ n.|companies=公司，企业 extras=额外的东西，临时演员 holdings=财�
 n./v.|watches=手表，观看 orders=订单，点餐 drinks=饮料，喝 flies=苍蝇，飞
 adj.|deserted=荒无人烟的，被遗弃的 stuffed=吃撑的，塞满的 drunk=醉的，喝醉的
 v.|appreciated=欣赏，感激 appreciates=欣赏，感激 appreciating=欣赏，感激 drank=喝了 flew=飞了 opened=打开了，开张了
+
+# Everyday dialogue and phrases. Preserve the original spelling for speech and history.
+abbr.|a.m=上午，午前 p.m=下午，午后 p.s=附言，补充说明 e.g=例如 i.e=也就是说，即 g=金币（游戏货币单位）
+abbr.|-st=序数后缀（如第1） -nd=序数后缀（如第2） -rd=序数后缀（如第3） -th=序数后缀（如第4）
+n.|vitamin~d=维生素D vitamin~c=维生素C
+phr.|make~my~head~spin=让我头晕目眩 making~my~head~spin=让我头晕目眩 makes~my~head~spin=让我头晕目眩
+n.|air-traffic=空中交通 baby-mint=嫩薄荷 bridge-crosser=过桥人 bunny-jewel=兔子宝石 cavewoman=穴居女子 dew-lily=露水百合 dew-lilies=露水百合 dream-come-true=梦想成真
+n.|end-times=世界末日 formlessness=无定形，无形 furnace-work=炉前的活，打铁 grand-pap=爷爷，外公 here-and-now=此时此地 lab-work=实验室工作 life-path=人生道路 life-paths=人生道路
+n.|macronutrient=大量营养素 macronutrients=大量营养素 non-farmer=不务农的人 non-farmers=不务农的人 oh-be-joyful=酒（俚语） spice-berry=香味浆果 strigolactone=独脚金内酯 work-camp=劳动营
+n.|bubblerito=泡泡玉米煎饼 jojaair=乔家的空气
+name|marilda=玛丽尔达 belinda=比琳达
+n.|brulee=焦糖布丁 gratin=焗菜，烤菜 eau=水（法语） vera=芦荟的一种
+adj.|behind-the-counter=柜台后的 better-looking=更好看的 chestnut-colored=栗色的 doctor-patient=医患之间的 head-over-heels=神魂颠倒的 holistic=整体的，全面的 hot-air=热气的 oooh-yummy=非常好吃的 rainswept=被雨水冲刷的 super-successful=极其成功的 unsaid=没有说出口的
+v.|chit-chatting=闲聊 re-center=重新集中，重新定心
+abbr.|charlie's=查理的，查理是 ish=有点，左右（口语） o=哦，或~of~的口语缩写
+poss.|belinda's=比琳达的
+prep.|de=……的（法语等）
+pron.|meself=我自己（方言）
+num.|hunderd=一百（非标准拼写）
+int.|aghh=啊（惊叫） ahhh=啊（感叹） awwwww=哎呀（感动） blahh=呃（不舒服） bleh=呃（厌烦） buhh=唉（没精神） da=爸爸（儿语） ehh=呃（迟疑） ewww=咦（嫌恶） gahh=啊（懊恼）
+int.|heeee=嘻嘻（笑声） mmmmm=嗯（满足） mommmm=妈妈（拉长音） oohh=哦，哎哟 soooooo=那么（拉长音） uhhh=呃（迟疑） unghh=嘿（用力声） unghhh=嘿（用力声） urghh=唉哟（呻吟） wha=什…… whaa=哇（惊讶） yaaay=好耶 yayayaya=耶（欢呼）
+int.|sluuurp=吸溜（喝东西的声音） sploosh=扑通（落水声） tip-tappa-tip=滴滴答答（雨声） tip-tappa-tip-tappa-tip=滴滴答答（雨声）
+phr.|aloe~vera=芦荟 au~gratin=撒上奶酪等焗烤的 hot-air~balloon=热气球 eau~de=……味的香水 ta~da=当当（揭晓时的欢呼） make~quick~work~of=轻松搞定，迅速解决 fortune~teller=算命师，占卜师
+n.|serpent=飞蛇，蛇 serpents=飞蛇，蛇 tom~kha~soup=椰汁汤 cindersap~forest=煤矿森林
+
+# Map text, equipment, skills and interface labels
+adj.|freeform=自由形式的
+n.|north=北方，北边 lifeform=生命体 miso=味噌，豆酱 cannoli=意式奶酪卷 glowshroom=荧光菇 cropmaster=作物能手 farmboy=农场男孩 farmgirl=农场女孩
+n.|churro=西班牙油条 chipz=薯片（创意拼写） cornichon=酸黄瓜 cornichons=酸黄瓜 alfredo=奶油奶酪酱 spellbook=魔法书 fairys=仙女（非标准拼写） tasties=好吃的食物
+n.|riverland=河畔，沿河地带 minecarts=矿车 coopmaster=鸡舍大师 luremaster=诱饵大师 randomization=随机化 stardrops=星之果实 joypad=游戏手柄 tooltip=提示框
+adj.|stripey=有条纹的 forageable=可采集的 completable=可以完成的
+v.|maketh=使，制造（古语） outdone=超过，胜过 givin=给予（口语） strewn=散落，散布 unforged=取消了锻造 syncing=正在同步 unbanned=解除了封禁 unbans=解除封禁
+phr.|outdone~yourself=超常发挥，超越了自己 mamma~mia=我的天啊 china~cabinet=碗柜，餐具柜 bon~appetit=祝用餐愉快
+abbr.|acc=配饰 hp=生命值 tue=星期二 ui=用户界面 lan=局域网 vsync=垂直同步 vol=卷，册，音量 etc=等等 to've=to~have~的缩写 xl=加大号
+name|solarion=索拉里昂 ferngill=芬吉尔 concernedape=游戏作者的网名 calicojack=二十一点（纸牌游戏） stardewvalley=星露谷物语 pravoloxinone=游戏中的药名 grover=格罗佛
+name|jojaco=乔家公司 jojadiet=乔家减肥产品 jojameal=乔家餐粉 jojacola=乔家可乐 gunger=街道名 josa=乔莎 chestervale=芊桦园 snooch=斯诺奇 pookie=布奇 cuddlebug=喜欢拥抱的人，虫虫款
+name|tropicala=热带（曲名） starshoot=射星 starwatcher=观星者 overworld=主世界 dreamscape=梦境 kozu=游戏中的电视台 kranzhauer=凯安扎尔 maypul=枫露（商品名） marcie=马西 blackgull=黑海鸥
+poss.|slomp's=巨怪的
+int.|kriibbitt=呱呱（蛙叫） kribbibbit=呱呱（蛙叫） kribbit=呱呱（蛙叫） gurrrp=咕噜 gurrp=咕噜 gurp=咕噜 har=哈（笑声） hahah=哈哈（笑声） arrgh=啊（气恼） gud=好（模仿口音） aiii=呀（惊叫）
+int.|hiyo=嗨，你好 urgh=呃（难受） mah=咩（羊叫） ack=嘎（鸭叫），哎呀 wooo=哇哦 noo=不（拉长音） nooo=不（拉长音） booo=嘘（喝倒彩） heyyy=嘿，你好 bahhh=咩（羊叫）
+int.|heyo=嘿哟 hoooooooooo=吼哦（长叫） eeeeep=呀（惊叫） waaaaaaa=哇（大哭） youch=哎哟（疼痛） ho=嗬，嘿
+n.|english=英语，英文 german=德语，德国人 russian=俄语，俄罗斯人 japanese=日语，日本人 chinese=中文，中国人 portuguese=葡萄牙语 thai=泰语，泰国人 spanish=西班牙语
+n.|fullscreen=全屏 capslock=大写锁定键 kana=假名 kanji=汉字（日语） imeconvert=输入法转换键 imenoconvert=输入法不转换键 pageup=向上翻页键 pagedown=向下翻页键 printscreen=截屏键
+n.|leftwindows=左系统键 rightwindows=右系统键 numlock=数字锁定键 leftshift=左换挡键 rightshift=右换挡键 leftcontrol=左控制键 rightcontrol=右控制键 leftalt=左交替键 rightalt=右交替键
+n.|browserback=浏览器后退 browserforward=浏览器前进 browserrefresh=刷新网页 browserstop=停止加载 browsersearch=浏览器搜索 browserfavorites=浏览器收藏夹 browserhome=浏览器主页
+n.|volumemute=静音 volumedown=调低音量 volumeup=调高音量 medianexttrack=下一曲 mediaprevioustrack=上一曲 mediastop=停止播放 mediaplaypause=播放或暂停 launchmail=打开邮件 selectmedia=选择媒体
+n.|chatpadgreen=聊天键盘绿键 chatpadorange=聊天键盘橙键 openbrackets=左方括号 closebrackets=右方括号 backslash=反斜杠 processkey=输入法处理键
+# Context-sensitive readings in village and event text
+n.|prankster=爱捉弄人的人 pop-art=波普艺术 acrylic=丙烯颜料，腈纶 aesthetics=美感，美学 squawk=尖叫声，嘎嘎声
+adj.|snarky=挖苦人的，尖酸的 minimalist=极简主义的 tepid=不热情的，微温的 re-charged=恢复了精力的 earthiest=最质朴的，最土的
+adv.|anytime=随时，任何时候 begrudgingly=不情愿地
+adj.|sprawling=蔓延的，摊开四肢的 collared=有领的，戴项圈的 thrilling=令人兴奋的，惊险的 boosted=提升了的，增强的
+v.|waitin=等待（口语） sellin=出售（口语） bein=是，处于（口语） leeching=吸取，吸血
+n.|buff=爱好者，增益效果 mil=百万（口语） guv=老兄，先生（口语） null=空值，无内容 haus=房子（非标准拼写）
+name|mona=莫娜（人名） kel=凯尔（人名） gordy=戈迪（人名）
+poss.|band's=乐队的，带子的 birdie's=贝啼的，小鸟的 cook's=厨师的 fisher's=渔夫的 forager's=采集者的 gourmand's=美食家的 men's=男子的，男士的 pappy's=老爸的 player's=玩家的
+abbr.|account's=账户的，账户正在 gear's=装备的，装备已 plant's=植物的，植物是
+int.|bai=拜拜（非标准拼写） bock=咯咯（鸡叫声）
+phr.|cha~cha~cha=恰恰舞，恰恰恰 movie~buff=影迷
+n.|sunglasses=太阳镜，墨镜
+adj.|gleaming=闪闪发光的
+
+name|wumbus=温布斯 futan=福坦（玩具熊名） coldstar=冷星（牧场名） rossel=罗塞尔 muzzamaroo=穆扎玛鲁（画名）
+n.|turban=包头巾 leprechaun=爱尔兰传说中的小妖精 jojacorn=乔家玉米 circuitboard=电路板 daisy=雏菊 beanie=毛线帽 propeller=螺旋桨 goggles=护目镜 swashbuckler=侠客，冒险家
+n.|china=瓷器，中国 kitemaster=风筝大师 starport=太空港，星空门 glyph=符号，字形 starship=星际飞船 b'utter=黄油（戏仿拼写） panzanella=意式面包沙拉 foodbot=食品机器人 appetit=食欲（法语，祝用餐愉快）
+n.|firewalker=蹈火者 sheen=光泽，亮光 cinderclown=灰烬小丑 dragonscale=龙鳞 sombrero=墨西哥宽檐帽 chapeau=帽子 tropiclip=热带风小发卡 trucker=卡车司机 topper=帽子，大礼帽
+n.|fedora=软呢帽 gnome=土地神，小矮人 tiara=宝石头冠，三重冕 sou'wester=水手防雨帽 whiskers=猫须，胡须 cowgal=女牛仔 archer=弓箭手 suede=绒面革 headscarf=头巾
+n.|riverbank=河岸 headwear=头饰，帽子 bluebird=蓝鸟 tricorn=三角帽 polyester=涤纶，聚酯纤维 laurel=月桂树 garland=花环，枝叶编成的环 fez=菲斯帽 ballcap=棒球帽 pageboy=侍童，报童帽的款式
+adj.|iconic=标志性的 supple=柔软有弹性的 flowy=飘逸的 globby=结成团的，杂乱的 hottest=最热的，最烫的 compostable=可堆肥的 toasty=暖烘烘的 artisanal=手工制作的 creased=有折痕的
+adj.|sized=有特定大小的 looser=更宽松的 shaded=有遮阴的 spongy=像海绵般松软的 pointy=尖尖的 aerodynamic=流线型的，阻力小的
+adv.|unbeknownst=在某人不知情的情况下 festively=喜庆地 mysteriously=神秘地
+v.|harken=倾听，回想起 glisten=闪闪发光 encircled=环绕，围住了 upcycled=升级改造，再利用了 repurposed=改作他用了 disintegrate=碎裂，瓦解 tested=测试过，检验过
+poss.|gentleman's=绅士的 sailor's=水手的 gnome's=土地神的 archer's=弓箭手的 knight's=骑士的 squire's=骑士侍从的，护卫的 gil's=吉尔的
+abbr.|vga=视频图形阵列 lg=大号的 hq=总部 buckle's=搭扣是，搭扣的
+int.|pshhaw=呸，切（表示不屑）
+
+# Events, films, achievements, mail, recipes, quests and notes
+name|xarth=萨尔斯（角色名） dreadlord=恐怖领主 tex=泰克斯（人名） yazzo=亚索（行星名） marcello=马尔赛罗（人名） lu=陆（人名） bluu=蓝（可乐名） yutkin=于禁（指挥官） gozman=戈兹曼（人名）
+n.|god=神，上帝
+name|kutler=库特勒（姓氏） smoluanu=天空人（矮人的自称） bluemire=布鲁迈尔（山名） horner=霍纳（姓氏） charlie=查理（鸡名） mullners=莫尔纳一家 junimokart=祝尼魔赛车
+n.|demo=样带，演示版 enchantment=附魔，魔力 enchantments=附魔，魔力 nullspace=空白空间，零空间 snoozefest=无聊透顶的事 wasabi=山葵，芥末酱 sushi=寿司 breadmaking=面包制作 milkshake=奶昔 tartness=酸味，酸度
+n.|rundown=概述，简要介绍 postings=公告，招聘启事 subset=子集，一部分 beehouse=蜂房，蜂箱 freebie=赠品，免费品 porkers=肥猪，肉猪 reruns=重播节目 hairbrush=发刷，梳子 hairspray=发胶，定型喷雾
+n.|sleeze=讨厌鬼，花心的人 kraggs=游戏中的温度单位 firepit=火坑，篝火坑 sorbitol=山梨糖醇 mediary=媒介，中间人 homesteader=农场主，定居者 cliques=小圈子，朋友圈 gofer=跑腿的人，听差
+n.|polyculture=混合栽培 monoculture=单一栽培 mineshaft=矿井，矿坑 errand=差事，跑腿的事 softness=柔软，温柔的一面 tempest=暴风雨，风暴 caliber=品质，水平，口径 fives=五分硬币（此处）
+adj.|crafty=手巧的，狡猾的 cryptic=神秘难懂的 limbic=大脑边缘系统的 unexperienced=缺乏经验的 grainy=有颗粒感的，粗粮的 pillowy=松软如枕的 microwaved=用微波炉加热的 perplexing=令人费解的 bready=像面包的
+adj.|sparkly=闪闪发光的 dirtiest=最脏的 spryer=更灵活的，更矫健的 rad=超酷的，棒极了 animatronic=用机械模拟动作的 sous=副的（如副主厨） unforgettable=难忘的 rockin=很棒的，摇滚的 affordable=价格实惠的
+adj.|icky=令人恶心的 speechless=说不出话的 imbued=充满……的，注入了……的 legible=字迹清晰可辨的 foppish=过分讲究穿着的 melodramatic=夸张的，戏剧化的 gruff=粗声粗气的，冷淡的
+adj.|resonant=有共鸣的，响亮的 unverified=未经证实的 uncanny=不可思议的，离奇的 innate=固有的，天生的 unholy=邪恶的，不神圣的 drenched=湿透的 nary=一个也没有的 foamy=满是泡沫的
+v.|overflowing=满溢，充满 sautee=用少量油快炒 hopping=跳跃，跳上 gnawing=啃，咬 buzzing=兴奋不已，嗡嗡作响 guzzle=大口喝，猛灌 replenish=补充，恢复 replant=重新种植 grossed=使恶心（与out连用） blooming=开花，盛开
+v.|thinkin=在想，思考 gettin=变得，得到 wrigglin=扭动，蠕动 beggin=恳求，乞求 forcing=强迫，迫使 crawlin=爬行，挤满 causin=引起，造成 buyin=购买 tellin=告诉，吩咐 prayin=祈祷 lendin=借出，给予
+v.|spoiling=宠爱，惯坏，糟蹋 snacking=吃零食，偷吃 swung=摇摆，顺道拜访 insulating=隔绝，保护 hid=藏起，躲藏 perished=丧生，死亡 skittering=飞快地窜动 siphon=抽取，吸取 spied=看见，发现
+v./n.|topping=在上面铺上，配料
+adv.|incorrectly=不正确地，错误地 nowwwwww=现在（拉长音） prob'ly=大概，很可能 nay=不，应该说
+abbr.|now's=now~is~现在是 t'was=it~was~当时是 marilda's=玛丽尔达是，玛丽尔达的 syrup's=糖浆是，糖浆的 station's=电视台将……，电视台的 whaddya=你……什么（口语） needn't=不必，无须
+abbr.|emf=电动势 pta=家长教师协会 css=层叠样式表 svt=星露谷论坛 sr=老……（同名的父辈） init=条款编号（此处）
+poss.|brewmaster's=酿酒师的 angel's=天使的 neighbor's=邻居的 jenu's=洁努的 dreadlord's=恐怖领主的 xarth's=萨尔斯的 soldier's=士兵的 jasper's=贾思博的 siren's=海妖的 blackgull's=黑海鸥的
+# Deliberate unconventional spellings in letters, dialogue and secret notes
+n.|coines=金币（故意错拼） serrup=syrup~糖浆（故意拼错） wuds=woods~树林（故意拼错）
+adj.|seecrit=秘密的（故意错拼）
+n.|spwing=春天（童音）
+pron.|yoo=you~你（故意拼错） dis=this~这（故意拼错）
+adv.|pleez=please~请（故意拼错）
+int.|woooh=哇（欢呼） eep=呀（受惊） urgghh=呃（难受或懊恼） buhhh=呃（含糊的低声） hooo=呼（感叹） geh=呃（怪叫） yesss=太好了（欢呼） bluurp=嗝（打嗝声） blaap=呃（醉酒时的声音）
+int.|nnnnnghhh=唔（使劲的声音） nnnnggghh=唔（使劲的声音） atta=好样的（表示赞许） aaaaahhhhhhh=啊（尖叫） waa=哇（惊讶） grr=哼（恼怒的低吼） ptooey=呸（吐东西的声音） hooooooooh=哦（长声感叹） eww=咦，真恶心 lo=瞧，看哪
+
+# Festivals, night market and seasonal competitions
+adj.|iridium-infused=掺入了铱的 iridium-quality=铱星品质的 iridium-level=铱级的 one-of-a-kind=独一无二的 best-looking=最好看的 smokey=带烟熏味的 sharper=更锋利的，更敏锐的 heartening=令人振奋的 innermost=最深处的，内心的
+n.|jack-o-lantern=南瓜灯 jack-o-lanterns=南瓜灯 jack-o'-lantern=南瓜灯 jack-o'-lanterns=南瓜灯 cauldron=大锅，炼药锅 cauldrons=大锅，炼药锅 gravestone=墓碑 gravestones=墓碑 breather=短暂的休息 wretch=可怜虫，坏蛋
+n.|haunch=后腿肉，臀部 lunker=大鱼，特大个儿 teller=讲述者，占卜者，柜员 soul-searching=深刻反省 figurine=小雕像 figurines=小雕像 patty=肉饼，馅饼 craftsmanship=手艺，工艺
+v.|carries=携带，运送 massaged=按摩，揉搓 budge=挪动，让步 dribble=滴下，运球 pecked=啄，轻吻 rooting=为……加油，生根 joked=开玩笑 gambled=赌博，冒险 glued=粘住，紧盯着 slowing=放慢，减速 graced=使增光，惠赐
+adj.|unblinking=目不转睛的 anthropological=人类学的 larger=更大的 pitiful=可怜的，可悲的 fetid=恶臭的 languid=懒洋洋的，无精打采的 cleanest=最干净的
+n.|physiology=生理机能，生理学 cadence=节奏，韵律 tempo=速度，节拍 cortisol=皮质醇 infestation=大量出没，侵扰 grotto=洞穴，岩洞 abyss=深渊 magician=魔术师，魔法师
+adv.|head-first=一头扎进去，头朝前 inadvertently=无意中，不经意地 onward=向前，继续
+adj.|deviled=用辛辣调料拌制的 poached=水煮的，偷猎的 blackened=烤焦的，变黑的 well-balanced=均衡的 scrumptious=美味可口的 back-room=私下的，幕后的 adorable=可爱的，讨人喜欢的 antsy=坐立不安的 stilted=生硬的，不自然的
+n.|marrow=骨髓 grudge=怨恨，积怨 custard=蛋奶糊，蛋奶冻 bumblebee=熊蜂 choreography=舞蹈编排 get-together=聚会，小聚
+v.|coloring=给……上色 eyeing=盯着看，看中 munch=大嚼，咔嚓咔嚓地吃 wore=穿着，戴着 sticking=粘住，逗留 partnered=结成搭档，配对 tasting=品尝，尝起来 shmoozing=闲聊，套近乎 smelling=闻，闻起来
+adj.|nerve-racking=令人紧张的 uplifting=振奋人心的 ill-fitting=不合身的 reprehensible=应受谴责的 unforgivable=不可原谅的 poor-quality=劣质的 vile=恶心的，卑劣的 unresponsive=没有反应的 neurotic=神经过敏的
+n.|chutney=酸辣果酱 hubbub=喧闹，嘈杂声 sand-fly=白蛉，沙蝇 sand-flies=白蛉，沙蝇 merpeople=人鱼族 rendezvous=约会，会合地点 hustle=忙碌，奔忙 bustle=忙乱，喧闹
+adj.|palpable=明显可感的 instinctual=本能的 mashed=捣成泥的 well-hidden=藏得很好的 traumatized=受到心理创伤的 phenomenal=非凡的，惊人的
+n.|candle-boat=蜡烛船，漂浮的烛灯 candle-boats=蜡烛船，漂浮的烛灯 bed-time=就寝时间 clairvoyance=预知能力，透视能力 lunaloo=露娜洛尔（月光水母） lunaloos=露娜洛尔（月光水母） night-fish=夜间活动的鱼 shoreline=岸线，水边
+v.|overeat=吃得过多 sank=下沉，沉没 creaking=嘎吱作响 touched=碰过，触动 feasting=欢宴，尽情享用 keepin=保持，继续 pelted=向……投掷，砸中 sculpt=雕刻，塑造 sculpting=雕刻，塑造 laughing=笑，大笑 holed=躲起来，钻孔 watchin=观看，注视
+n.|nog=蛋奶酒 humbug=胡说八道，骗局 artisan=手艺人，工匠 ringfruit=芬群岛果干 double-cane=双拐杖糖 double-canes=双拐杖糖 blacksmithing=锻造，打铁 mornin=早晨，早上好
+adj.|spiced=加了香料的 minty=薄荷味的 gridball-shaped=格球形状的 mulled=加香料热煮的 funky=新奇时髦的，古怪的 impermanent=短暂的，不持久的 well-crafted=精心制作的
+n.|snow-goon=雪怪，怪模怪样的雪人 parapet=矮墙，护墙 parapets=矮墙，护墙 igloo-building=搭建冰屋 tundra=苔原，冻原 igloo=圆顶冰屋 igloos=圆顶冰屋 provocation=挑衅，诱因 makeover=改造，换新造型 top-hat=高顶礼帽
+n.|stench=恶臭 longshot=希望渺茫的事，悬殊差距 statuary=雕像，雕塑作品 slumber=睡眠，沉睡 earmuffs=保暖耳罩 photoshoot=拍照，摄影活动 piggy=小猪 flask=小酒壶，烧瓶 toe-feel=脚趾的触感 lupini=卢皮尼（画家） inconvenience=不便，麻烦 observance=庆祝，遵守
+adj.|beer-battered=裹了啤酒面糊的 counter-intuitive=有悖直觉的 serpent-infested=飞蛇出没的 two-day=为期两天的 shrouded=披着斗篷的，笼罩的
+abbr.|twas=it~was~当时是 terrible's=可怕的（后接缩写） gang's=大伙儿，一伙人的 igloo-building's=搭建冰屋是 town'll=镇上的人将会
+phr.|something~terrible's=有可怕的东西
+n.|s-spiders=蜘、蜘蛛（结巴） stegosonaurus=剑龙（孩子说错了名字）
+pron.|wh-what=什、什么（结巴）
+poss.|leo's=雷欧的 raven's=渡鸦的 caroline's=卡洛琳的 governor's=州长的
+int.|mumph=唔（嘴里塞满食物） mmph=唔（含糊地说） mooo=哞（牛叫声） moooo=哞（牛叫声） moooooo=哞（牛叫声） eek=呀（惊叫） mm=嗯，唔 ooooh=哦（惊叹） ungh=呃（呻吟） ub=唔（鼻塞声） shh=嘘，安静 whoo=呼，哇
+int.|whaaaat=什么（惊讶） blech=呸，真恶心 ahhhh=啊（感叹） aww=哎呀，真可爱 brr=嘶，真冷 hiya=嗨，你好 urp=嗝（打嗝声） hoo-boy=哎呀，天哪 gotcha=明白了，抓到你了
+n./v.|beep=哔声，发出哔声 burp=打嗝，嗝声 gag=干呕，作呕
+
+# Items, minerals and short labels
+n.|aerinite=青泥石 alamite=透闪石 bixite=黑方石 celestine=天青石 esperite=硅钙石 geminite=杰明石 helvite=日光榴石 jagoite=铁铅矿 jamborite=绿水镍矿 neptunite=柱星叶石
+n.|bok=白（小白菜一词中） choy=菜（小白菜一词中） cioppino=海鲜汤 donut=甜甜圈 fusilli=螺旋粉 kha=南姜，见椰汁汤 portobello=大褐菇
+n.|escar-go=闪电蜗牛 fiveplagues=五灾 foroguemon=碎屑雕像 kudgel=长柄锤 marblewood=大理石木 meowmere=彩虹猫之刃 shoebiscuit=靴靴饼干 slitherlegs=草中窜 supplycrate=补给箱
+name|cindersap=煤矿森林（地名） jojabank=乔家银行 jojanet=乔家网络
+n.|prizey=小奖励 rainforest=雨林 speedrun=速通 squiddy=小鱿鱼 stats=属性，统计数据 whallop=猛劲，猛击（非标准拼写）
+name|capicola=卡拉科（地名选项） caprico=利科卡（地名选项） cowlicko=利卡科（地名选项） millener=米勒纳（姓） molnar=凡尔纳（游戏姓氏选项）
+name|brunhilde=布伦希尔德（名字） chicky=小鸡，鸡名 clucky=咯咯叫的鸡，鸡名 goldie=小金，鸡名 grushenka=格鲁申卡（名字） ollie=奥利（名字） peachie=小桃，鸡名 skwash=鸡的名字
+adj.|bonafide=货真价实的 club-like=棒状的 early-fall=初秋的 embarassing=尴尬的（非标准拼写） gem-bearing=含宝石的 max=最大的，最高的 mega=超级的，巨大的
+adj.|mini-shipping=迷你出货用的 mining-related=与采矿有关的 sixth-era=第六纪元的 sunny-side=煎蛋时蛋黄朝上的 yummie=好吃的（非标准拼写）
+poss.|marcello's=马尔赛罗的 neptune's=海王星的，海神的 seb's=塞巴斯蒂安的 templar's=圣殿骑士的
+n.|hand-petting=亲手抚摸
+int.|awk=嘎（鹦鹉叫声） oohoo=哦哦（惊喜声） pshh=切（不屑声）
+abbr.|au=金的元素符号 cd=光盘 co=公司 fa=秋季（种子标记） fe=铁的元素符号 ip=网络地址 pt=部分，篇 sp=春季（种子标记） su=夏季（种子标记） wi=冬季（种子标记）
+num.|ii=罗马数字2 iv=罗马数字4
+
+# Events, mail, menus and other in-game terms
+adj.|retro=复古的 dyeable=可染色的 sleeveless=无袖的 cracked=开裂的，破损的 obligated=有义务的，必须的 matrimonial=婚姻的，婚礼的 incapacitated=失去行动能力的 muffled=沉闷的，听不清的
+adj.|salted=加盐的，盐腌的 toasted=烤过的 hilarious=非常好笑的 higher=更高的 wearable=可穿戴的 buttoned=扣上纽扣的 nauseated=感到恶心的 molten=熔化的
+adj.|sorted=已分类的，已整理的 tastiest=最美味的 youngest=最年轻的 artful=巧妙的，狡猾的 vampiric=吸血的 bottomless=无底的，无穷的 groovy=很酷的 starry=繁星点点的
+adj.|oceanic=海洋的 exhilarating=令人兴奋的 sickening=令人作呕的 putrid=腐烂发臭的 offline=离线的 shameful=可耻的 lumpy=有结块的，凹凸不平的 stranded=受困的 pleated=有褶的
+adj.|baggy=宽松的，松垮的 classy=高雅的，时髦的 regal=王室的，气派的 bridal=新娘的，婚礼的 unnamed=未命名的 chalky=粉白的，像粉笔的 chunky=厚实的，大块的 crimson=深红色的 bashful=害羞的
+adj.|windowed=窗口化的 miscellaneous=杂项的 paused=已暂停的 joyous=欢乐的 ghastly=可怕的，惨白的 multipurpose=多用途的 marinated=腌制过的 looming=隐约逼近的 stray=走失的，流浪的
+adj.|dearest=最亲爱的 unforgiving=严酷的，不宽容的 barbecued=烧烤的 unforeseen=未预见的 abrasive=粗糙的，刺耳的 woodsy=有森林气息的
+n.|decal=贴花，贴纸 joystick=摇杆 birch=桦树，桦木 goblin=哥布林，小妖精 goblins=哥布林，小妖精 flannel=法兰绒，绒布 bandana=方头巾 crib=婴儿床 toolbar=工具栏
+n.|pullover=套头衫 denim=牛仔布 gamepad=手柄 bearer=持有者，携带者 matey=伙计，朋友 proficiency=熟练度，精通程度
+n.|flooring=地板，铺地材料 gluten=面筋，麸质 yeast=酵母 breastplate=胸甲 hyena=鬣狗 multiplayer=多人游戏 healer=治疗者 rebate=返款，折扣 bonsai=盆景
+n.|cove=小海湾 pucks=冰球，圆盘 genie=精灵，神灯精灵 suspenders=吊裤带 tunic=长上衣 hoodie=连帽衫 jester=小丑，弄臣 cowpoke=牛仔 screenshot=截图 cupcakes=纸杯蛋糕
+n.|hoisin=海鲜酱 detergent=清洁剂 haymaker=制干草的人，重拳 crusader=十字军战士 camellia=山茶花 boombox=便携式音响
+n.|lifesaver=救星，救生圈 gourmand=美食家，贪吃的人 divider=隔板，分隔物 pinstripe=细条纹 doghouse=狗屋 eradication=根除，消灭 maw=大嘴，巨口 keyhole=钥匙孔
+n.|selfishness=自私 fauna=动物群 cappuccino=卡布奇诺咖啡 jasmine=茉莉花 sesame=芝麻 sorbet=果汁冰沙 theaters=电影院，剧院 cinematography=电影摄影术 outlaw=亡命之徒，歹徒 avalanche=雪崩
+n.|vortex=漩涡 tuxedo=男式晚礼服 excavator=挖掘者，挖掘机 fleece=羊毛，绒布 cardigan=开襟毛衣 riverbanks=河岸 agriculturist=农业专家 tiller=耕种者，舵柄 bumpkin=乡巴佬
+n.|greenhorn=新手，生手 grapefruit=葡萄柚，西柚 lumberjack=伐木工 multiplier=倍数，倍率 galleon=大型帆船 caldera=火山口 chum=好友，诱饵 inferno=熊熊烈火，地狱
+n.|beaker=烧杯 moviegoer=电影观众 bourbon=波本威士忌 eggshell=蛋壳 tracker=追踪者，追踪器 mismatch=不匹配，不相符 belongings=个人物品，财物 clipboard=剪贴板 spool=线轴
+n.|yolks=蛋黄 maiden=少女 fiver=五元钞票 dynamite=炸药 squalor=肮脏，污秽 swordsmanship=剑术 incantation=咒语 carvings=雕刻品
+n.|landslide=山体滑坡，压倒性胜利 beings=生物，生命体 piggies=小猪 starburst=星芒，放射状图案 topiary=造型树木
+v.|walked=走了，步行了 forging=锻造，打造 signed=签了名，签署了 breaking=打破，破坏 placing=放置，摆放 freshen=使清新，使精神振作 reaching=伸手，达到 ascend=上升，登上
+v.|led=引领了，导致了 danced=跳了舞 stood=站立，站着 doubled=翻倍了 scribbling=匆忙乱写，乱画 billed=收费，开账单 shaving=刮削，剃须 naming=命名，取名 splitting=劈开，分裂
+v.|rearrange=重新排列，重新布置 lifted=举起了，解除了 separating=分开，分离 shaking=摇晃，发抖 fearing=害怕，担心 digress=离题，扯远了 writhing=扭动，挣扎 handed=递给了，交给了 quenched=解了渴，熄灭了
+v.|swam=游过，游泳了 repairing=修理，修复 typing=打字，输入 mattered=很重要，有影响 randomize=随机生成，随机设置 rummage=翻找，搜寻 rubbing=摩擦，揉擦 befriend=与……交朋友 canceled=取消了
+v.|completing=完成 unforge=解除锻造 tidying=整理，收拾 supported=支持了，支撑了 harming=伤害，损害 tricked=欺骗了，捉弄了 offered=提供了，提出了 lied=说了谎 decipher=破译，辨认 blew=吹过，刮过
+v.|dismount=下马，下来 milled=磨成粉，加工了
+v./n.|refill=重新装满，补充装 clank=发出金属碰撞声，叮当声 grunt=咕哝，哼声 wager=打赌，赌注 toggle=切换，开关 swig=大口喝，一大口
+adv.|wisely=明智地 peacefully=平静地，安详地 discreetly=谨慎地，不引人注意地
+int.|whew=呼，松了口气 yup=嗯，是的 yum=真好吃 nope=不，没有 yay=太好了
+n.|magi-seal=魔法封印 thank-you=感谢，谢意 tea-table=茶几，茶桌 honky-tonk=乡村酒吧音乐，喧闹的酒吧 lock-box=带锁的箱子 gift-giver=送礼人 cake-walk=轻而易举的事 auto-feed=自动喂食 auto-hook=自动上钩
+n.|sugar-sauce=糖汁，糖浆 sign-in=登录 self-expression=自我表达 half-sister=同父异母或同母异父的姐妹 baby-girl=女婴 six-pack=六件装，六块腹肌 ex-spouses=前配偶 force-field=力场 let-down=令人失望的事
+n.|star-system=恒星系 slice-of-life=生活片段 ill-treatment=虐待，恶劣待遇 home-forest=家乡的森林 t-shirt=短袖衫 over-exertion=过度劳累 hang-ups=顾虑，心理障碍
+n.|ex-husband=前夫 re-run=重播，重演 jack-in-the-box=会弹出小丑的玩具盒 mini-palm=小棕榈树 step-dads=继父 gem-birds=宝石鸟 co-op=合作模式，联机合作 auto-attack=自动攻击 omni-geode=万象晶石 triple-strike=三连击
+n.|best-seller=畅销品，畅销书 co-workers=同事 slime-hunting=猎杀史莱姆 wake-up=唤醒，起床 pop-overs=蓬松空心面包 self-hatred=自我憎恨 self-awareness=自我意识 life-forms=生命形式，生物 self-defense=自卫 arm-wrestling=扳手腕
+n.|chum-bucket=鱼饵桶 bird-friends=鸟儿朋友 cave-bat=洞穴蝙蝠 bird-watching=观鸟 cash-back=返现 warm-up=热身 re-alignment=重新调整 dwarf-men=矮人男子 charge-up=蓄力，充能
+adj.|high-waisted=高腰的 barn-dwelling=住在畜棚里的 coop-dwelling=住在鸡舍里的 heart-warming=暖心的 mouth-watering=令人垂涎的 professional-grade=专业级的 do-it-yourself=自己动手做的 sugar-free=无糖的 honey-flavored=蜂蜜味的
+adj.|vacuum-sealed=真空密封的 chock-full=装满的，充满的 brand-new=崭新的 pre-recorded=事先录好的 diamond-shaped=菱形的 skull-shaped=骷髅头形的 deep-sea=深海的 extra-large=特大的 star-shaped=星形的 non-stop=连续不断的
+adj.|well-received=广受好评的 gluten-based=以面筋为主要原料的 next-level=超乎寻常的 action-packed=充满刺激场面的 easy-going=随和的 self-righteous=自以为是的 near-infinite=近乎无限的 real-life=现实生活中的 all-natural=纯天然的
+adj.|diamond-rich=钻石丰富的 stone-age=石器时代的 pre-rubbed=预先涂抹过的 soft-colored=色彩柔和的 sauce-stained=沾有酱汁的 pour-over=手冲的 zig-zag=锯齿形的，曲折的 pre-slathered=预先涂满的 semi-telepathic=有些心灵感应能力的 middle-aged=中年的 cared-for=受到照料的
+adj.|password-protected=受密码保护的 ground-to-air=地对空的 take-home=可带回家的 partially-hydrogenated=部分氢化的 cone-shaped=锥形的 individually-sealed=独立密封的 olive-flavored=橄榄味的 well-stocked=存货充足的 half-empty=半空的 first-time=首次的
+adj.|well-dressed=穿着得体的 pre-existing=原已有的 hill-top=山顶的 controller-style=手柄式的 friends-only=仅限好友的 invite-only=仅限受邀者的 fresh-caught=刚捕获的 ooey-gooey=黏糊糊的 garlic-infused=带有蒜香的 three-cheese=含三种奶酪的
+adj.|high-heat=高温的 all-too-common=太常见的 fresh-picked=刚采摘的 bursting-with-flavor=风味浓郁的 super-quick=非常快的 red-faced=脸红的 pre-game=赛前的 in-season=当季的，应季的 bare-bones=最基本的 simple-minded=头脑简单的
+adj.|re-hydrated=重新吸水的 first-ever=有史以来首次的 full-time=全职的 world-famous=世界闻名的 hi-energy=高能量的，充满活力的 face-to-face=面对面的 sewer-like=像下水道的 run-down=破旧的，疲惫的 well-read=博览群书的 steel-toed=钢头的
+adj.|pre-fabricated=预制的 self-respecting=有自尊心的 light-hearted=轻松愉快的 polka-dot=圆点花纹的 super-healthy=非常健康的 bug-infested=虫子成灾的 gift-wrapped=用礼品纸包装的 all-time=有史以来的
+adj.|ancient-looking=看上去年代久远的 high-fiber=高纤维的 anti-social=不爱交际的，反社会的 raisin-fed=喂过葡萄干的 sea-born=生于海洋的
+v.|tap-to-move=点击移动 right-click=单击右键 re-decorate=重新装饰 shift-click=按住Shift键单击 left-click=单击左键 auto-detect=自动检测 air-lifted=空运了 re-discovered=重新发现了
+adv.|face-down=脸朝下地 double-time=以双倍速度
+
+n.|tr-starbird=星鸟型号的飞机模型 coco-no-no=一种椰子饮品 eco-hill=生态山丘（画名中的地名） tellie-phone=电话（诙谐拼法） die-a-log=对白（按读音拼写） prairie-island=草原岛 nibble-pebbles=小粒零食（商品名） steady-hands=手稳的人
+n.|convenience-burrito=速食墨西哥卷饼 phi-lo-so-phy=哲学（分音节读） taste-tester=试吃员，试味者 may-pal=枫树（故意拼错）
+poss.|coal-miner's=煤矿工人的 city-slicker's=城里人的 ex-wife's=前妻的
+adj.|x-treme=极致的（广告拼法） post-dimensional=后维度的 cross-hatch=交叉线纹的 take-me-to-the-emergency-room=辣到要送急诊的 fine-tooth=细齿的 honky-tonky=乡村酒吧音乐风格的 caramel-top=顶部呈焦糖色的
+int.|gud-bai=再见（模仿发音） ah-hah=啊哈，原来如此 gweee-ah=哇呀（惊叫声） moo-what=什么电影（没听清） mui-wah=亲吻声 muuui-wah=亲吻声
+adj.|button-up=前襟系扣的
+pron.|y-o-u=你（逐字拼读） u-s=我们（逐字拼读）
+v.|h-a-v-e=已经（构成完成时） f-o-r-s-a-k-e-n=抛弃了（逐字拼读）

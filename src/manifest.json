@@ -1,7 +1,7 @@
 {
   "Name": "DewWords",
   "Author": "DewWords",
-  "Version": "1.0.2",
+  "Version": "1.0.3",
   "Description": "Learn English with Chinese glosses, offline speech and dialogue translations. Open the farmhouse gramophone to review yesterday's lookups or read the in-game guide.",
   "UniqueID": "DewWords.ValleyEnglish",
   "EntryDll": "DewWords.dll",
