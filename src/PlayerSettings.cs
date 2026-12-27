@@ -15,6 +15,7 @@ public sealed record ModOptions
     public StudyBindings Bindings {get;set;}=StudyBindings.Default;
     public bool PickupNames {get;set;}=true;
     public bool LookupHint {get;set;}=true;
+    public bool UpdateHint {get;set;}=true;
     public bool ReadModTranslations {get;set;}=true;
     public bool EnglishInChinese {get;set;}=true;
     public bool PendingBindingHint {get;set;}

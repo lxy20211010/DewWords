@@ -26,7 +26,7 @@ internal readonly record struct MenuSection(string? Title=null,bool Secondary=fa
         }
         // Animal name and description are drawn through different APIs on the same card.
         if(menu is PurchaseAnimalsMenu {onFarm:false,hovered:not null})return new("动物说明");
-        if(tip!=0)return new(Tip:tip);
+        if(tip!=0)return menu is Toolbar?new("物品说明",Tip:tip,Rewrap:true):new(Tip:tip);
 
         switch(menu){
             case SpecialOrdersBoard board when board.width>0:

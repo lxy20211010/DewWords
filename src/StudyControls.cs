@@ -241,6 +241,19 @@ internal sealed class Selection
     internal int Focus {get;private set;}=-1;
     internal bool Active=>Index>=0;
     private bool repeatPage;
+    private int candidate=-1;
+    private long hoverDue;
+
+    // Moving from a word to a button often crosses another line. Only a deliberate
+    // hover changes the selection. A direct click still acts on its word immediately.
+    internal void Point(int index,long now)
+    {
+        if(candidate==index)return;
+        candidate=index==Index?-1:index;
+        hoverDue=now+100;
+    }
+    internal void CancelHover()=>candidate=-1;
+    internal int Hovered=>candidate>=0&&System.Environment.TickCount64>=hoverDue?candidate:-1;
     // -1 reads the page. Passive dialogue hover can supply a word without locking input.
     internal int SpeechIndex(StudyAction action,int hovered=-1)
     {
@@ -250,6 +263,7 @@ internal sealed class Selection
     }
     internal void Set(int index)
     {
+        CancelHover();
         Index=Focus=index;
         column=int.MinValue;
         repeatPage=false;

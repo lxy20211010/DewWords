@@ -21,8 +21,10 @@ sealed partial class Check
         var pixel=Hook<Action<SpriteBatch,string,int,int,int,float,bool,Color?>>("PixelText");
         var plain=Hook<Action<SpriteBatch,SpriteFont,object,Vector2,Color>>("PlainText");
         var scaled=Hook<Action<SpriteBatch,SpriteFont,object,Vector2,Color,Vector2,Vector2>>("ScaledText");
-        var tip=Hook<Action<SpriteBatch>>("EnterTip");
-        var finish=Hook<Action<SpriteBatch>>("ExitTip");
+        var enter=Hook<Action<SpriteBatch,Item?>>("EnterTip");
+        var exit=Hook<Action<SpriteBatch,int>>("ExitTip");
+        void tip(SpriteBatch b)=>enter(b,null);
+        void finish(SpriteBatch b)=>exit(b,-1);
 
         var batch=Empty<SpriteBatch>();
         var font=Empty<SpriteFont>();

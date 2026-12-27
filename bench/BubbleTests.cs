@@ -104,12 +104,12 @@ internal static class BubbleTests
                     if(h>=480&&!p.Guide.Contains("RT 整段翻译"))throw new Exception("Missing translation hint");
                     if(key.Length==0&&p.Guide.Contains("朗读"))throw new Exception("Voice hint while disabled");
                     if(p.GuideY<p.TagY+34&&(p.GuideX<p.TagX+art.Length(entry.Tag,2)||
-                        p.GuideX+art.Length(p.Guide,p.GuideScale)>p.ButtonX-(key.Length>0?26:0)))
+                        p.GuideX+art.Length(p.Guide,p.GuideScale)>p.ActionsLeft))
                         throw new Exception("Word hint overlaps part of speech or voice button");
                 }
                 if(p.TagY==24&&57+art.Length(p.Title,p.TitleScale)>p.TagX)
                     throw new Exception("Title overlaps part of speech");
-                if(key.Length>0&&p.TagX+art.Length(entry.Tag,2)>p.ButtonX-26)
+                if(key.Length>0&&p.TagX+art.Length(entry.Tag,p.TagScale)>p.ActionsLeft)
                     throw new Exception("Tag overlaps voice button");
             }
         }

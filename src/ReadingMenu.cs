@@ -21,6 +21,7 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     private readonly MenuTranslation translation;
     private readonly ListeningDay? today;
     private readonly Favorites? favorites;
+    private readonly ToolbarPreview? toolbar;
     private FavoriteButton? wordStar;
     private readonly record struct Block(int Start,int Count,string Display);
     private readonly MenuField[] source;
@@ -28,12 +29,14 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     private readonly int[] offsets;
     private readonly List<Block> blocks=new();
     private string[] rows=Array.Empty<string>();
-    private int capacity;
+    private int capacity,readerHeight;
     private Page page=null!;
     private readonly Selection selection=new();
     private int block,first,shown,scale,sw,sh;
     private bool pad;
-    private string heading="",guide="",back="",prevLabel="",nextLabel="";
+    private StudyBar? bar;
+    private const string PadBack="B 返回";
+    private string heading="",guide="",prevLabel="",nextLabel="";
     private int headingX,guideSize,backX;
     private int mouseX=int.MinValue,mouseY;
     private MenuScroll scroll;
@@ -44,11 +47,12 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     private int Top=>yPositionOnScreen+22+20*scale;
     public int Height=>18*scale;
     internal ReadingMenu(ModEntry mod,Artwork art,Lexicon lex,Voice voice,ModOptions options,
-        MenuTranslation translation,ListeningDay? today,MenuCapture capture,bool pad,Favorites? favorites=null)
+        MenuTranslation translation,ListeningDay? today,MenuCapture capture,bool pad,Favorites? favorites=null,ToolbarPreview? toolbar=null)
     {
         this.mod=mod;this.art=art;this.lex=lex;this.voice=voice;this.options=options;
         this.translation=translation;this.today=today;this.pad=pad;
         this.favorites=today==null?null:favorites;
+        this.toolbar=toolbar;
         source=capture.Lines.ToArray();
         offsets=new int[source.Length];
         Resize();
@@ -61,11 +65,13 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         // Remember the word relative to its source field across page splits and merges.
         var (field,position)=SelectedField();
         sw=Math.Max(310,Game1.uiViewport.Width);sh=Math.Max(200,Game1.uiViewport.Height);
-        scale=sw>=640&&sh>=480?2:1;
+        readerHeight=sh-(toolbar?.Resize(sw,sh)??0);
+        scale=sw>=640&&readerHeight>=480?2:1;
         width=Math.Min(sw-20,900);
+        bar=null;
         xPositionOnScreen=(sw-width)/2;
         // Leave room above the reader for the word bubble and translation.
-        capacity=Math.Max(1,(sh-(scale==2?336:226))/Height);
+        capacity=Math.Max(1,(readerHeight-(scale==2?336:226))/Height);
         Reflow(field);
         Build(offsets[field]+position);
     }
@@ -141,7 +147,7 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         rows=display.Split('\n','^');
         shown=Math.Min(Math.Max(2,rows.Length),capacity);
         height=44+40*scale+shown*Height;
-        yPositionOnScreen=sh-height-Math.Clamp((sh-height-205)/2,8,sh/4);
+        yPositionOnScreen=readerHeight-height-Math.Clamp((readerHeight-height-205)/2,8,readerHeight/4);
         close=new(xPositionOnScreen+width-36*scale-12,yPositionOnScreen+8,36*scale,26*scale);
         down=new(close.X-24*scale,close.Y,24*scale,20*scale);
         up=down with{X=down.X-down.W};
@@ -162,19 +168,15 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     private string Key(StudyAction action)=>StudyControls.Label(options.Bindings,pad,action);
     private void LayoutControls()
     {
-        back=pad?"B 返回":"Esc 返回";
-        int available=width-64-art.Length(back,1);
-        if(pad)guide=art.PadGuide(available,options.VoiceEnabled,true,options.Bindings);
-        else{
-            string translate=Key(StudyAction.Translate)+" 整段翻译";
-            string speak=Key(StudyAction.Word)+" 读词  "+Key(StudyAction.Page)+" 朗读整页  ";
-            guide=options.VoiceEnabled?speak+Key(StudyAction.Slow)+" 慢读  "+translate:translate;
-            if(options.VoiceEnabled&&art.Length(guide,1)>available)guide=speak+translate;
-            if(art.Length(guide,1)>available)guide=translate;
-            if(art.Length(guide,1)>available)guide="整段翻译";
+        if(pad){
+            int available=width-64-art.Length(PadBack,1);
+            guide=art.PadGuide(available,options.VoiceEnabled,true,options.Bindings);
+            guideSize=scale==2&&art.Length(guide,2)+art.Length(PadBack,2)+64<=width?2:1;
+            backX=xPositionOnScreen+width-Inset-art.Length(PadBack,guideSize);
+        }else{
+            bar??=new StudyBar(art,options.Bindings,options.VoiceEnabled,sw,scale);
+            bar.Footer(Top+shown*Height+(scale==1?6:2));
         }
-        guideSize=scale==2&&art.Length(guide,2)+art.Length(back,2)+64<=width?2:1;
-        backX=xPositionOnScreen+width-Inset-art.Length(back,guideSize);
         if(blocks.Count<=1)return;
         // Keep navigation in the header so the word controls stay legible.
         string prev=Key(StudyAction.Previous),following=Key(StudyAction.Next);
@@ -195,14 +197,14 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     private void Place()
     {
         wordStar=null;
-        if(!selection.Active)return;
+        if(!selection.Active){bubble=default;return;}
         var anchor=page.Anchor(selection.Focus);
         int row=(anchor.Y-Top)/Height;
         first=Math.Clamp(first,Math.Max(0,row-shown+1),row);
         string key=options.VoiceEnabled?Key(StudyAction.Word):"";
         var entry=page.Lookup(selection.Index);
         if(favorites!=null)wordStar=FavoriteButton.Word(favorites,today!.Day,entry);
-        bubble=art.Place(entry,anchor with{Y=anchor.Y-first*Height},sw,sh,yPositionOnScreen,key,
+        bubble=art.Place(entry,anchor with{Y=anchor.Y-first*Height},sw,pad?readerHeight:bar!.Y,yPositionOnScreen,key,
             favorite:wordStar,favoriteKey:wordStar==null?"":Key(StudyAction.Favorite));
     }
     private void Select(int index)
@@ -238,9 +240,11 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         var (field,offset)=SelectedField();
         FavoriteButton? star=null;
         bool found=false,partial=false,fromMod=false;
+        int description=translation.Mods.Ready?.ItemDescription(source.AsSpan(current.Start,current.Count))??-1;
         for(int i=current.Start;i<current.Start+current.Count;i++){
             var (part,section,_)=source[i];
-            string? text=translation.Resolve(part,GetParentMenu(),out bool modLine,section.IsTip);
+            bool sveItem=description>0&&(i==current.Start||i==current.Start+description);
+            string? text=translation.Resolve(part,GetParentMenu(),out bool modLine,section.IsTip,sveItem);
             fromMod|=modLine;
             if(text==null&&section.IsTip&&i>current.Start&&source[current.Start].Section==section)
                 text=translation.ItemDescription(source[current.Start].Text,part);
@@ -253,7 +257,7 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         string? result=found?string.Join('\n',lines):null;
         today?.Line(Original,result,false);
         if(found&&partial)result="部分文字暂无译文，保留英文\n"+result;
-        caption=new TranslationPanel(art,result??MenuTranslation.Gloss(page),sw,sh,yPositionOnScreen,pad,Key(StudyAction.Translate),
+        caption=new TranslationPanel(art,result??MenuTranslation.Gloss(page),sw,readerHeight,yPositionOnScreen,pad,Key(StudyAction.Translate),
             favorite:star,favoriteKey:Key(StudyAction.Favorite),fromMod:fromMod);
     }
     private void ToggleFavorite()
@@ -290,6 +294,7 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     internal void Command(StudyAction action,bool controller)
     {
         if(action is StudyAction.None or StudyAction.Block)return;
+        selection.CancelHover();
         if(action==StudyAction.Toggle){exitThisMenu(false);return;}
         SetInput(controller);
         switch(action){
@@ -325,11 +330,13 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     public override void performHoverAction(int x,int y)
     {
         // The menu reports a stationary cursor every frame, even after a keyboard move.
-        if(x==mouseX&&y==mouseY)return;
-        mouseX=x;mouseY=y;
-        if(pad||caption!=null)return;
-        int n=Hit(x,y);
-        if(n>=0&&n!=selection.Index)Select(n);
+        if(x!=mouseX||y!=mouseY){
+            mouseX=x;mouseY=y;
+            if(!pad&&caption==null)
+                selection.Point(bubble.Contains(x,y)?-1:Hit(x,y),Environment.TickCount64);
+        }
+        int n=selection.Hovered;
+        if(n>=0)Select(n);
     }
     // Move to a word just beyond this window. The wheel keeps its page-turn
     // meaning, and the same selection drives the bubble and the controller.
@@ -350,9 +357,10 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     // clickable even when the player binds left-click to a different study action.
     internal void Pointer(SButton button,StudyAction action,int x,int y)
     {
+        if(toolbar?.Bounds.Hit(x,y)==true)return;
+        var clicked=StudyBar.Click(button,action,x,y,pad?null:bar,bubble,wordStar,caption);
+        if(clicked!=StudyAction.None){Command(clicked,false);return;}
         if(button==SButton.MouseLeft){
-            var star=caption!=null?caption.Favorite:wordStar;
-            if(star?.Bounds.Hit(x,y)==true){Command(StudyAction.Favorite,false);return;}
             if(close.Hit(x,y)){exitThisMenu(false);return;}
             if(first>0&&up.Hit(x,y)){Scroll(false);return;}
             if(first+shown<rows.Length&&down.Hit(x,y)){Scroll(true);return;}
@@ -372,7 +380,9 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         if(Game1.uiViewport.Width<310||Game1.uiViewport.Height<200)return;
         if(sw!=Game1.uiViewport.Width||sh!=Game1.uiViewport.Height)Resize();
         b.Draw(Game1.fadeToBlackRect,new Rectangle(0,0,sw,sh),Color.Black*0.48f);
-        DrawContent(mod.Canvas(b));
+        var canvas=mod.Canvas(b);
+        toolbar?.Draw(b,canvas,mod.Monitor);
+        DrawContent(canvas);
         drawMouse(b);
     }
     private void DrawArrow(IBlit canvas,Area button,int direction)
@@ -381,13 +391,19 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         for(int i=0;i<5;i++)
             Artwork.Bar(canvas,x-(i+1)*scale,y+(i-2)*direction*scale,(i+1)*2*scale,scale,0x8B4721);
     }
+    private void DrawPageButton(IBlit canvas,Area bounds,string label,int y)
+    {
+        if(pad)art.Text(canvas,label,bounds.X+5*scale,y,scale);
+        else StudyBar.DrawButton(canvas,art,label,new Area(bounds.X+2,y-3,bounds.W-4,16*scale+6),
+            5*scale-2,scale,0x8B4721,bounds.Hit(mouseX,mouseY));
+    }
     internal void DrawContent(IBlit canvas)
     {
         Artwork.Frame(canvas,xPositionOnScreen,yPositionOnScreen,width,height);
         int x=xPositionOnScreen+Inset,y=yPositionOnScreen+16;
         if(blocks.Count>1){
-            art.Text(canvas,prevLabel,previous.X+5*scale,y,scale);
-            art.Text(canvas,nextLabel,next.X+5*scale,y,scale);
+            DrawPageButton(canvas,previous,prevLabel,y);
+            DrawPageButton(canvas,next,nextLabel,y);
             int right=shown<rows.Length?up.X:close.X;
             if(!pad&&right-56*scale>sw-headingX)art.Text(canvas,"滚轮翻页",right-56*scale,y,scale,0x8B4721);
         }
@@ -397,9 +413,11 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         art.Text(canvas,heading,headingX,y,scale,0x365A2A);
         Artwork.Bar(canvas,x,Top-5,width-2*Inset,2,0xC27D38);
         for(int i=0;i<shown&&first+i<rows.Length;i++)art.Text(canvas,rows[first+i],x,Top+i*Height,scale);
-        int footer=Top+shown*Height+2;
-        art.Text(canvas,guide,x,footer,guideSize,0x365A2A);
-        art.Text(canvas,back,backX,footer,guideSize,0x8B4721);
+        if(pad){
+            int footer=Top+shown*Height+2;
+            art.Text(canvas,guide,x,footer,guideSize,0x365A2A);
+            art.Text(canvas,PadBack,backX,footer,guideSize,0x8B4721);
+        }else bar!.Draw(canvas,art,mouseX,mouseY);
         if(page.Marks.Count>0&&(caption==null||caption.Favorite!=null)){
             var word=page.Lookup(selection.Index);
             for(int i=selection.Index;i<=word.Last;i++){
@@ -408,10 +426,10 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
                 if(sy>=Top&&sy<Top+shown*Height)Artwork.Underline(canvas,r with{Y=sy});
             }
             if(caption==null){
-                art.Bubble(canvas,word,bubble,wordStar);
+                art.Bubble(canvas,word,bubble,wordStar,pad?-1:mouseX,mouseY);
                 if(today is {Waiting:true})today.Observe(page,selection.Index,Environment.TickCount64,false);
             }
         }
-        caption?.Draw(canvas,art);
+        caption?.Draw(canvas,art,!pad,mouseX,mouseY);
     }
 }

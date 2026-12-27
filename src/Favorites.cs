@@ -29,6 +29,7 @@ internal sealed class Favorites
     internal IReadOnlyList<Favorite> Items=>current.Items;
     internal bool ReadOnly {get;private set;}
     internal bool CanUndo=>removed!=null&&Items.Count<Limit;
+    internal Favorite? UndoItem=>CanUndo?removed:null;
     internal bool Contains(Favorite item)=>index.Contains(item);
 
     internal Favorites(IDataHelper data,ulong game,long player,Action<string> warn)

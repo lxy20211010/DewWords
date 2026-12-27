@@ -37,7 +37,10 @@ internal static class FavoriteSentence
         if(parts.Count!=translated.Count)return (line,null);
         for(int i=0;i<parts.Count;i++)
             if(parts[i].Question!=translated[i].Question)return (line,null);
-        return (line,Translation(translated[index].Read(chinese)));
+        string? result=Translation(translated[index].Read(chinese));
+        if(index>0&&result!=null&&chinese.StartsWith(SveDialogue.MachineNote,StringComparison.Ordinal))
+            result=SveDialogue.MachineNote+result;
+        return (line,result);
     }
 
     private static string? Translation(string text)

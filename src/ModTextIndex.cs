@@ -13,6 +13,7 @@ internal sealed class ModTextIndex
     private const string LookupId="Pathoschild.LookupAnything";
     private LookupTemplates? lookup;
     private SveDialogue? sve;
+    private HashSet<(string Name,string Description)>? sveItems;
     internal SveDialogue? Sve=>shared!=null?sve:null;
     private const string Slot="\u0001";
     private static readonly char[] Commands={'#','$','@','¦','^','|','[',']','<','>','\\'};
@@ -24,7 +25,7 @@ internal sealed class ModTextIndex
     internal bool HasEntries=>mods.Count!=0;
 
     internal void Add(string id,IReadOnlyDictionary<string,string> english,IReadOnlyDictionary<string,string> chinese,
-                      CancellationToken token=default)
+                      CancellationToken token=default,IReadOnlyDictionary<string,string>? speakers=null)
     {
         if(entriesLeft<0||charsLeft<0||string.IsNullOrWhiteSpace(id)||id.Length>256||english.Count==0||chinese.Count==0)return;
         // Only a complete source can prove that a translation is unique.
@@ -43,8 +44,17 @@ internal sealed class ModTextIndex
             charsLeft-=source.Length+target.Length;
             if(charsLeft<0){mods.Remove(id);shared=null;return;}
             if(isSve){
-                sve!.Add(key,source,target);
+                if(key.StartsWith("Mail.",StringComparison.OrdinalIgnoreCase)){
+                    sve!.AddMail(key,source,target,english,chinese);
+                    continue;
+                }
+                sve!.Add(key,source,target,speakers?.GetValueOrDefault(key));
                 if(sve.IsChoice(key))continue;
+                if(key.EndsWith(".name",StringComparison.Ordinal)&&
+                   (key.StartsWith("object.",StringComparison.Ordinal)||key.StartsWith("weapon.",StringComparison.Ordinal)||
+                    key.StartsWith("big-craftables.",StringComparison.Ordinal)||key.StartsWith("boots.",StringComparison.Ordinal))&&
+                   english.TryGetValue(key[..^4]+"description",out var description)&&Plain(source)&&Plain(description))
+                    (sveItems??=new()).Add((MenuTranslation.Key(source),MenuTranslation.Key(description)));
             }
             if(isLookup){
                 if(source.Contains('{'))(lookup??=new()).Add(key,source,target);
@@ -73,6 +83,25 @@ internal sealed class ModTextIndex
     }
 
     internal void DisableShared()=>shared=null;
+
+    // A short label in a vanilla menu has no mod owner. Require both pieces
+    // of one SVE item in the very same visible tooltip before allowing it.
+    internal int ItemDescription(ReadOnlySpan<MenuField> fields)
+    {
+        if(Sve==null||sveItems==null||fields.Length<2||!fields[0].Section.IsTip)return -1;
+        string name=MenuTranslation.Key(fields[0].Text);
+        for(int i=1;i<fields.Length&&fields[i].Section==fields[0].Section;i++){
+            string body=MenuTranslation.Key(fields[i].Text);
+            if(sveItems.Contains((name,body)))return i;
+        }
+        return -1;
+    }
+
+    internal void Complete()
+    {
+        if(shared==null)sve=null;
+        else sve?.Compact();
+    }
 
     private static void Insert(Dictionary<string,string?> table,string en,string zh)
     {

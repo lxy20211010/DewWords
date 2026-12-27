@@ -181,6 +181,13 @@ internal sealed partial class MenuTranslation
 
     private string? ItemAttribute(string text)
     {
+        // The toolbar capture adds the unit represented by the coin icon.
+        if(text[0] is >= '0' and <= '9'&&text.EndsWith('g')){
+            const string price="LoadGameMenu.cs.11020";
+            var code=Pair("Strings/StringsFromCSFiles");
+            if(code.English.TryGetValue(price,out var format)&&Unwrap(text,format,out var gold)&&
+                CoinAmount(gold)&&code.Chinese.TryGetValue(price,out var money))return string.Format(money,gold);
+        }
         var match=AttributeLine.Match(text);
         if(!match.Success)return null;
         Index("UI");
@@ -254,7 +261,7 @@ internal sealed partial class MenuTranslation
 
     internal string? Resolve(string source,IClickableMenu? menu,bool item=false)=>Resolve(source,menu,out _,item);
 
-    internal string? Resolve(string source,IClickableMenu? menu,out bool fromMod,bool item=false)
+    internal string? Resolve(string source,IClickableMenu? menu,out bool fromMod,bool item=false,bool sveItem=false)
     {
         fromMod=false;
         var index=Mods.Ready;
@@ -269,7 +276,13 @@ internal sealed partial class MenuTranslation
             try{match=sve.Resolve(source,box,SveParameter,index);}
             catch(Exception){return null;}
         }
-        else match=index.Find(source,id);
+        else{
+            match=index.Find(source,id,out bool conflict);
+            if(id==null&&!conflict&&match==null&&index.Sve!=null&&MenuSection.VisiblePage(menu) is LetterViewerMenu letter)
+                match=index.Sve.Letter(source,letter,SveParameter);
+            if(id==null&&item&&sveItem&&!conflict&&match==null)
+                match=index.Find(source,SveDialogue.Id);
+        }
         if(match!=null&&Font?.CanDisplay(match)!=false){
             fromMod=true;
             return match;
@@ -277,8 +290,12 @@ internal sealed partial class MenuTranslation
         return id==null?null:Official(source,menu,item);
     }
 
-    private string? SveParameter(string _,int slot,string value)
+    private string? SveParameter(string key,int slot,string value)
     {
+        // Pierre's sale uses an object's display name. Avoid loading unrelated
+        // clothing, weapon and furniture tables for an unfamiliar crop.
+        if(slot==2&&key==SveDialogue.PurchaseKey)
+            return value.Length<=128?Index("Objects").GetValueOrDefault(value)??Product(value)??Mods.Ready?.Find(value,SveDialogue.Id):null;
         string token=SveDialogue.Variable(slot);
         if(token is "%time" or "%year")return DialogueParameter(token,slot,value);
         // The displayed text is the source of truth. Never fetch pets, children

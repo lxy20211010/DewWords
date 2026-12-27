@@ -75,7 +75,8 @@ sealed partial class Check
                         }
                         if(page==2){
                             CheckThat(shown.Contains((pad?"LT":"Shift+Space")+"慢读"),"record slow stays fixed");
-                            CheckThat(shown.Contains((pad?"LB/RB":"PgUp/PgDn")+"切换词和句"),"record tabs");
+                            CheckThat(shown.Contains((pad?"LB/RB":"PgUp/PgDn")+"切换主页")
+                                &&shown.Contains((pad?"十字键左右":"左右")+"切换词和句"),"record tabs");
                             CheckThat(shown.Contains("语音已关闭")==!options.VoiceEnabled,"voice state");
                         }
                         if(page==3){

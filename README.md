@@ -1,10 +1,14 @@
-# 谷语 DewWords 1.1.0
+# 谷语 DewWords 1.1.2
 
-**1.1.0 新增** [收藏单词和句子](docs/guide.md#我的收藏)，扩充离线词库，支持在部分[英文 Mod 里查词和对照中文](docs/guide.md#其他-mod-里的英文)。重点适配了 Stardew Valley Expanded（SVE）和 Lookup Anything。
+**1.1.2 新增** 留声机默认打开[单词本](docs/guide.md#单词本和昨日常查)，第二页可回顾昨日常查的词句。查词时能直接点按钮朗读、慢读和翻译，也可以从快捷栏查看物品说明。
+
+这次还扩充了只装英文 [Stardew Valley Expanded](https://www.nexusmods.com/stardewvalley/mods/3753) 时的对白、任务、地图、物品和信件译文。保留游戏原文，主动查阅时显示中文。自动翻译的片段会标注“机翻参考”或“（机翻）”。
+
+谷语支持[收藏单词和句子](docs/guide.md#我的收藏)，也能在部分[英文 Mod 里查词和对照中文](docs/guide.md#其他-mod-里的英文)，包括 SVE 和 Lookup Anything。
 
 在《星露谷物语》里学英语。和村民聊天时查短语、听英文、对照游戏里的中文。收到任务信、翻日志或查看背包物品时，也能把眼前的英文放进阅读框。第二天回到农舍，还可以用留声机重听昨天常查的词和句子。
 
-**[下载 1.1.0 安装包](https://github.com/lxy20211010/DewWords/releases/download/v1.1.0/DewWords-1.1.0-Mod.zip) · [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57575?tab=files) · [最新版本](https://github.com/lxy20211010/DewWords/releases/latest) · [玩家手册与按键表](docs/guide.md) · [安装包内的纯文字说明](src/说明.txt) · [按键速查 PDF](docs/controls.pdf)**
+**[下载 1.1.2 安装包](https://github.com/lxy20211010/DewWords/releases/download/v1.1.2/DewWords-1.1.2-Mod.zip) · [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57575?tab=files) · [最新版本](https://github.com/lxy20211010/DewWords/releases/latest) · [玩家手册与按键表](docs/guide.md) · [安装包内的纯文字说明](src/说明.txt) · [按键速查 PDF](docs/controls.pdf)**
 
 *DewWords helps Chinese speakers learn English through Stardew Valley. Look up words in dialogue, letters, quests and item descriptions, listen to English speech, and revisit yesterday’s lookups and your favorite words and sentences at the farmhouse gramophone. Definitions and translations are in Simplified Chinese.*
 
@@ -12,9 +16,9 @@
 
 ## 先试一次查词
 
-1. 本版支持 Windows，macOS 仍在测试中。目标环境为 Stardew Valley 1.6.15 和 [SMAPI](https://smapi.io/) 4.5.2。备份存档后，将对应版本安装包里的 `DewWords` 文件夹解压到 `Mods`，用 SMAPI 启动。升级时请先看[保留设置和唱片](docs/guide.md#升级时保留设置和唱片)。
+1. 本版支持 Windows，macOS 仍在测试中。目标环境为 Stardew Valley 1.6.15 和 [SMAPI](https://smapi.io/) 4.5.2。备份存档后，将对应版本安装包里的 `DewWords` 文件夹解压到 `Mods`，用 SMAPI 启动。升级时请先看[保留设置、学习记录和收藏](docs/guide.md#升级时保留设置学习记录和收藏)。
 2. 在主标题页按 **F6** 打开练习。按一下 **R3（按下右摇杆）或 Q** 进入查词，用十字键或鼠标选中 `drop off`。送鸡蛋的语境里，这个短语表示「顺路送到」。按 **X** 或左键点词听短语，再按 **Y** 或空格听整页。
-3. 再按一次 **R3 或 Q** 退出查词，按 **F6** 关闭练习。完整学习功能推荐使用 **English** 界面。1.1.0 也能在中文界面里查部分 Mod 显示的英文。
+3. 再按一次 **R3 或 Q** 退出查词，按 **F6** 关闭练习。完整学习功能推荐使用 **English** 界面。中文界面也能查部分 Mod 显示的英文。
 
 **Mac 玩家**　两个系统共用同一个安装包。先按 [SMAPI 的 Mac 指南](https://stardewvalleywiki.com/Modding:Installing_SMAPI_on_Mac) 安装前置，再看[安装和快捷开关](docs/guide.md#安装和快捷开关)。Mac 版尚待实机验证。功能键可能需要同时按住 Fn。
 
@@ -22,13 +26,13 @@
 
 ![练习页选中 drop off 后显示音标、短语释义与小灯泡](docs/lookup.png)
 
-**从旧版升级**　退出游戏，先备份旧文件夹到 Mods 之外，再把新版合并到原文件夹。请保留原来的 `config.json`。从 V0.8.1 起，谷语还会把设置备份到本机，启动时可恢复缺失的配置。昨日唱片继续按存档和角色保存。
+**从旧版升级**　退出游戏，先备份旧文件夹到 Mods 之外，再把新版合并到原文件夹。请保留原来的 `config.json`。从 V0.8.1 起，谷语还会把设置备份到本机，启动时可恢复缺失的配置。原有收藏和昨日记录继续按存档和角色保存。
 
 ## 默认按键
 
-手柄按 Xbox 键名标注。**查词按一下进入，再按一下退出。** 在支持查词的界面，左上角的小木牌会提示按键。
+手柄按 Xbox 键名标注。**查词按一下进入，再按一下退出。** 小木牌会提示当前可用的按键。键鼠查词时，读词、朗读整页、慢读、整段翻译和返回都可以在框内直接点。
 
-**自由行走时**，如果没有打开对话或菜单，谷语不显示木牌，也不接管查词键。拾取普通物品时，英文名旁仍会自动显示中文。
+**在主画面查物品**，把鼠标放在快捷栏物品上，等英文介绍出现后按查词键，或从物品格移到旁边的小木牌上点击。进入查词后，下方会显示只读快捷栏。绿色箭头和边框标出正在查的物品，红框表示原来手持的物品。退出查词后就能照常选物品。离开快捷栏正常走动时不占用查词键，拾取普通物品时仍会提示中文名。
 
 | 查词时 | 手柄 | 键鼠 |
 | --- | --- | --- |
@@ -52,15 +56,16 @@
 
 留声机优先放在能走到的空桌上。没有合适的桌子时会找一块安全的地板，保留原有摆件。家里实在放不下时，清出空间后重新进门即可重试。已领过的留声机可以自由搬动，搬走后不会自动补发。
 
-**联机小屋** 请房主和加入的玩家都安装相同版本。房主的农舍和每位玩家入住的小屋分别检查。已有小屋无需重建，创建好角色后回自己家即可。唱片只保存在各自电脑上。暂不支持同机分屏。
+**联机小屋** 请房主和加入的玩家都安装相同版本。房主的农舍和每位玩家入住的小屋分别检查。已有小屋无需重建，创建好角色后回自己家即可。收藏和学习记录只保存在各自电脑上。暂不支持同机分屏。
 
-站在旁边面对留声机按 **A**，或右键点它。正常过夜保存后，「昨日唱片」可回放前一天常查的词和句子，各最多三条。F6 练习不计入。
+站在旁边面对留声机按 **A**，或右键点它。默认打开**单词本**，最近收藏的词句排在前面。第二页**昨日常查**可回放上一个游戏日常查的词和句子，各最多三条。过夜保存后才会更新，F6 练习不计入。
 
-- **收藏词句**　在英文存档中进入查词后，按 A / F 或点星星，收藏画线的词或短语。先按 RT / 右键打开翻译，再收藏就会保存画线词所在的句子。到留声机的「收藏词」「收藏句」里重听。收藏在本机立即保存，过夜后仍保留。[查看收藏说明](docs/guide.md#我的收藏)
-- **重听**　用十字键或方向键左右切换常查词、常查句、收藏词和收藏句，上下选择条目。按 A、Enter 或空格播放，LT 或 Shift + 空格慢读。在唱片中按 RT / F 收藏或取消，按 L3 / Z 撤销最近一次取消。
-- **手册**按 Y / H 或点右上角的小书打开，空唱片也能看。左右键、LB / RB、PageUp / PageDown 或滚轮翻页，B / Esc 返回。
+- **收藏词句**　在英文存档中进入查词后，按 A / F 或点星星，收藏画线的词或短语。先按 RT / 右键打开翻译，再收藏就会保存画线词所在的句子。收藏在本机立即保存，过夜后仍保留。[查看收藏说明](docs/guide.md#我的收藏)
+- **翻看记录**　用 LB / RB、PageUp / PageDown 或 Tab 切换主页。左右切换「单词」「句子」，上下、滚轮或点击条目展开。单词本里的「导出」暂未开放。
+- **重听**　点「朗读」或「慢读」，也可以按 A、Enter 或空格朗读，LT 或 Shift + 空格慢读。按 RT / F 收藏或取消，按 L3 / Z 撤销最近一次取消。
+- **手册**按 Y / H 或点右上角的「手册」打开，还没有记录也能看。左右键、LB / RB、PageUp / PageDown 或滚轮翻页，B / Esc 返回。
 - **设置**按手柄 X 或键盘 O，可调音量和语速、开关拾取中文和查词提示。隐藏木牌后仍可用快捷键查词。
-- **改键**在设置中再按一次 X 或 O，进入[按键设置](docs/guide.md#按键设置)。手柄和键鼠可分别修改查词操作，也可以单独恢复默认。改完逐层返回到唱片保存。
+- **改键**在设置中再按一次 X 或 O，进入[按键设置](docs/guide.md#按键设置)。手柄和键鼠可分别修改查词操作，也可以单独恢复默认。改完逐层返回到留声机主页保存。
 
 想用 **LT 查词**，可以从默认布局把「查词开关」改为 LT。普通对话和普通宝箱里用 LT 查词、R3 慢读。在背包、信件和商店等菜单里，两键会临时互换，用 R3 查词、LT 慢读。按键设置里，查词和慢读两行都会用绿色标出临时按键。
 
@@ -76,6 +81,8 @@
 
 ## 更新与反馈
 
+当 SMAPI 检测到更高的正式版本时，留声机最右侧会显示「有新版」。每个新正式版只高亮一次，之后从「更新」查看。可在留声机设置里关闭「更新提醒」。[查看操作说明](docs/guide.md#留声机里的更新提醒)
+
 启用更新检查后，SMAPI 会在发现新版时提醒你，安装时间由你决定。从 1.0.2 起，谷语同时提供 Nexus Mods 和 GitHub 两个更新来源。请从 [Nexus Mods](https://www.nexusmods.com/stardewvalley/mods/57575) 或 [GitHub 发行页](https://github.com/lxy20211010/DewWords/releases)下载新版，按上面的升级说明安装。早期本地测试版需要手动更新一次。
 
 [提交使用反馈](https://github.com/lxy20211010/DewWords/issues) · [查看按键速查表](docs/controls.pdf)
@@ -86,8 +93,8 @@
 
 [开发与验证](开发与验证.md) · [首次发布与后续更新](docs/release.md) · [项目开发规范](AGENTS.md) · [C# 项目](src/DewWords.csproj) · [原版 NPC 对话分析](lexicon/coverage.tsv)
 
-美式音标取自 [CMUdict](https://github.com/cmusphinx/cmudict) 并离线转换，补充了部分语境读音。词典基于 [ECDICT](https://github.com/skywind3000/ECDICT)，字图使用 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)。详见[第三方许可](src/licenses)。本项目使用了生成式 AI 协助开发、编写部分 SVE 学习译文和制作说明材料。学习译文未经人工逐句审校，优先使用玩家已安装的匹配汉化。
+美式音标取自 [CMUdict](https://github.com/cmusphinx/cmudict) 并离线转换，补充了部分语境读音。词典基于 [ECDICT](https://github.com/skywind3000/ECDICT)，字图使用 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)。详见[第三方许可](src/licenses)。本项目使用了生成式 AI 协助开发、编写 SVE 学习译文和制作说明材料，部分文本在开发时经过离线机器翻译。学习译文未经人工逐句审校，优先使用玩家已安装的匹配汉化。
 
-每个发布版本均使用本地 Git 保存。先完成测试、核对源码和安装包，再以清晰的版本说明提交，并创建与 manifest.json 一致的附注标签（如 `v1.1.0`）。旧标签不移动。V0.1 至 V0.4 由原始源码 ZIP 还原。
+每个发布版本均使用本地 Git 保存。先完成测试、核对源码和安装包，再以清晰的版本说明提交，并创建与 manifest.json 一致的附注标签（如 `v1.1.2`）。旧标签不移动。V0.1 至 V0.4 由原始源码 ZIP 还原。
 
 使用 .NET 6 引用包和本机游戏库，在此目录运行 `dotnet build src/DewWords.csproj -c Release`。更换游戏路径时可设置 MSBuild 属性 GamePath。不要将游戏或第三方 Mod 的文件提交到此目录。

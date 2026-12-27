@@ -44,7 +44,7 @@ sealed partial class Check
             PlayerSettings Open()=>new(data,dir,warnings.Add);
             string file=Path.Combine(dir,"config.json"),backup=Path.Combine(dir,"global","settings.json");
             var clean=Open().Load();
-            CheckThat(clean==new ModOptions{PendingBindingHint=true}&&File.Exists(file)&&File.Exists(backup),"fresh install");
+            CheckThat(clean.UpdateHint&&clean==new ModOptions{PendingBindingHint=true}&&File.Exists(file)&&File.Exists(backup),"fresh install");
             CheckThat(Open().Load().PendingBindingHint,"wait for the first playable day");
             clean.PendingBindingHint=false;
             CheckThat(Open().Save(clean)&&!Open().Load().PendingBindingHint,"binding reminder is shown once");
@@ -52,7 +52,7 @@ sealed partial class Check
             File.WriteAllText(file,old);
             var store=Open();
             var settings=store.Load();
-            CheckThat(settings==new ModOptions{SpeechVolume=85,SpeechRate=-3,ReadKey=SButton.F2,PickupNames=false}
+            CheckThat(settings.UpdateHint&&settings==new ModOptions{SpeechVolume=85,SpeechRate=-3,ReadKey=SButton.F2,PickupNames=false}
                       &&File.ReadAllText(file)==old,"keep old settings and supply missing defaults");
             int before=data.Writes;
             CheckThat(Open().Load()==settings&&data.Writes==before,"unchanged startup made no writes");
@@ -69,6 +69,7 @@ sealed partial class Check
             File.WriteAllText(file,old);
             settings.SpeechVolume=0;
             settings.LookupHint=false;
+            settings.UpdateHint=false;
             settings.EnglishInChinese=false;
             settings.ReadModTranslations=false;
             settings.MenuKey=SButton.F3;

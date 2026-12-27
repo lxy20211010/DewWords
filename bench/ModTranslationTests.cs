@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.Serialization;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -60,6 +61,22 @@ internal static class ModTranslationTests
             if(service.Resolve("The fresh apples^are here.",box,out fromMod)!="新鲜苹果到了。"||!fromMod)
                 throw new Exception("SVE translation from a vanilla menu");
             mods.Clear();
+            const string greeting="How are you?$1";
+            string digest=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(greeting)));
+            string notes=Path.Combine(root.FullName,"study.tsv");
+            File.WriteAllText(notes,$"Festival.1\t{digest}\t最近好吗？$1\tNova\n");
+            File.WriteAllText(Path.Combine(lang,"default.json"),JsonSerializer.Serialize(new Dictionary<string,string>{{"Festival.1",greeting}}));
+            string chinese=Path.Combine(lang,"zh.json");
+            File.Delete(chinese);
+            SveDialogue? Read()=>ModTranslations.Load(root,new HashSet<string>{SveDialogue.Id},default,notes).Sve;
+            string? Ask(SveDialogue? sve,string who)=>sve?.Find("How are you?",who,null,(_,_,v)=>v);
+            var englishOnly=Read();
+            if(Ask(englishOnly,"Nova")!="最近好吗？"||Ask(englishOnly,"Festival")!=null)
+                throw new Exception("English-only SVE event speaker");
+            File.WriteAllText(chinese,"{\"Festival.1\":\"你好吗？$1\"}");
+            if(Ask(Read(),"Nova")!="你好吗？")throw new Exception("Installed translation retains verified speaker");
+            File.WriteAllText(Path.Combine(lang,"default.json"),"{\"Festival.1\":\"How are you?$2\"}");
+            if(Ask(Read(),"Nova")!=null)throw new Exception("Stale SVE speaker");
             string bad=Mod("broken","Bad");
             File.WriteAllText(Path.Combine(bad,"zh.json"),"{");
             var ids=new HashSet<string>{"Example.Mod","Bad"};

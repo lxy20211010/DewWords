@@ -97,7 +97,7 @@ internal static class TranslationTests
             long before=GC.GetAllocatedBytesForCurrentThread();
             for(int i=0;i<20000;i++)resolver.Resolve(box);
             long allocated=GC.GetAllocatedBytesForCurrentThread()-before;
-            Require(allocated==0,"cache allocated");
+            Require(allocated==0,$"cache allocated {allocated} bytes across 20000 reads");
             resolver.Clear();
             Require(resolver.Resolve(box)!=null,"reload after clear");
             SetKey(@"Characters\Dialogue\..\outside:test");

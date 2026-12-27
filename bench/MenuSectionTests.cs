@@ -24,8 +24,8 @@ sealed partial class Check
             .GetMethod(name,BindingFlags.NonPublic|BindingFlags.Static)!.CreateDelegate<T>();
         var pixel=Hook<Action<SpriteBatch,string,int,int,int,float,bool,Color?>>("PixelText");
         var plain=Hook<Action<SpriteBatch,SpriteFont,object,Vector2,Color>>("PlainText");
-        var start=Hook<Action<SpriteBatch>>("EnterTip");
-        var finish=Hook<Action<SpriteBatch>>("ExitTip");
+        var start=Hook<Action<SpriteBatch,Item?>>("EnterTip");
+        var finish=Hook<Action<SpriteBatch,int>>("ExitTip");
         var batch=Empty<SpriteBatch>();
         var font=Empty<SpriteFont>();
         font.LineSpacing=24;
@@ -37,9 +37,9 @@ sealed partial class Check
             plain(batch,font,value,new(x,y),Color.White);
         }
         void Tip(params string[] values){
-            start(batch);
+            start(batch,null);
             foreach(string value in values)Text(value);
-            finish(batch);
+            finish(batch,-1);
         }
         void Expect(params string[] labels){
             capture.End();

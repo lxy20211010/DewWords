@@ -12,6 +12,7 @@ internal static class FavoriteSentenceTests
             if(position<0||actual!=(expected,chinese))
                 throw new Exception($"Favorite sentence for {word}: {actual}, expected ({expected}, {chinese})");
         }
+        Check("Good morning. Come in!","Come","（机翻）早上好。请进！","Come in!","（机翻）请进！");
         Check("Um... Have you ever seen a fairy? Yes!","fairy","嗯……你见过仙女吗？见过！",
             "Um... Have you ever seen a fairy?","嗯……你见过仙女吗？");
         Check("I can’t\r\n  stay... but I’ll be back! Bye.","stay",null,"I can’t stay... but I’ll be back!",null);

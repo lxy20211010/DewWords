@@ -134,17 +134,21 @@ internal sealed class ModTranslations
                 bool sve=SveDialogue.Id.Equals(id,StringComparison.OrdinalIgnoreCase);
                 if(zh.Count==0&&!sve)continue;
                 var en=Language(dir,"default.json","en.json");
+                Dictionary<string,string>? speakers=null;
                 if(sve&&glossary!=null){
                     try{
                         var file=new FileInfo(glossary);
-                        if(Safe(file)&&file.Length<=1024*1024)
-                            SveDialogue.Supplement(File.ReadLines(file.FullName),en,zh);
+                        if(Safe(file)&&file.Length<=3*1024*1024){
+                            speakers=new(StringComparer.OrdinalIgnoreCase);
+                            SveDialogue.Supplement(File.ReadLines(file.FullName),en,zh,speakers,token);
+                        }
                     }catch(Exception ex) when(Invalid(ex)){/* Optional. Keep installed pairs. */}
                 }
                 token.ThrowIfCancellationRequested();
-                index.Add(id,en,zh,token);
+                index.Add(id,en,zh,token,speakers);
             }catch(Exception ex) when(Invalid(ex)){index.DisableShared();}
         }
+        index.Complete();
         return index;
     }
 }

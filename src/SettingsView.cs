@@ -6,15 +6,16 @@ namespace DewWords;
 // Keep an edit buffer only while the page is open. Returning commits all changes once.
 internal sealed class SettingsView
 {
-    private static readonly string[] Rows={"朗读音量","朗读语速","拾取中文","查词提示"};
+    private static readonly string[] Rows={"朗读音量","朗读语速","拾取中文","查词提示","更新提醒"};
     private readonly Artwork art;
     private readonly bool speech;
-    private int scale,selected,top,rowHeight;
+    private int scale,selected,top,rowHeight,controlHeight;
     private string volumeLabel="",rateLabel="";
     internal int Volume {get;private set;}
     internal int Rate {get;private set;}
     internal bool Pickups {get;private set;}
     internal bool LookupHint {get;private set;}
+    internal bool UpdateHint {get;private set;}
     internal StudyBindings Bindings {get;set;}
     internal bool AudioError,SaveFailed;
     internal Area Bounds {get;private set;}
@@ -30,12 +31,23 @@ internal sealed class SettingsView
         Rate=Voice.ClampRate(options.SpeechRate);
         Pickups=options.PickupNames;
         LookupHint=options.LookupHint;
+        UpdateHint=options.UpdateHint;
         Bindings=options.Bindings;
         Labels();
         Resize(width,height);
     }
     internal bool Changed(ModOptions options)=>Volume!=options.SpeechVolume||Rate!=options.SpeechRate||
-        Pickups!=options.PickupNames||LookupHint!=options.LookupHint||Bindings!=options.Bindings;
+        Pickups!=options.PickupNames||LookupHint!=options.LookupHint||UpdateHint!=options.UpdateHint||Bindings!=options.Bindings;
+    internal void ApplyTo(ModOptions options)
+    {
+        options.PendingBindingHint=false;
+        options.SpeechVolume=Volume;
+        options.SpeechRate=Rate;
+        options.PickupNames=Pickups;
+        options.LookupHint=LookupHint;
+        options.UpdateHint=UpdateHint;
+        options.Bindings=Bindings;
+    }
     private void Labels()
     {
         volumeLabel=Volume+"%";
@@ -43,14 +55,15 @@ internal sealed class SettingsView
     }
     internal void Resize(int width,int height)
     {
-        int w=Math.Clamp(width-16,294,600),h=Math.Clamp(height-16,184,400);
+        int w=Math.Clamp(width-16,294,600),h=Math.Clamp(height-8,192,400);
         int x=(width-w)/2,y=(height-h)/2;
-        scale=w>=532&&h>=332?2:1;
+        scale=w>=532&&h>=340?2:1;
         Bounds=new(x,y,w,h);
         EditKeys=new(x+w-22-80*scale,y+18,80*scale,20*scale);
         top=y+22+22*scale;
-        rowHeight=(h-36-68*scale)/Rows.Length;
         int barY=y+h-18-42*scale;
+        rowHeight=(barY-top)/Rows.Length;
+        controlHeight=Math.Max(16*scale,rowHeight-2*scale);
         Preview=new(x+22,barY,w/2-26,22*scale);
         Back=new(x+w/2+4,barY,Preview.W,Preview.H);
     }
@@ -68,21 +81,23 @@ internal sealed class SettingsView
         if(selected==0)Volume=Voice.ClampVolume(Volume+5*step);
         else if(selected==1)Rate=Voice.ClampRate(Rate+step);
         else if(selected==2)Pickups=step>0;
-        else LookupHint=step>0;
+        else if(selected==3)LookupHint=step>0;
+        else UpdateHint=step>0;
         SaveFailed=false;
         if(selected<2)Labels();
     }
     private Area Control(int row,bool plus)=>new(Bounds.X+Bounds.W-22-(plus?30:104)*scale,
-        top+row*rowHeight,30*scale,rowHeight-2*scale);
+        top+row*rowHeight,30*scale,controlHeight);
     internal void Click(int x,int y)
     {
         if(y<top||y>=top+rowHeight*Rows.Length||x<Bounds.X+22||x>=Bounds.X+Bounds.W-22)return;
+        if((y-top)%rowHeight>=controlHeight)return;
         selected=(y-top)/rowHeight;
         if(Control(selected,false).Hit(x,y))Adjust(-1);
         else if(Control(selected,true).Hit(x,y))Adjust(1);
         else if(selected>=2)Adjust(Enabled(selected)?-1:1);
     }
-    private bool Enabled(int row)=>row==2?Pickups:LookupHint;
+    private bool Enabled(int row)=>row switch{2=>Pickups,3=>LookupHint,_=>UpdateHint};
     internal void Button(IBlit b,Area area,string label,bool active=false,int size=0)
     {
         if(size==0)size=scale;

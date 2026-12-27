@@ -22,7 +22,7 @@ sealed partial class Check
         chest.context=Empty<Chest>();
         var menus=Empty<MenuLookup>();
         CheckThat(Game1.activeClickableMenu==null&&!menus.TryOpen(SButton.RightStick)&&!menus.TryOpen(SButton.Q)&&!menus.TryOpen(SButton.F10),"world lookup buttons pass through");
-        CheckThat(!MenuLookup.Supports(null)&&MenuLookup.Supports(chest)&&MenuLookup.Supports(quests),"no HUD lookup, retain menu access");
+        CheckThat(!MenuLookup.Supports(null)&&MenuLookup.Supports(chest)&&MenuLookup.Supports(quests),"no generic HUD probe, retain menu access");
         var tr=new MenuTranslation();
         var clock=Stopwatch.StartNew();
         var mail=new OfficialText("Data/mail");
@@ -131,7 +131,9 @@ sealed partial class Check
         }
         try{
             SectionTests(art,lex,tr);
+            ToolbarTests(art,lex,tr);
             FavoriteReaderTests(art,lex,tr);
+            MouseReaderTests(art,lex,tr);
             foreach(var (w,h) in new[]{(310,200),(480,300),(640,480),(800,600),(1280,720),(1920,1080)}){
                 Game1.uiViewport=new(0,0,w,h);
                 capture.Lines.Clear();AddLines(new[]{original,"Accept Quest"});

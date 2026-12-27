@@ -11,6 +11,7 @@ namespace DewWords;
 internal sealed class MenuLookup
 {
     private readonly MenuCapture capture=new(),probe=new();
+    internal ToolbarLookup Toolbar {get;}=new();
     private readonly ModEntry mod;
     private readonly IMonitor log;
     private readonly ModOptions options;
@@ -28,11 +29,17 @@ internal sealed class MenuLookup
         };
         helper.Events.Display.RenderingActiveMenu+=(_,e)=>Begin(e.SpriteBatch);
         helper.Events.Display.RenderedActiveMenu+=(_,e)=>End(e.SpriteBatch);
-        helper.Events.Display.Rendered+=(_,_)=>{if(requested||probing)Cancel();};
+        helper.Events.Display.RenderingHud+=(_,e)=>{
+            if(available&&mod.CanReadToolbar)Toolbar.Begin(e.SpriteBatch,mod.ChineseLookup);
+        };
+        helper.Events.Display.Rendered+=(_,_)=>{
+            Toolbar.FinishFrame();
+            if(requested||probing)Cancel();
+        };
     }
     internal void Cancel()
     {
-        capture.Clear();probe.Clear();requested=probing=false;target=null;sign=default;
+        Toolbar.Clear();capture.Clear();probe.Clear();requested=probing=false;target=null;sign=default;
     }
     // The vanilla carpenter can open paint, then appearance, on top of
     // the same parent. Never traverse or replace an unknown child.
@@ -43,13 +50,13 @@ internal sealed class MenuLookup
         return root;
     }
     private static IClickableMenu? Current=>Focus(Game1.activeClickableMenu);
-    internal static ReadingMenu? Active=>Current?.GetChildMenu() as ReadingMenu;
+    internal static ReadingMenu? Active=>Current is { } menu?menu as ReadingMenu??menu.GetChildMenu() as ReadingMenu:null;
     internal void ShowSign(SpriteBatch batch)
     {
         target=Current;
         sign=mod.DrawHint(batch);
     }
-    // Only a real parent menu can own a reader. Never inspect the world HUD or claim its buttons.
+    // World toolbar tips have their own narrow trigger and never use the generic menu probe.
     internal static bool Supports(IClickableMenu? menu,bool duringEvent=false,bool englishOnly=false)
     {
         if(menu is null or RecordMenu or ReadingMenu or DialogueBox{transitioning:true}||menu.GetChildMenu()!=null)return false;

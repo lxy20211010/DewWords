@@ -143,12 +143,12 @@ internal sealed class ManualView
                 Row("换词后","慢读当前词");
                 break;
             case 2:
-                Heading("昨日唱片","留声机","每天最多三个词和三段话","主动选词停留约 0.6 秒","过夜保存，次日再听。");
-                Row(Pad?"左右或 LB/RB":"左右或 PgUp/PgDn","切换词和句");
-                Row(Pad?"十字键上下":"上下或滚轮","选择条目");
-                Row(Pad?"A":"Enter 或空格","播放");
+                Heading("留声机","单词本","最近收藏的词句排在前面","过夜后再看昨日常查","词和句各最多三条。");
+                Row(Pad?"LB/RB":"Tab 或 PgUp/PgDn","切换主页");
+                Row(Pad?"十字键左右":"左右","切换词和句");
+                Row(Pad?"十字键上下":"上下或滚轮","选择并展开");
+                Row(Pad?"A":"Enter 或空格","朗读");
                 Row(Pad?"LT":"Shift+Space","慢读");
-                Row(Pad?"B":"Esc 或右键","关闭唱片");
                 break;
             case 3:
                 Heading("练习与开关","小贴士","主标题页也能打开练习","也可用鼠标点击","左上角的查词提示。");
@@ -158,7 +158,7 @@ internal sealed class ManualView
                 else if(swap!=null)Row("冲突时",swap);
                 else Row("再按查词键","退出查词");
                 Row(toggle,"开关谷语");
-                Row(Pad?"Y":"H","在唱片里看手册");
+                Row(Pad?"Y":"H","留声机里看手册");
                 break;
             case 4:
                 Heading("菜单查词","阅读框","指向物品或打开信件","背包和宝箱也能查词。","有多页文字时可以翻页。");
@@ -170,7 +170,7 @@ internal sealed class ManualView
                 break;
             case 5:
                 Heading("谷语设置","留声机","调节朗读音量和语速","开关拾取中文和查词提示","保存后立即生效。");
-                Row(Pad?"X":"O","唱片里打开设置");
+                Row(Pad?"X":"O","留声机里打开设置");
                 Row("上下","选择项目");
                 Row("左右","调节");
                 Row(Pad?"A":"Enter","试听");
@@ -188,8 +188,8 @@ internal sealed class ManualView
                 Heading("收藏词句","我的收藏","查词时选中想收藏的词","打开翻译可收藏所在句","也可以点星星。");
                 Row(keys.Favorite,"查词时收藏词");
                 Row(keys.Favorite,"翻译时收藏句");
-                Row("唱片左右切换","查看收藏");
-                Row(Pad?"RT":albumSave,"唱片里收藏或取消");
+                Row("打开留声机","查看单词本");
+                Row(Pad?"RT":albumSave,"收藏或取消");
                 Row(Pad?"L3":albumUndo,"撤销上次取消");
                 break;
         }
@@ -197,6 +197,7 @@ internal sealed class ManualView
         if(spread)Center(Pages[Page],center,201*scale,scale,Rust);
         else Center(Pages[Page],58*scale,144*scale,scale,Rust);
         string help=!options.VoiceEnabled&&Page is 1 or 2?(Pad?"语音已关闭  B 返回":"语音已关闭  Esc 返回"):
+            !Pad&&Page==1?"查词时可直接点击按钮  Esc 返回":
             Pad?"左右或 LB/RB 翻页  B 返回":"左右或滚轮翻页  Esc 返回";
         Center(help,spread?center:center+20*scale,(spread?177:144)*scale,scale,Rust);
     }

@@ -76,10 +76,12 @@ sealed partial class Check
         var pic=new Check();
         var letters=ReadGlyphs();
         view.Draw(pic);
-        string footer=new(pic.Cmd.Where(c=>c[8]==0x365a2a).Select(c=>letters[(c[0],c[1])]).ToArray());
-        CheckThat(footer.Contains("十字键左右切换十字键上下选择"),"explicit D-pad directions");
+        string footer=new(pic.Cmd.Where(c=>c[1]>=32&&c[8]==0x365a2a).Select(c=>letters[(c[0],c[1])]).ToArray());
+        CheckThat(footer.Contains("十字键左右切换词句上下选择"),"explicit D-pad directions");
         File.WriteAllText("art/gramophone.json",JsonSerializer.Serialize(new{view.Bounds,pic.Cmd}));
-        CheckThat(view.Click(430,350)&&view.Selected==data.Lines[1],"mouse click");
+        CheckThat(!view.Click(430,370)&&view.Selected==data.Lines[1],"mouse selects without speaking");
+        CheckThat(view.Click(view.ReadButton.X+2,view.ReadButton.Y+2)&&view.Click(view.SlowButton.X+2,view.SlowButton.Y+2),
+            "explicit voice targets");
         CheckThat(!view.Click(5,5)&&!view.Click(view.Close.X,view.Close.Y),"click outside");
         var huge=new Track(new string('a',1024),new string('春',1024),true,2000);
         int layouts=0;
@@ -112,6 +114,7 @@ sealed partial class Check
         Console.WriteLine($"Record top 3/3, date, repeat, input, {layouts} layouts OK. 20k selected/drawn {elapsed*1000d/Stopwatch.Frequency:F2} ms {alloc} B.");
         CheckThat(alloc==0,"record draw allocated");
         SettingsTests(art);
+        UpdateTests(art,data);
         BindingViewTests(art);
         ManualTests(art);
     }
@@ -127,13 +130,20 @@ sealed partial class Check
         CheckThat(voice.Volume==200,"volume cap");
         var options=new ModOptions{SpeechVolume=85,SpeechRate=-1,PickupNames=true};
         var view=new SettingsView(art,options,1100,720);
-        CheckThat(!view.Changed(options)&&view.LookupHint,"settings load with lookup hint");
-        var disabled=new ModOptions{LookupHint=false};
+        CheckThat(!view.Changed(options)&&view.LookupHint&&view.UpdateHint,"settings load with both hints");
+        var disabled=new ModOptions{LookupHint=false,UpdateHint=false};
         var restored=new SettingsView(art,disabled,310,200);
-        CheckThat(!restored.LookupHint&&!restored.Changed(disabled),"load disabled hint");
+        CheckThat(!restored.LookupHint&&!restored.UpdateHint&&!restored.Changed(disabled),"load disabled hints");
         view.Move(SButton.DPadUp);view.Move(SButton.DPadLeft);
-        CheckThat(!view.LookupHint&&view.Pickups&&options.LookupHint&&view.Changed(options),"hint-only draft");
-        view.Move(SButton.DPadDown);
+        CheckThat(!view.UpdateHint&&view.LookupHint&&options.UpdateHint&&view.Changed(options),"update-only draft");
+        var copy=options with {PendingBindingHint=true};
+        view.ApplyTo(copy);
+        CheckThat(copy==options with {UpdateHint=false}&&options.UpdateHint,"commit update setting independently");
+        view.Move(SButton.DPadRight);
+        CheckThat(!view.Changed(options),"restore update hint");
+        view.Move(SButton.DPadUp);view.Move(SButton.DPadLeft);
+        CheckThat(!view.LookupHint&&view.UpdateHint&&view.Pickups&&options.LookupHint&&view.Changed(options),"lookup-only draft");
+        view.Move(SButton.DPadDown);view.Move(SButton.DPadDown);
         view.Move(SButton.DPadRight);
         CheckThat(view.Volume==90&&options.SpeechVolume==85&&view.Changed(options),"volume draft");
         for(int i=0;i<30;i++)view.Move(SButton.Left);
@@ -147,19 +157,31 @@ sealed partial class Check
         CheckThat(view.Rate==-6,"rate floor");
         view.Move(SButton.Tab);view.Move(SButton.Left);
         CheckThat(!view.Pickups&&options.PickupNames,"pickup draft");
+        view.Move(SButton.Tab);view.Move(SButton.Tab);view.Move(SButton.Left);
+        CheckThat(!view.UpdateHint&&art.CanDisplay("更新提醒"),"keyboard update hint and glyphs");
         var pic=new Check();
-        foreach(var (width,height) in new[]{(310,200),(320,228),(375,600),(548,348),(800,600),(1920,1080)}){
+        foreach(var (width,height) in new[]{(310,200),(320,228),(375,600),(548,347),(548,348),(800,600),(1920,1080)}){
             pic.Cmd.Clear();
             CheckThat(welcome.Draw(art,pic,width,height)&&pic.Cmd.Count>0,"first-run hint");
             foreach(var c in pic.Cmd)
                 CheckThat(c[4]>=0&&c[5]>=0&&c[4]+c[6]<=width&&c[5]+c[7]<=height,"first-run hint overflow");
             view.Resize(width,height);
-            CheckThat(view.Volume==200&&view.Rate==-6&&!view.Pickups&&!view.LookupHint,"resize preserves settings");
+            CheckThat(view.Volume==200&&view.Rate==-6&&!view.Pickups&&!view.LookupHint&&!view.UpdateHint,"resize preserves settings");
             CheckThat(view.Preview.X+view.Preview.W<view.Back.X,"separate buttons");
             CheckThat(view.EditKeys.Y+view.EditKeys.H<view.Preview.Y&&view.EditKeys.X>view.Bounds.X+view.Bounds.W/2,
                 "key editor button in settings header");
-            view.Click(view.Back.X+view.Back.W-3,view.Preview.Y-12);
-            CheckThat(view.LookupHint&&!view.Pickups,"enable hint without pickups");
+            pic.Cmd.Clear();view.Draw(pic,false);
+            var rows=pic.Cmd.Where(c=>c[8] is 0xfff0b2 or 0xffdc95).ToArray();
+            CheckThat(rows.Length==5&&rows.All(c=>c[7]>=16*(view.EditKeys.H/20))&&
+                rows[^1][5]+rows[^1][7]<view.Preview.Y,"five full-height rows above preview");
+            int plus=view.Back.X+view.Back.W-3;
+            view.Click(plus,rows[^2][5]+rows[^2][7]);
+            CheckThat(!view.LookupHint&&!view.UpdateHint,"gap between switches is inactive");
+            view.Click(plus,rows[^1][5]+rows[^1][7]/2);
+            CheckThat(view.UpdateHint&&!view.LookupHint&&!view.Pickups,"enable updates only");
+            view.Move(SButton.Left);
+            view.Click(plus,rows[^2][5]+rows[^2][7]/2);
+            CheckThat(view.LookupHint&&!view.Pickups&&!view.UpdateHint,"enable hint without pickups or updates");
             view.Move(SButton.Left);view.Move(SButton.Up);view.Move(SButton.Right);
             CheckThat(view.Pickups&&!view.LookupHint,"enable pickups without hint");
             view.Move(SButton.Left);

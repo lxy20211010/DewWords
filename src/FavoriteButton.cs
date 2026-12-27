@@ -8,7 +8,7 @@ internal sealed class FavoriteButton
 {
     private readonly Favorites store;
     private readonly Favorite item;
-    private int scale;
+    internal int Scale {get;private set;}
     private string add="",saved="";
     private bool selected;
     private string? error;
@@ -37,29 +37,37 @@ internal sealed class FavoriteButton
 
     // Measure only when the word, input device or viewport changes. The filled
     // and empty states share a hit area, including on very narrow windows.
-    internal int Layout(Artwork art,string key,int limit,int maxScale=2)
+    internal int Layout(Artwork art,string key,int limit,int maxScale=2,int adjacent=0)
     {
         add=key+(item.IsWord?" 收藏词":" 收藏句");
         saved=key+" 已收藏";
-        int width=18+Math.Max(art.Length(add,1),art.Length(saved,1));
-        scale=width*2<=limit?maxScale:1;
-        if(width>limit){add=saved="";width=16;scale=limit>=32?maxScale:1;}
-        Bounds=new(0,0,width*scale,16*scale);
+        int width=24+Math.Max(art.Length(add,1),art.Length(saved,1));
+        if(width+adjacent>limit){
+            add=item.IsWord?"收藏词":"收藏句";
+            saved="已收藏";
+            width=24+art.Length(saved,1);
+            if(width+adjacent>limit){add=saved="";width=21;}
+        }
+        // Adjacent buttons share their scale and shrink as a group.
+        Scale=(width+adjacent)*2<=limit?maxScale:1;
+        Bounds=new(0,0,width*Scale,StudyBar.ButtonHeight(Scale));
         return Bounds.W;
     }
     internal void Place(int x,int centerY)=>Bounds=Bounds with{X=x,Y=centerY-Bounds.H/2};
-    internal void Draw(IBlit b,Artwork art)
+    internal void Draw(IBlit b,Artwork art,bool hover=false)
     {
-        int x=Bounds.X,y=Bounds.Y;
+        StudyBar.DrawFace(b,Bounds,hover);
+        int scale=Scale;
+        int x=Bounds.X+4*scale,y=Bounds.Y+(Bounds.H-16*scale)/2;
         if(error!=null){
             // Keep even the failure message inside the original hit area.
-            int width=art.Length(error,1)+4;
-            int size=width*scale<=Bounds.W?scale:1;
-            art.Text(b,width<=Bounds.W?error:"!",x,y+8*(scale-size),size,0x973e24);
+            int width=art.Length(error,1)+4,room=Bounds.W-8*scale;
+            int size=width*scale<=room?scale:1;
+            art.Text(b,width<=room?error:"!",x,y+8*(scale-size),size,0x973e24);
             return;
         }
         b.Draw(selected?48:32,16,13,13,x,y+scale,13*scale,13*scale,0xffffff);
         if(add.Length>0)
-            art.Text(b,selected?saved:add,x+16*scale,y,scale,selected?0x8b4721:0x365a2a);
+            art.Text(b,selected?saved:add,x+16*scale,y,scale,hover?0x532C1C:selected?0x8b4721:0x365a2a);
     }
 }

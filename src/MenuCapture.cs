@@ -21,6 +21,9 @@ internal sealed class MenuCapture
     private SpriteBatch? batch;
     private int width,height,chars,tooltipDepth,tip;
     private IClickableMenu? menu;
+    private string? price;
+    internal int TipLeft {get;private set;}
+    internal bool TipDrawn {get;private set;}
     private bool probing,waitingForChild,englishOnly;
     internal List<MenuField> Lines {get;}=new();
     internal bool HasText {get;private set;}
@@ -102,6 +105,7 @@ internal sealed class MenuCapture
         batch=null;
         probing=waitingForChild=false;
         menu=null;
+        price=null;
         tip=tooltipDepth=0;
     }
 
@@ -109,6 +113,8 @@ internal sealed class MenuCapture
     {
         End();
         Lines.Clear();
+        TipLeft=0;
+        TipDrawn=false;
         HasText=false;
         chars=0;
     }
@@ -118,14 +124,26 @@ internal sealed class MenuCapture
         if(active is {waitingForChild:true} c&&c.menu==__instance)c.waitingForChild=false;
     }
 
-    private static void EnterTip(SpriteBatch b)
+    private static void EnterTip(SpriteBatch b,Item? hoveredItem)
     {
-        if(active is { } c&&c.batch==b&&c.tooltipDepth++==0)c.tip++;
+        if(active is not { } c||c.batch!=b)return;
+        if(c.menu is Toolbar bar&&c.tooltipDepth==0&&
+            (hoveredItem==null||!ReferenceEquals(hoveredItem,bar.hoverItem)))return;
+        if(c.tooltipDepth++==0)c.tip++;
     }
 
-    private static void ExitTip(SpriteBatch b)
+    private static void ExitTip(SpriteBatch b,int moneyAmountToDisplayAtBottom)
     {
-        if(active is { } c&&c.batch==b&&c.tooltipDepth>0)c.tooltipDepth--;
+        if(active is not { } c||c.batch!=b||c.tooltipDepth==0)return;
+        c.tooltipDepth--;
+        if(c.tooltipDepth>0||c.menu is not Toolbar)return;
+        c.TipDrawn=true;
+        // The game may add a price inside drawHoverText. Keep it only if the
+        // number actually appeared next to the coin, never infer a sell price.
+        if(c.Lines.Count is >0 and <MaxBlocks&&c.price!=null&&c.chars+c.price.Length+1<=MaxChars&&
+            int.TryParse(c.price,out int amount)&&amount==moneyAmountToDisplayAtBottom)
+            c.Lines.Add(new(c.price+"g",c.Lines[0].Section));
+        c.End();
     }
 
     private static void PixelText(SpriteBatch b,string s,int x,int y,int characterPosition,float alpha,bool junimoText,Color? color)
@@ -160,7 +178,7 @@ internal sealed class MenuCapture
 
     private void Read(object source,float x,float y,SpriteFont? font,Vector2 scale,int count)
     {
-        if(waitingForChild||count<=0||!float.IsFinite(x)||!float.IsFinite(y)||!(scale.X>0&&scale.Y>0))return;
+        if(waitingForChild||menu is Toolbar&&tooltipDepth==0||count<=0||!float.IsFinite(x)||!float.IsFinite(y)||!(scale.X>0&&scale.Y>0))return;
         try
         {
             var clip=VisibleArea();
@@ -193,6 +211,10 @@ internal sealed class MenuCapture
                 if(x+length<=clip.Left)return;
             }
             var range=VisibleRange(text,false,ref y,row,clip);
+            if(menu is Toolbar&&font!=null&&int.TryParse(text.AsSpan()[range],out int value)&&value>=0){
+                price=text[range].Trim();
+                return;
+            }
             if(englishOnly&&!ReliableEnglish(text.AsSpan()[range]))return;
             Add(text[range].Replace("\r","").Trim(),x,y,font==null);
         }
@@ -293,6 +315,7 @@ internal sealed class MenuCapture
     private void Add(string text,float x,float y,bool pixel)
     {
         if(!HasEnglish(text)||OfficialText.HasPrefix(text,@"Strings\",StringComparison.OrdinalIgnoreCase))return;
+        if(menu is Toolbar&&Lines.Count==0)TipLeft=(int)x-16;
         var section=MenuSection.Identify(menu,text,x,y,pixel,tooltipDepth>0?tip:0);
         // Keep drawing order within a section. Drop shadow copies only in that
         // section: a selected item's name and two equal deadlines are meaningful.

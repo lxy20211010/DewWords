@@ -27,12 +27,23 @@ internal static class ItemTranslationTests
         var shop=Empty<ShopMenu>();
         var craft=Empty<CraftingPage>();
         int count=0;
-        void Expect(IClickableMenu menu,string text,string? expected,bool tip=true)
+        void Expect(IClickableMenu? menu,string text,string? expected,bool tip=true)
         {
             string? got=tr.Resolve(text,menu,tip);
             if(got!=expected)throw new Exception($"Item translation: {text} got {got??"<null>"}, wanted {expected??"<null>"}.");
             count++;
         }
+
+        // A toolbar reader has no parent menu. Check the entire card, including its coin label.
+        Expect(null,"Crystal Fruit","水晶果");
+        Expect(null,"Fruit","水果");
+        Expect(null,"A delicate fruit that pops up from the snow.","一种在冬天出现的美味水果。");
+        Expect(null,"+113 Energy","+113 能量");
+        Expect(null,"+50 Health","+50 生命值");
+        Expect(null,"225g","225 金");
+        Expect(null,"1,250g","1,250 金");
+        Expect(null,"225g",null,false);
+        foreach(string bad in new[]{"225","0225g","2,25g","-225g","225g!"})Expect(null,bad,null);
 
         foreach(bool tip in new[]{false,true}){
             Expect(shop,"Oyster x1","牡蛎 x1",tip);

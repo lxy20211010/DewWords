@@ -1,7 +1,7 @@
 {
   "Name": "DewWords",
   "Author": "DewWords",
-  "Version": "1.1.0",
+  "Version": "1.1.2",
   "Description": "Learn English with Chinese definitions, offline speech and local translations. Review favorite words and sentences at the farmhouse gramophone.",
   "UniqueID": "DewWords.ValleyEnglish",
   "EntryDll": "DewWords.dll",

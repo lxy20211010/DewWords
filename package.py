@@ -72,7 +72,7 @@ tools = ["README.md","AGENTS.md","开发与验证.md","scan.cs","lexscan.cs","gl
          "preview.cjs","preview-template.html","check_html.cjs","package.py","bench/upgrade_test.py"]
 tools.extend("bench/" + p.name for p in sorted((project/"bench").glob("*.cs")))
 tools.extend([".gitignore","design/gramophone/gramophone.psd","design/gramophone/gramophone.png"])
-tools.extend("docs/" + name for name in ("guide.md","release.md","controls.pdf","lookup.png","record.png","manual.png","settings.png","bindings.png","hints.png"))
+tools.extend("docs/" + name for name in ("guide.md","release.md","ui-guidelines.md","controls.pdf","lookup.png","record.png","manual.png","settings.png","bindings.png","hints.png"))
 tools.extend("lexicon/" + p for p in ("build.py","pronunciation.py","word_index.py","extension.py","extra-words.txt","mod-words.txt","ipa.tsv","export.ps1","coverage.tsv","dialogue.tsv","evidence.tsv",
                                      "phrases.tsv","neighbors.tsv","words.txt"))
 source = shared + sorted(p.name for p in src.glob("*.cs")) + [
