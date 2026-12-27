@@ -9,6 +9,11 @@ sealed partial class Check
 {
     static void SpeechStateTests()
     {
+        var limits=new Voice();
+        limits.Configure(new ModOptions{SpeechRate=int.MinValue,SpeechVolume=int.MinValue});
+        CheckThat(limits.Rate(false)==-6&&limits.Rate(true)==-9&&limits.Volume==0,"slow offset after rate floor");
+        limits.Configure(new ModOptions{SpeechRate=int.MaxValue,SpeechVolume=int.MaxValue});
+        CheckThat(limits.Rate(false)==4&&limits.Rate(true)==1&&limits.Volume==200,"slow offset after rate cap");
         string text=new string('a',320)+"\n"+new string('b',318)+"🐓 long page.";
         for(int offset=0;offset<text.Length;){
             var span=text.AsSpan(offset);
@@ -29,7 +34,7 @@ sealed partial class Check
     }
 
     // The voice suite routes every playback stream to memory or a file, never to speakers.
-    static object MemoryOutput(Voice.Engine engine)
+    static object MemoryOutput(WindowsVoice engine)
     {
         var stream=Activator.CreateInstance(Type.GetTypeFromProgID("SAPI.SpMemoryStream",true)!)!;
         var format=stream.GetType().InvokeMember("Format",BindingFlags.GetProperty,null,stream,null)!;
@@ -39,7 +44,7 @@ sealed partial class Check
         return stream;
     }
 
-    static void VerifyVoiceOutput(Voice.Engine engine)
+    static void VerifyVoiceOutput(WindowsVoice engine)
     {
         int starts=0;
         foreach(bool male in new[]{false,true}){
@@ -68,7 +73,7 @@ sealed partial class Check
         }finally{Marshal.FinalReleaseComObject(sink);}
 
         var worker=new Voice(()=>{
-            var e=new Voice.Engine();
+            var e=new WindowsVoice();
             Marshal.FinalReleaseComObject(MemoryOutput(e));
             return e;
         });

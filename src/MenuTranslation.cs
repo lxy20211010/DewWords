@@ -13,6 +13,8 @@ namespace DewWords;
 internal sealed partial class MenuTranslation
 {
     internal readonly Translation Dialogue;
+    internal readonly ModTranslations Mods=new();
+    internal Artwork? Font {get;set;}
     internal MenuTranslation()=>Dialogue=new Translation(DialogueParameter);
     private readonly Dictionary<string,OfficialText> pairs=new(StringComparer.Ordinal);
     internal OfficialText Pair(string name)
@@ -250,7 +252,44 @@ internal sealed partial class MenuTranslation
             ?string.Format(pattern,date.Groups[1].Value,season,date.Groups[3].Value):null;
     }
 
-    internal string? Resolve(string source,IClickableMenu? menu,bool item=false)
+    internal string? Resolve(string source,IClickableMenu? menu,bool item=false)=>Resolve(source,menu,out _,item);
+
+    internal string? Resolve(string source,IClickableMenu? menu,out bool fromMod,bool item=false)
+    {
+        fromMod=false;
+        var index=Mods.Ready;
+        if(index is not {HasEntries:true})return Official(source,menu,item);
+        string? id;
+        try{id=Mods.Owner(menu);}
+        catch(Exception){return Official(source,menu,item);}
+        // Vanilla menus and unowned text retain the original game lookup priority.
+        if(id==null&&Official(source,menu,item) is string native)return native;
+        string? match;
+        if(id==null&&menu is DialogueBox box&&index.Sve is { } sve){
+            try{match=sve.Resolve(source,box,SveParameter,index);}
+            catch(Exception){return null;}
+        }
+        else match=index.Find(source,id);
+        if(match!=null&&Font?.CanDisplay(match)!=false){
+            fromMod=true;
+            return match;
+        }
+        return id==null?null:Official(source,menu,item);
+    }
+
+    private string? SveParameter(string _,int slot,string value)
+    {
+        string token=SveDialogue.Variable(slot);
+        if(token is "%time" or "%year")return DialogueParameter(token,slot,value);
+        // The displayed text is the source of truth. Never fetch pets, children
+        // or future dialogue state to fill a name which isn't on screen.
+        if(value.Length>32||value!=value.Trim())return null;
+        if(token=="@"&&Game1.player?.Name!=value)return null;
+        if(token=="%farm"&&Game1.player?.farmName.Value!=value)return null;
+        return value;
+    }
+
+    private string? Official(string source,IClickableMenu? menu,bool item)
     {
         try{
             string key=Key(source.Replace('^','\n'));
@@ -323,9 +362,10 @@ internal sealed partial class MenuTranslation
         return string.Join('\n',en);
     }
 
+    internal const string GlossNote="未找到整段译文，仍可选词朗读";
     internal static string Gloss(Page page)
     {
-        var result=new StringBuilder("未匹配官方译文，以下为逐词参考");
+        var result=new StringBuilder(GlossNote);
         int previous=0;
         for(int i=0;i<page.Marks.Count;){
             var entry=page.Lookup(i);

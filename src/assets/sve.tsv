@@ -1,0 +1,500 @@
+Alesia.CharacterDialogue.001	cb67bdcd5f93684d96d98f7fc4ffcebc64606598b194a2e696e8c40fbc786d3f	我们每个人都得定期给公会写报告。$0#$b#写报告算不上冒险中最精彩的部分，却能让我们占得先机。$1
+Alesia.Intro.01	6838bf6f523962f130af732dc2518b52339980dfdb34fff2e15b4131baa4f71e	哦！你一定就是@吧，马龙常跟我提起你这位新来的冒险家。$1#$b#我叫阿莱西娅，来自城堡村。$0
+Alesia.Intro.02	119153be5d0186f7005e61f9194446ad53fc724bfde99497a0b730f54d14af19	阿莱西娅几年前在星露谷住过。她是个神射手。#$b#我请她来帮忙。史莱姆在洞顶不断分裂，位置太高，我的剑够不着。#$b#我的准头不如从前了。$2
+Alesia.Intro.03	be56dd3d222b1324250c813095b00ca394edfe89bff9236561daec84dc722987	马龙，你对自己太苛刻了。$2#$b#以后要是还用得上我的弓，尽管开口。#$b#再说了，我也很喜欢来山谷走走。$1
+Alesia.Intro.04	b3c8293659d68dba9a7959f69722ca39acba0f1170f124832dd144b358d10a27	我得告辞了。抱歉，@，咱们刚认识就得道别。
+Alesia.Intro.05	44f5fb682a13a656f9e8d9915f70f10976c07b0ff16637558b2712839c358f2e	下次见，马龙。
+Alesia.Intro.06	719c3249275d1433448204023b1152d32f3a8462398aeb78600e0818abf5562e	再见，阿莱西娅。
+Alesia.Intro.07	4d78b60b5978e0f65ad03184b637de7f496135a34e63ba15cb36ab3339cd57b6	好了，接着干活吧。$0
+Alesia.Intro.08	6c4aa3f713c342e060516b671ba761c7523739e501d635cf6551a2007ada824a	城堡村住着许多怪物猎人。阿莱西娅说，她在那里找到了归属感。#$e#不过，我还是很怀念她在这儿的日子。$2
+Alex.Event.06	639b965ad962b2728b5a35c4af8890beea01830c5698134e8aaa3ae5631e51ee	$q -1 null#你怎么来铁路这边了？#$r -1 0 alex_event1#我想去蒸桑拿。#$r -1 0 alex_event2#我想来跟苏珊打个招呼。#$r -1 0 alex_event3#我要徒步登上山顶！
+Andy.8hearts.08	e98baf16b38a9047788c4858df764744ec9ed29a88955201b442a148529f0eb6	说实话，我以前挺嫉妒你的。比起我，你种地才没多久。我却干了一辈子，也没闯出什么名堂。$5#$b#起初我以为你吃不了种地的苦，迟早会搬出山谷。城里来的孩子嘛，从坐办公室改成种地，日子过法可全变了。$2#$b#可你没走。你一直坚持，一直进步，让我知道自己看走了眼。看得出来，你是真心喜欢种地，想把地种好。$0#$b#%farm农场出了名，给山谷带来了更多生意。大伙儿的农产品都卖得更好了。$3
+Andy.CharacterDialogue.001	0e8cf89d53659702628712e2dab374788a2ba78426597438475d71489cc44040	哟，瞧瞧这是谁！大家一直念叨的新农夫，可算搬来山谷了。$0#$b#我在这儿经营费尔黑文农场好多年了。地方不大，可我靠的是自己的双手。$1#$e#你真走运，爷爷白白留给你这么一块地。$2
+Andy.CharacterDialogue.002	c78dd55988f054598f355bca5fbc92dde59edcc1c57a3eb2f80f747ec3142b13	农夫，你肯掏钱请那位女士吃饭，真是好心。$0#$e#格斯也不能为每个人破例。做生意不容易啊。$0
+Andy.CharacterDialogue.003	43acd1ded5e63daac11fb4c9aab17434ea2736652fc5007e01c92f5619c8f550	我在酒吧无意间听见那位女士说的话了。$0#$e#20金听着可能不多，可对有些人来说，有没有这点钱就决定了能不能吃上饭。$0
+Andy.CharacterDialogue.027	a24f6fe0a579c89bb98b118fd2698c558c9fe1d030e93e76392064b1ea67cbab	%farm农场的活儿干得怎么样了，@？$0#$e#那就好。$0
+Andy.CharacterDialogue.061	15eb209d61ab63de9c4a4877cf74fc210cd6138f829a80fb5c024d6bff51ade4	前几天我远远看了眼%farm农场。你干得越来越好了，@。$0#$e#要是方便，我想找个时间过去仔细瞧瞧。$3
+Andy.CharacterDialogue.088	cfc41dff206cc91df9f31f4e5e26d8648541c3ebdd101b6e1b0ee1ad85f7217d	你好啊，农夫。希望你这季过得顺心。$0#$e#祝你在%farm农场一切顺利。你可真给咱们山谷争光。$0
+Andy.CharacterDialogue.111	26ba7a39dce009b75204b8b4802d75648fbbee7053f69406b2970092e2fe8a8b	如今太多人满嘴胡话，还不尊重我们这些上了年纪的人。$2#$e#我得说，我就欣赏你这点，年纪多大就有多懂事，不耍小孩子脾气。$0#$e#祝你今天过得愉快，@。继续好好打理%farm农场吧。$0
+Andy.GreenRain	50cbf37a24aa1d8715173a89147afe3004a6a9c7ce938709ddfe383b186503a4	农夫，由巴来接我们了。要是你心里还有什么放不下的，就趁现在放下吧……$2
+Andy.GreenRainFinished	b7b71bba6c79f6403946ab405e2b7bd1816325add71ca91266ce70e941f05418	没想到那场雨反倒帮了我的庄稼！原来由巴一直在保佑咱们。
+Andy.Intro.01	5f9370e9536a6ad418f6011124dc3b8da9096c7da80bd583bed898f3df858918	哟，是新来的农夫啊。今天天气这么好，你过得咋样？$0#$b#你来得正巧，我正在照料庄稼，给地里撒点乔家的新肥料。$0#$b#我一直用乔家的肥料，庄稼长得又壮又好。$1
+Andy.Intro.02	902473d40fd3477f658dc797d75763f16cad4ab7b8f480251e567c1664d9ffb9	对了，你在%farm农场刚起步。我有点东西要给你，能帮上你的忙。$0
+Andy.Intro.03	69a153da05007e13a5c52b262c6e0fe5100357dc3183c86d14043839038bbe91	我给你准备了些草莓种子！费尔黑文农场的草莓在格兰普顿和芊桦园可有名了。$1
+Andy.Intro.04	a7ecc1d6dc9a85f051192f26a30fdf35236c96b4b0a4804609d8fcb47d220f59	我一有空就给你寄过去。这会儿我得忙着照看庄稼。$0#$b#祝你今天过得愉快，@。快去地里大干一场吧！$1
+Andy.Intro.05	699ed1d2edadac3bfd0e45fd8799ebd577ff14ecec9807712efe260e19acaf0b	山谷里多了个农夫，真不错。继续好好干，听见没？$1
+Andy.Nightmarket.001	d0688a739292ee99db2d34f45d41fd7f492c8f30c527498b02d976c2c26499c4	这儿的免费咖啡真不错！$1
+Apples.6hearts2.06	ffd2b4b86f03f2fb772bea784660bd735422cf77fdeba5b1809ab1938faa12ac	$q -1 null#苹果把葡萄园当成新家，是做错了吗？#$r -1 0 apples_event1#你什么也没做错。#$r -1 0 apples_event2#你本该把极光葡萄园修好的。#$r -1 0 apples_event3#你交到了别的植物朋友。认识它们可不是个错误。
+Apples.CharacterDialogue.001	33b719fe3662582546d86ad17672de61df0f672b36950470829386c6e3b42408	苹果在这儿！$1
+Apples.CharacterDialogue.002	395c34b4d14791d06baf15fc0df471ede1ed4a3e2632cd0fa6999daf3bf029e2	大家现在都回家吗？苹果也要去！$1
+Apples.CharacterDialogue.003	622028076b235c0be85f3e7931f65f4122ba401db021ecfe086bc4c04552a5d7	谁都看不见苹果！只有苹果的朋友看得见！$1
+Apples.Raisins	ca98bd6fdc46725646eb6ae949c71e6de338e0bfc80de1e6eca19f7a483040c6	葡萄干？好吃！苹果喜欢葡萄干。
+Apples.RoommateDialogue.030	cb9beece6ef7abc11725dcd74dc4239ea71ebaca2121b2bfda70b38cb3ccb9a2	苹果今天见到会飞的朋友了！会飞的朋友送了种子！$1#$e#苹果已经把种子吃完了。没给好朋友留……对不起！$2
+Apples.RoommateDialogue.031	a09123edb31f6dcba4a181ee98c0b4f74730a9ae214381a66c5eb4561ac2100e	苹果今天要在农场里到处跑！说不定能找到更多朋友！$1
+Apples.RoommateDialogue.032	2c6e5fd5f9f10b738fa10ba9829809bdd581a8025924837d6f063c2ff67abdb8	好朋友的农场里住着好多朋友！苹果好开心！$0
+Apples.RoommateDialogue.033	9f9dafb1b5e33d0b8abe6e887e493499e8850d30a3770b10eaaaabb9b3b78217	小朋友真奇怪！喜欢种子吗？$0
+Apples.RoommateDialogue.034	2873af3ea2b98dca2eb6747c13182ae8d13655c2867fd86c832ada235ce56111	苹果给%kid1和%kid2吃杨桃！好吃！$1
+Apples.RoommateDialogue.035	67984c68c61978859934e2df4365336005feb3061a989de6fd7727ce24df9306	小小的好朋友%kid1和%kid2能看见苹果！$0
+Apples.RoommateDialogue.038	f81a862bbb28ab4ac0066386db2ab6c04f2fcd96283f4f92de7516d781ab84da	苹果洗澡啦！闻起来香香的！$1#$e#苹果喜欢在泥地里打滚！$0
+Apples.RoommateDialogue.cs.001	c8fd6418ed1e7d1e33f3f3521dc4049d4f052774ce85edeac75e892d9bc57778	苹果贴了新墙纸。苹果的朋友喜欢吗？$0
+Aurora.Purchased.Marnie	610ee5925c073513ec62091ef6cc54b5a902f79da982cf0c12ed03691dd64c73	我还记得你刚起步的样子呢，@。瞧瞧现在的你！都已经有两座农场了……$1
+Camilla.CharacterDialogue.001	96e4dced3d0291663fcf920d0118ad04d4df6e317b7654b4c0efc08a8d4f39c3	见到我很意外吗？$5#$e#今天我和拉兹有重要的事要谈。$0
+Claire.10hearts1.Joja.02	89bab6dc4109c3e2b65ca9291e9c7b701b05c892d54ded48526e8a78c030a79d	$q -1 null#嗯，亲爱的，怎么这么晚了还没睡？#$r -1 0 claire_event16#我还在忙呢！#$r -1 0 claire_event17#我也想这么问你。#$r -1 0 claire_event18#我这就回家睡觉。
+Claire.10hearts1.Joja.04	e8d7edca3242e52823160caf0cdae4ceda1ccd36b97dd001f23aa9c86140b941	$q -1 null#明天想来我家吃晚饭吗？……#$r -1 0 claire_event27#我很乐意。要我带点什么吗？#$r -1 0 claire_event28#你要是坚持的话，我就来。
+Claire.10hearts1.Theater.05	9b4397d60a62dc2067c82bc14da9521719fcb8362e2c1718015d763caf6a340e	$q -1 null#明天想来我家吃晚饭吗？……#$r -1 0 claire_event29#我很乐意。要我带点什么吗？#$r -1 0 claire_event30#你要是坚持的话，我就来。
+Claire.10hearts1.Theater.Rainy.03	3a64af9feee6e9aab66c39fade64abc662ebe260ec06c611996c3a68aa968a58	$q -1 null#嗯，亲爱的，怎么这么晚了还没睡？#$r -1 0 claire_event19#我还在忙呢！#$r -1 0 claire_event20#我也想这么问你。#$r -1 0 claire_event21#我这就回家睡觉。
+Claire.10hearts1.Theater.Sunny.03	3a64af9feee6e9aab66c39fade64abc662ebe260ec06c611996c3a68aa968a58	$q -1 null#嗯，亲爱的，怎么这么晚了还没睡？#$r -1 0 claire_event19#我还在忙呢！#$r -1 0 claire_event20#我也想这么问你。#$r -1 0 claire_event21#我这就回家睡觉。
+Claire.12hearts2.Joja.13	9640aec5079fc41ceb1d445d82b23e87854eb4ece8d8bafba4b5a2060b4d32c0	$q -1 null#（我该怎么说呢……）#$r -1 0 claire_event31#你得相信自己。#$r -1 0 claire_event32#我都能想象到你成功时的样子了。#$r -1 0 claire_event33#也许你会当一辈子收银员……#$r -1 0 claire_event34#不出手，就永远没有投中的机会。
+Claire.12hearts2.Theater.13	cf969f473a4fc577d7a949abd69e5417c0e1910278a6ed608cff2d2ff80c4911	$q -1 null#（我该怎么说呢……）#$r -1 0 claire_event31#你得相信自己。#$r -1 0 claire_event32#我都能想象到你成功时的样子了。#$r -1 0 claire_event33#也许你会在电影院干一辈子……#$r -1 0 claire_event34#不出手，就永远没有投中的机会。
+Claire.6hearts.Joja.07	bd553542b6289b7e601eb8be21b6b9f8728484d231f0a24d4d9d5083ba1220dd	$q -1 null#看起来好像很有趣……#$r -1 0 claire_event1#是啊，他们每周聚一次。#$r -1 0 claire_event2#你感兴趣吗？#$r -1 0 claire_event3#其实没什么特别的。
+Claire.6hearts.Joja.09	1a10a1d5d9c94266ba2922fdc1bd3a9270079266a841f4fd9d9ecd1869ed13d8	$q -1 null#那边住的人不多……#$r -1 0 claire_event4#你应该多参加这里的活动。#$r -1 0 claire_event5#听起来日子过得很平静。
+Claire.6hearts.Theater.07	df91ab91ad3b6fdb54fc33e3106a13428c116238fa983c773953c8a1455cfa8c	$q -1 null#看起来好像很有趣……#$r -1 0 claire_event22#是啊，他们每周聚一次。#$r -1 0 claire_event23#你感兴趣吗？#$r -1 0 claire_event24#其实没什么特别的。
+Claire.6hearts.Theater.09	588eeed3c015bb287cdabc6e2ea130bbb4ad375e24cd336f81039bad1db7d640	$q -1 null#那边住的人不多……#$r -1 0 claire_event25#你应该多参加这里的活动。#$r -1 0 claire_event26#听起来日子过得很平静。
+Claire.8hearts.02	d293c8af11bbbff8ec46d82c52b0cc9432f0dd620857e3c8d5bbacee52e5415d	$q -1 null#（我该怎么说？）#$r -1 0 claire_event6#你会跳舞啊？#$r -1 0 claire_event7#看来你已经融入大家了。#$r -1 0 claire_event8#你怎么那样动来动去的？
+Claire.8hearts.06	e8eddc2bae92481385b1aaea8350ebd6dc8a0c9b34d92189c8e25c51e618cb21	$q -1 null#还是说，你有什么想做的事？#$r -1 0 claire_event9#想去酒吧吃点东西吗？#$r -1 0 claire_event10#我都行。#$r -1 0 claire_event11#你来决定吧。
+Claire.8hearts.15	4c41a91b157d31a8313bb9bbf546b5a930f0431c3859d54f4cebc56e55f6aef0	$q -1 null#*** *** *** 星之果实餐吧菜单 *** *** ***#$r -1 0 claire_event12#格兰普顿香橙鸡，750金。淋上自制酱汁，配刚煮好的白米饭。#$r -1 0 claire_event13#香烤罗非鱼沙拉，430金。新鲜罗马生菜、罗马番茄、奶酪碎和红洋葱，配烤罗非鱼和面包棒。#$r -1 0 claire_event14#招牌披萨，600金。配马苏里拉奶酪、意式辣香肠、里科塔奶酪、帕玛森奶酪、大蒜和橄榄油饼底。#$r -1 0 claire_event15#炸西葫芦饼，450金。配自制香辣番茄酱。
+Claire.CharacterDialogue.002	a0f90618b141d6f8f2b7cacfaef689a616a43841d2f6a4db2adf93e844e428ec	鹈鹕镇今天看起来有点不一样……$0#$e#以前停拖车的地方，是不是盖起了一栋新房子？$1
+Claire.CharacterDialogue.003	3ae6e66bbb6144432194df24e658193f16812d80533edd33aa98a90b58853865	哦，绿茶？哎呀，谢谢你。$1
+Claire.CharacterDialogue.005	cf1af16f6c07dc4e5696c6d9a17c646ae442a61d427d0f99a7097cd206cce502	哦，你想跳舞吗？嗯……晚一点好吗？$1
+Claire.CharacterDialogue.038	1128b7a45fa7c33ac45127a70bfb441328067e7cba17921690cd2b545e50db38	嗨，@。那个……你知道现在几点了吗？#$e#哦，已经%time了？谢谢你。$1
+Claire.GreenRain	d958d5be82135da44051cad2308a475dc6f0727ce0aa62b5c6ba50a1b962f237	就算是这么古怪的日子，我还是得照常去上班……$0
+Claire.GreenRain2	53117605836896dc9c944706f6807039ba89bc23c4e32526868166eb6b9492f9	镇上多了好多新树。简直像片丛林。$0
+Claire.GreenRainFinished	fac3e5b8a8bda46556ca405a665c3d025e4cf82896ba6d2eba43d549e722f497	山谷里的天气真是与众不同……$0
+Claire.MarriageDialogue.005	114501ae311290ff743ac4abf970e74602bb2f28e26f9b6133214acfbc93510b	真羡慕%kid1。在%farm农场长大，童年一定特别美好。$1
+Claire.MarriageDialogue.006	9c5f8a33922d1496fbf96d8e4a37e8eda710527282b0d10bdc076e2b86199c6a	%kid1把客厅弄得有点乱……$2#$e#别担心，我来收拾。$1
+Claire.MarriageDialogue.007	b3de746c93956d0bb845a5a695514f5c8657651c950f2ee26838682b4815a071	%kid1的眼睛和你一模一样……$1#$e#嘿嘿……$7
+Claire.MarriageDialogue.008	e24784f22c8009ef47ef57760c3cca4b5f5813956f79b86224664a804b099216	我觉得谁都不可能完全准备好当父母……不过我们做得挺好的。$1#$e#%kid1最喜欢让人抱着在屋里走来走去。$5
+Claire.MarriageDialogue.009	f0cedd9bdbd2a2ceb3de378fbfcfd5d758e05878102d3080267632d117811570	我给%kid1和%kid2喂了有机苹果酸奶。两个孩子可真能吃！$1
+Claire.MarriageDialogue.011	b5c695df42640e13a9fe88d33568f1dda1fcf041a92ab84d51db6ec169e41362	%kid1和%kid2都健健康康的，咱们真幸运。$1
+Claire.MarriageDialogue.040	fe345bc34af8fc8e49ee1135b3ea3ade1906d27db201831d242e46efb844d4ac	我喜欢一大早醒来，听着鸟儿的叫声，陪它们迎接新的一天。$1
+Claire.MarriageDialogue.047	e5a8787a769d4b795863e3ca591c83fbe456c9b2d4420277fd76a0564aa04f78	欢迎回家！今天过得怎么样？$1
+Claire.MarriageDialogue.048	de245ddc7693d3b187b2806fc6afd9beb2f1c6c2aeb4b7931e8970ae34ca6800	哦，已经%time了？今天过得可真快……$0
+Claire.MovieTheater.000	adb489223dbeb54de9fd378552fdcd24d3c1ad832fffd8f9966d5d21b586fd9b	嗨，亲爱的。我可以给你推荐几部电影……$1
+Claire.NightMarket.000	7e45511d1006c31cf5c4a8af7db670db8aa13def49a617645d7fd0dd1c94f426	我看中了几样小玩意儿……$1#$b#亲爱的，你在夜市玩得开心吗？$5
+Claire.funLeave.23	73b1d9f5d952d51b18dc584980fea5f2852f37c455f3b3f67d6b828b1ccaca61	你刚睡醒时头发乱蓬蓬的样子真可爱。$5#$e#啊！已经%time了？我得动身去上班了。$0
+Claire.funLeave.Fall.1	fe345bc34af8fc8e49ee1135b3ea3ade1906d27db201831d242e46efb844d4ac	我喜欢一大早醒来，听着鸟儿的叫声，陪它们迎接新的一天。$1
+Claire.funLeave.Spring.3	fe345bc34af8fc8e49ee1135b3ea3ade1906d27db201831d242e46efb844d4ac	我喜欢一大早醒来，听着鸟儿的叫声，陪它们迎接新的一天。$1
+Claire.funLeave.Summer.3	fe345bc34af8fc8e49ee1135b3ea3ade1906d27db201831d242e46efb844d4ac	我喜欢一大早醒来，听着鸟儿的叫声，陪它们迎接新的一天。$1
+Claire.funReturn.15	e5a8787a769d4b795863e3ca591c83fbe456c9b2d4420277fd76a0564aa04f78	欢迎回家！今天过得怎么样？$1
+Claire.funReturn.16	e5a8787a769d4b795863e3ca591c83fbe456c9b2d4420277fd76a0564aa04f78	欢迎回家！今天过得怎么样？$1
+Claire.funReturn.17	de245ddc7693d3b187b2806fc6afd9beb2f1c6c2aeb4b7931e8970ae34ca6800	哦，已经%time了？今天过得可真快……$0
+Claire.funReturn.18	de245ddc7693d3b187b2806fc6afd9beb2f1c6c2aeb4b7931e8970ae34ca6800	哦，已经%time了？今天过得可真快……$0
+Claire.funReturn.Spring_10	0857fbcb11108f495528d24d8af8364d6d14f6038bdc26b88c1b515144f110dc	$query PLAYER_HAS_SEEN_EVENT Current 4269704#今天上班时遇到些有趣的人。有人从松台市大老远地赶来！$5|今天上班时遇到些有趣的人。有人从祖祖城来！$5
+Claire.funReturn.Wednesday.true.10	de245ddc7693d3b187b2806fc6afd9beb2f1c6c2aeb4b7931e8970ae34ca6800	哦，已经%time了？今天过得可真快……$0
+Clint.Event1.07	44d90fd6dc0f8f58fb7d8497aaf754b3a00d23ecfdaa7085da855cf6442168c7	$q -1 null#（我该怎么说？）#$r -1 0 clint_event1#加入的时候，我们就都接受了这些风险。#$r -1 0 clint_event2#他们当中我谁也不认识。#$r -1 0 clint_event3#我去他们的墓前祭拜过。
+Clint.Event3.04	b4f94518a30dcbd4fd036b9e9ea10a6ee91456e6db3b246c8d40cc38a82ddfec	$q -1 null#你知道我对艾米丽的心意。你有想过我的感受吗？哪怕只有一次？#$r -1 0 clint_event4#没有，确实没怎么想过。#$r -1 0 clint_event5#想过，可我们没法决定自己会爱上谁。
+CommunityDay.Intro.01	06ffd80ab9a3e41dc5af62e28eabd8e86e925e8fad3c9542943090644258bab3	你好，@。我特意来告诉你，明天就是社区日了。$0#$b#下午一点左右，镇上的人都会去社区中心聚一聚。你能来的话，我会很高兴！$0
+CommunityDay.Intro.02	7ae2a1bb2a3bbd3aa2e0c3c20ec5521a66424dda33f3c71304059a434db49b74	从现在起，每个季节的第22天，大家都会在社区中心聚会！
+CommunityDay.Intro.03	998302039eaf049128b4d2db969a1dcb43de8f41ceb1d347b6fc586778d3fe70	就跟从前一样……$0#$e#@，我到现在都想不明白你是怎么做到的。$0
+Demetrius.Event.06	62e7c3fa2bb815aa3965135bd4dd275a8edbf42bd08a5c59dec4dd0733e9bdb0	$q -1 null#（我该怎么说？）#$r -1 0 demetrius_event1#罗宾给我的农场盖了些建筑！#$r -1 0 demetrius_event2#我在研究怎么做洒水器，好让它们自动浇水。#$r -1 0 demetrius_event3#我一直在专心磨练战斗和钓鱼的本领。
+Demetrius.Event.09	843741c42ab3abd0e97cb53340aee6e9173b506930ce1d0edc892e8b92eecd62	$q -1 null#你知道咱们山谷的名字是怎么来的吗？#$r -1 0 demetrius_event4#山谷的名字和太空里的东西有关吗？#$r -1 0 demetrius_event5#因为星星……露水？还是什么？我不知道。#$r -1 0 demetrius_event6#这个名字是怎么来的？
+Dwarf.MatureEvent.Venture.01	6c613c2d3691a0ba4aef38e30ab99e5ad5e4899cb2963a7027767b7b92987176	是的，瓦塔库曾是我的家。那是一座早已被人遗忘的矿场。我的族人在喀斯喀特山脉下方庞大的洞穴群中开辟了这座矿场。#$b#希望有一天能再去那些矿洞看看。那里有许多关于朋友和家人的回忆。
+Dwarf.MatureEvent.Venture.05	73f7215d1e652ef7aa24b20333b24a992db57c79aad498ec7d09599e8741759a	$q -1 null#（我该怎么说？）#$r -1 0 dwarf_event1#你为什么害怕人类？#$r -1 0 dwarf_event2#你为什么会这么看待人类？
+Dwarf.MatureEvent.Venture.12	08f5a80d9df1cee99a4a36f120eca35c48134bf7e4efe490183f8577b7cec76d	$q -1 null#（我该怎么说？）#$r -1 0 dwarf_event3#我们身上也有很多优点。#$r -1 0 dwarf_event4#我不同意。你误解我们了。
+Elliott.Event.04	5d588ea0749bd9444b8c9ec886dbc342e34f6e28c6e3ec1db3a7fc6769b55be6	$q -1 null#（我该怎么说？）#$r -1 0 elliott_event1#今天过得挺好！你呢？#$r -1 0 elliott_event2#今天早上天气真好。我来海边钓鱼。#$r -1 0 elliott_event3#今天不算太顺心……你在忙什么呢？
+Elliott.Event.08	262b36baa24d42f7d47c13490614949b2cba0ea0d53f7a0c6085903d71aa7735	$q -1 null#（我该怎么说？）#$r -1 0 elliott_event4#听起来跟你一起去划船会很有意思。#$r -1 0 elliott_event5#谢谢你的邀请，不过我还是不去了。#
+Emily.Event.07	9db9bda437e7aeaaab55155ff693fe7540f309a9bac2b7506f680d14ede4322c	$q -1 null#*** ** **星之果实餐吧鸡尾酒单** ** ***#$r -1 0 emily_event1#“飞驰的彗星”配料有威士忌、青柠汁、薄荷叶和糖。#$r -1 0 emily_event2#“月下地平线”配料有金酒、糖浆、青柠汁和气泡水。#$r -1 0 emily_event3#“玫瑰星云”配料有伏特加、蔓越莓汁、君度橙酒和青柠汁。#$r -1 0 emily_event4#“宇宙大爆炸”配料有白朗姆酒、黑朗姆酒、库拉索橙酒、杏仁糖浆和柠檬汁。#$r -1 0 emily_event5#“朦胧日出”配料有橙汁、柠檬汁、苏打水和石榴糖浆。
+EnchantedGrove2.09	ec77c2ce9e91c2f6b8006d1859898b8a5413f3838ea44649383acf94304e9c26	现在得为你的传送枢纽选个合适的地方。%farm北面有片僻静的树林，魔力充沛，正适合召唤传送符文。$0#$b#我们在那儿见，@。$0
+EnchantedGrove2.Married.09	201f56cc7327389c0a9000b95069d4b010714a25293a10a5f271ac43e7a79ca6	现在得为你的传送枢纽选个合适的地方。%farm北面有片僻静的树林，魔力充沛，正适合召唤传送符文。$0#$b#我们在那儿见，亲爱的。$0
+Evelyn.Event.04	706624100cae41967215137210736384e6cdb9fc7402da5829c57bc0ebfa048d	$q -1 null#（我该怎么说？）#$r -1 0 evelyn_event1#我今天过得很愉快。您呢？#$r -1 0 evelyn_event2#今天挺冷的，我正想办法让自己暖和点。#$r -1 0 evelyn_event3#今天不算太顺心。
+Evelyn.Event.06	45b8e1d9d868a0b9052b1a3c96bc2bd2a5b6b0d23194eec56a474a5644c0e63d	前阵子我早晨散步时路过%farm农场。看到你取得这么大的进步，你爷爷一定会为你骄傲的，@。$0
+FakeScarlett.Farmhand.01	dfb544644e7527ae9090f762e047ea37b1463713c3897b1f3e6cc7a52106bc07	嗨！今天我来帮索菲亚的忙。$1
+FakeScarlett.Farmhand.04	5d5f9b512ce9b6c9c1607481d13cfaaccc8ca8b1f5768f468b4463fa8d8dc7ce	这点雨可拦不住我。$0
+FakeScarlett.Farmhand.10	5d5f9b512ce9b6c9c1607481d13cfaaccc8ca8b1f5768f468b4463fa8d8dc7ce	这点雨可拦不住我。$0
+FakeScarlett.Farmhand.12	7e0034c2ee0b3a3a60311208177704584624ad9704bec0b6f107e638924656c3	这双新雨靴可派上用场了！
+FakeScarlett.Farmhand.14	dfb544644e7527ae9090f762e047ea37b1463713c3897b1f3e6cc7a52106bc07	嗨！今天我来帮索菲亚的忙。$1
+FakeScarlett.Farmhand.16	5d5f9b512ce9b6c9c1607481d13cfaaccc8ca8b1f5768f468b4463fa8d8dc7ce	这点雨可拦不住我。$0
+FakeScarlett.Farmhand.18	7e0034c2ee0b3a3a60311208177704584624ad9704bec0b6f107e638924656c3	这双新雨靴可派上用场了！
+FakeScarlett.Farmhand.22	5d5f9b512ce9b6c9c1607481d13cfaaccc8ca8b1f5768f468b4463fa8d8dc7ce	这点雨可拦不住我。$0
+FakeScarlett.Farmhand.24	7e0034c2ee0b3a3a60311208177704584624ad9704bec0b6f107e638924656c3	这双新雨靴可派上用场了！
+Farm	a14bb11856fdd8b8c9cea4c2b3cce1b1ea8821e6c34c766f8aa4761f679324bf	{{FarmName}}农场
+Gunther.6hearts3.03	ef26bf90120c6fdf936caf393c40ba366942032b9fd5f4d82dc82a22240ed77e	$q -1 null#我提早到了，想为咱们这次探险做些准备……#$r -1 0 gunther_event5#你紧张吗？#$r -1 0 gunther_event6#别担心。我会保护你的。
+Gunther.6hearts3.10	3d0cf30525d3ca80140f8f9ea4d0bf318f93848d8d2d33f8d0be0721e87c13de	$q -1 null#（我该怎么说？）#$r -1 0 gunther_event7#跟紧我。#$r -1 0 gunther_event8#让我先进去。
+Gunther.CharacterDialogue.029	c58c984f1ed9815b1dbbcdcb57e071a177b6f320f052a1dffe3137f2bbccd759	你可能会在农场里挖到些埋藏的东西。$5#$e#%farm这地方可有不少故事呢。$5
+Gunther.GreenRain2	140e7adfb3b350c66fc2c5752698bf03c9539818ab1ddc022ae5d1376a7e06e8	博物馆屋顶上的苔藓可不好刷掉……$2
+Gunther.Intro.01	92a644818b73eea0061e06c9b097d41f4b3beb8412795b896b7ca25446689233	惨不忍睹……#$b#整个馆里连一件藏品都没有。
+Gunther.Intro.02	56acd04c261a08566743d0d5726b34b9029a34a21f177e2ce1942af98bd0427f	这是什么？你发现了什么东西？让我看看！
+Gunther.Intro.03	6e29ed7223f3c5539d653fc50dbc6b76e0e96c322271379921d53155805c2d4c	真了不起！#$b#这东西年代非常久远。#$b#我真想好好研究一下……不过，这是你的东西。
+Gunther.Intro.04	29e51e43fe8434e231fd35c660e109c1971a4b16f6a5bbf1a93a35c0d8eeb8c2	嗯……#$b#我想请你帮个忙。#$b#以后发现新的古物或矿物，你愿意考虑把它们捐给博物馆吗？#$b#说不定咱们能一起做出重大发现！#$b#对了，谁知道呢……只要你继续捐赠，我也许会找到些有意思的东西送给你。
+Gunther.Intro.05	5c927ba82dea89e950d6ffcbfbacfeb53b54ac6d9c54c0e28747610178874c4d	考虑一下，好吗？#$b#要是决定捐赠，把东西拿到前台就行。
+Gus.MatureEvent.04	b42dd64394d22121bbe1bbfcdbb06dd9c2214eb71b7da8f5be10a83a09959490	$q -1 null#（我该怎么说？）#$r -1 0 gus_event1#我顺路过来看看索菲亚在不在。#$r -1 0 gus_event2#我正要去海滩。#$r -1 0 gus_event3#你怎么在这儿？
+Gus.MatureEvent.SophiasParents.05	cccf8c303b669a0979716e328d49770257f3199c2f559918f92e2195450d7429	$q -1 null#（我该怎么说？）#$r -1 0 gus_event4#这么多事，一时还真难消化。#$r -1 0 gus_event5#这全是乔家疏忽造成的。
+Harvey.Aerobics.05	aa8add027076c6d318031598ee04d2ac20136d9adf23369153ddb8186a3b4a59	$q -1 null#那个……别把我在跳健身操的事告诉全镇的人，好吗？#$r -1 20 event_aerobics1#我不会说的。#$r -1 -50 event_aerobics2#这我可不敢保证。
+Harvey.Event.1000003_KeepSecret.03	819d1f1c802c44747496fe829ac2ec3c5f7db71bfa8cd22ecc637b40dc90a00d	$q -1 null#（我该怎么说？）#$r -1 0 harvey_event1#我只是顺路来打个招呼！#$r -1 0 harvey_event2#我来拿点补药。
+Henchman.Event.04	62576fcf34a2489d76ff1f75ea92c31d787cfc2e3171c327873b83b0b7ab2b17	你得帮我找回住处和工作……$0#$b#不然，我的朋友们就要去%farm……用你们人类的话说……“拜访”一下了。$1
+Henchman.Event.32	d34ffeb2b8ec94d3585b0aeaddf063946a317238c957aa78334faaa0d49e6ae6	$q -1 null#（我该怎么说？）#$r -1 0 henchman_event1#希望你以后还能找回这份工作。#$r -1 0 henchman_event2#你偷了雇主的书？#$r -1 0 henchman_event3#也许是时候向前看了。
+Henchman.Questline.01	a17b09e1656ae8c74ede851bb7b0aa114f13d771efbd70ce15a907f5a559ae25	献给女巫的礼物
+Henchman.Questline.02	de7e6176866400084dc98b8e308c426a025e2cde6ce9bfe3db97c767e758a4e5	女巫的随从因为我丢了住处和工作。为了讨女巫欢心，我得冒险前往沼泽地，收集调制药水的材料。
+Henchman.Questline.03	91799b26a5738bea293a8d8e9852b98f6238c7545611ea98811217c431e79559	把50朵沼泽花送到随从家。
+Henchman.Questline.04	e94f8d0ef64b34f537ede103a2d9dd810fe348ba998c636d08e26f4580065e51	把12个红蘑菇送到随从家。
+Henchman.Questline.05	5c0b9c7502e39a346418547c5d956517df8f418a2191edaa3a3242861ab098dc	把12个紫蘑菇送到随从家。
+Henchman.Questline.06	7c189c89271bc713c3aff40daa08857e38452ea344ddf7d2fb9a7246b04dca28	把12个羊肚菌送到随从家。
+Henchman.Questline.07	1245d225b53c4f19cef3afbaa53736340240943e9461ba5a0715074310d969a0	把12个鸡油菌送到随从家。
+Intervention.195012.12	404f8614582b3cf23f079371968df8bcaab217d47d6546bce4a32d7e8e173382	怎么？你有什么要为自己辩解的吗？$a
+Intervention.195012.18	09a8f88a706def25911fd8f7efdbcabcb20630bfdf5e92157a08e9c1e2f368f9	我们以后都不打算理你了！$a
+Intervention.195012.choseToExplain.08	09a8f88a706def25911fd8f7efdbcabcb20630bfdf5e92157a08e9c1e2f368f9	我们以后都不打算理你了！$a
+Intervention.195012.lifestyleChoice.07	09a8f88a706def25911fd8f7efdbcabcb20630bfdf5e92157a08e9c1e2f368f9	我们以后都不打算理你了！$a
+Intervention.195013.13	404f8614582b3cf23f079371968df8bcaab217d47d6546bce4a32d7e8e173382	怎么？你有什么要为自己辩解的吗？$a
+Intervention.195013.19	0890a30c932ed1ae8034d6673524552b98658652bd06fbde063590413f9cd2f2	我们都不打算理你了！$a
+Intervention.195019.01	43a570ffcf51084b1489c30d4cade759859018e1fb491121ee8bf4ad99a583d2	不知为什么，你决定把手伸进口袋……
+Intervention.195019.02	184260ab5aadc0ba119a4b70626ae3f29fef6b396cb7ccdad6c96b7a537bff17	你摸到了兔子的脚，顿时松了一口气……
+Intervention.195099.01	43a570ffcf51084b1489c30d4cade759859018e1fb491121ee8bf4ad99a583d2	不知为什么，你决定把手伸进口袋……
+Intervention.195099.02	184260ab5aadc0ba119a4b70626ae3f29fef6b396cb7ccdad6c96b7a537bff17	你摸到了兔子的脚，顿时松了一口气……
+Intervention.Guys.01	43a570ffcf51084b1489c30d4cade759859018e1fb491121ee8bf4ad99a583d2	不知为什么，你决定把手伸进口袋……
+Intervention.Guys.02	184260ab5aadc0ba119a4b70626ae3f29fef6b396cb7ccdad6c96b7a537bff17	你摸到了兔子的脚，顿时松了一口气……
+Intervention.Guys2.12	404f8614582b3cf23f079371968df8bcaab217d47d6546bce4a32d7e8e173382	怎么？你有什么要为自己辩解的吗？$a
+Intervention.Guys2.18	0890a30c932ed1ae8034d6673524552b98658652bd06fbde063590413f9cd2f2	我们都不打算理你了！$a
+Intervention.Guys2.choseToExplain.08	0890a30c932ed1ae8034d6673524552b98658652bd06fbde063590413f9cd2f2	我们都不打算理你了！$a
+Intervention.Guys2.crying.07	0890a30c932ed1ae8034d6673524552b98658652bd06fbde063590413f9cd2f2	我们都不打算理你了！$a
+Intervention.Ladies.01	43a570ffcf51084b1489c30d4cade759859018e1fb491121ee8bf4ad99a583d2	不知为什么，你决定把手伸进口袋……
+Intervention.Ladies.02	184260ab5aadc0ba119a4b70626ae3f29fef6b396cb7ccdad6c96b7a537bff17	你摸到了兔子的脚，顿时松了一口气……
+Intervention.Ladies2.13	404f8614582b3cf23f079371968df8bcaab217d47d6546bce4a32d7e8e173382	怎么？你有什么要为自己辩解的吗？$a
+Intervention.Ladies2.19	09a8f88a706def25911fd8f7efdbcabcb20630bfdf5e92157a08e9c1e2f368f9	我们以后都不打算理你了！$a
+Intervention.Ladies2.choseToExplain.09	09a8f88a706def25911fd8f7efdbcabcb20630bfdf5e92157a08e9c1e2f368f9	我们以后都不打算理你了！$a
+Intervention.Ladies2.lifestyleChoice.08	09a8f88a706def25911fd8f7efdbcabcb20630bfdf5e92157a08e9c1e2f368f9	我们以后都不打算理你了！$a
+Intervention.choseToExplain.08	0890a30c932ed1ae8034d6673524552b98658652bd06fbde063590413f9cd2f2	我们都不打算理你了！$a
+Intervention.crying.07	0890a30c932ed1ae8034d6673524552b98658652bd06fbde063590413f9cd2f2	我们都不打算理你了！$a
+Isaac.CharacterDialogue.001	533d117383ad60b534e6149b660cc9e6713efffd6e9c3684c06c927b6844a80a	你要是发现什么异常，就告诉阿莱西娅。她正在追踪怪物的动向，好向公会汇报。$0
+Jadu.CharacterDialogue.001	a48aebf3c24ec2888fe9765297270f632c6743f3fd336b2c77ce1826a9cdd417	听说过海市蜃楼吗？这里有时热到一定程度，空气就会闪烁，仿佛能透过它窥见另一个世界。$0
+Jas.Event.04	4ee58bbd55bcde7d4c059545fffddb4177ed61ef45477d22ec6e2891ea37131a	$q -1 null#你能送我回玛妮阿姨家吗？#$r -1 0 Jas_event10#我带你回去。#$r -1 0 Jas_event11#当然，不过你以后得多加小心。
+Jodi.MatureEvent.1000018_TalkToMe.07	13063263cee32b16b3496996d65d049e08b3ba04c06420af6fced538373dfa7c	$q -1 null#（我该怎么说？）#$r -1 0 jodi_event1#肯特现在比以往任何时候都更需要你。#$r -1 0 jodi_event2#也许你可以去祖祖城或松台地市找位心理咨询师。
+Jodi.MatureEvent.1000018_TalkToMe.10	f9b5d9af84ba4dea0823277510f5c665c2a9abff51ae74f899a36147be363e2e	$q -1 null#（我该怎么说？）#$r -1 0 jodi_event3#要是有什么需要帮忙的，尽管开口。#$r -1 0 jodi_event4#只要你们俩齐心协力，就没有办不到的事。
+Joja.Aurora1.01	1f24e0addf8294ac3fab4ec3e2993c7700ee5bbb5f5ea35d9056296707bd96e9	早上好，@。$0#$b#我想问问你有没有兴趣……买下极光葡萄园。$4
+JojaDay.Dialogue.31	2053b6374e138c682133c08927703cbfbc034d5000a5f27ff62307f0f2c9dc81	嗨，@。今天你也来这儿买东西吗？看来全镇的人都想到一块儿去了。$0
+JojaDay.Dialogue.93	70bf1642671ba002b403c219b3d44b6a04be49652c69ca59244f7c06e6df3c90	嗨，@。今天种子打折，要买的话正是时候。$1
+JojaDay.Intro.01	531ce45548e13681f39ea545c862bc8ce4b3dc4bcddee9bc7f0f223a4eaae9c3	你好，@。我特意来告诉你，明天乔家超市要举办乔家日活动！$1#$b#届时会出售限定装饰品，晚上八点前种子最低八折！$4#$b#你能来就太好了！$1
+JojaDay.Intro.02	d955b30b79e5f46c3766514f60f6e7aa3c028739ef50e24eaf69d8397e30b671	从现在起，每个季节的第22天，乔家超市都会举办促销活动！
+JojaDay.Intro.03	65f4dc059adb4c00a2b1b0218d9a06576d73c2fdbee37e9b5e83bdfe71284042	我知道山谷里有些居民手头不宽裕。所以每月22日，乔家超市都会降价！$0
+Jolyne.CharacterDialogue.001	cd52a1e835a7483ecd9201d000d583d8c6febe6d3f19f36f049546802c29d571	我们公会的人很团结。这些人我都认识很多年了。$5#$e#我们总是互相照应，谁也不会独自进去。$0
+Kent.8heart.03	ce6e388c69046f1d7efc42dc91ef5ca9904fc1ab6d74f57637c2452c28a6c222	$q -1 null#那么，你怎么到这儿来了？#$r -1 0 kent_event8#我有公会的事要办！#$r -1 0 kent_event9#我正要去矿井。#$r -1 0 kent_event10#没什么事。天气这么好，我出来享受一下。#$r -1 0 kent_event11#这是个秘密。
+Lance.CharacterDialogue.006	5a94ba8cb57a06ec3d32b5f48c438a4c720ee3430cb9e57965fda56333e65943	我已经好几个星期没休息过一天了。我很期待这次休假。$0
+Lance.CharacterDialogue.013	230e8269491f207fc8b1977a42bc7a160d467760cfee6ad26531b29c0cf7db09	你好啊，@。你跑来这么偏远的地方有什么事？$1
+Lance.MarriageDialogue.005	a7f5851a99154b410b430bcb0c72213695886d186074d8448da8768520a598e9	为了%kid1，我们俩都得坚强。$0
+Lance.MarriageDialogue.007	9e6adb95ab317d0388b674a07f14deb9d3459d61bd4a14d72ec1bed519c2ad9a	希望%kid1长大后会喜欢读书。#$b#我小时候就是因为读书才对研究产生了兴趣。从那以后，我就没停止过阅读。$5
+Lance.MarriageDialogue.009	328c73abe5b20e9a2ac0e9e76eea5d8be11b50ede7a24645a0dc956550bcafb7	%kid1很有股不服输的劲儿。说不定有一天会当上冒险家。$1
+Lance.MarriageDialogue.010	0c38f009c7dce0939a34596e3d98efc72f420ae54a684fe71fcef2c151b3799b	我相信孩子们会继承我们俩的优点。$5#$e#呵呵，%kid1的眼睛像你。$1
+Lance.MarriageDialogue.012	9d359395552de75725ac270fec086a22d7a624602039a3c1128343145bdcdad8	我在外头看见%kid2浑身都是泥，就放了水给孩子洗澡。$0#$e#呵呵，我还认识一个这样的人呢……$5
+Lance.MarriageDialogue.014	09fb9276502c8554797e5731bf07532b0a6c75f8ea889769b12b46fa48a75355	我很高兴%kid1和%kid2相处得这么好。$1
+Lance0Heart.01	3016c5b4133c8d4101965480ba93c97461b23bee20db5744c9da27f5a4d33a12	早上好，@。希望没打扰到你。$0
+Lance0Heart.02	cc9f7a8eb4fd06f561abdadd241ea8072a053a1faa0c7997d882b2b18d800040	我听一位同事说，你的农场很不一般。$1#$b#亲眼一看，远比描述的还要好。这里真是美得令人惊叹。$5
+Lance0heart.04	945872d5faf2df3781977456dbc1935cdeaa820f337e109f827d344714db88da	我得承认，在科尔杜尔山的火山口见过你之后，我就对你很好奇。$5#$b#我想多了解你一些，可我经常外出，所以请恕我有点冒昧……$0#$b#这是我的日程表。
+LanceIntro.01	ba8ce2031e8d9290cc57bc17bddb13c096a82f241dfe121ea28396196189c811	呵呵，没几个冒险家登上过科尔杜尔山。这里曾是一个强盛的矮人王国。$0#$b#你能登顶，足以证明你的志向和毅力……$5
+LanceIntro.02	1c84529b37a72e45768226605f65e7587940b5293ebcdded1fd58677f61a1dea	我身后这座熔炉靠岩浆供热，能给武器和工具附魔。$6#$b#它甚至能将魔法戒指的神圣力量融为一体。$0#$b#对你这样的人来说，这份奖励再合适不过了……$5
+LanceIntro.03	b0f5740d7ea57399e3fe6c02b8b9456895d796b427be370084bb1327b197bb22	我相信你会好好利用这件古老的矮人遗物，@。$0#$b#第一斩公会向你问好……$1
+LegendaryTrio.Questline.01	d97d299dc2e91ec19fe4ce1e78d003e805fc67f770911e3c0469e0632e2a9ea6	传说中的三大怪物
+LegendaryTrio.Questline.02	cd78ea106f2ca55944ec2297b9cc80f183ecb3e487adbcf232ad030de7eabc61	高地、沼泽地和猩红荒地出现了罕见的奇异怪物。我得打败它们，把战利品交给马龙。
+LegendaryTrio.Questline.03	a95511d7f784a5bfec6a8208a57f8016b6482f7409c6636885902c90455884bf	在沼泽地找到并打败传说中的紫蘑菇蟹，把巨型紫蘑菇交给马龙。
+LegendaryTrio.Questline.04	ecb9bed6a15c392de8b46495e9aae7d8646e458afd0d68361d5e5a2b182cd34d	在高地找到并打败传说中的金色史莱姆，把金色史莱姆蛋交给马龙。
+LegendaryTrio.Questline.05	f1a5b9aa75c3c79668366cd581723733c8101d8fd5fdf3d0cd6d587756df1057	在猩红荒地找到并打败传说中的沙蝎，把神灯交给马龙。
+LegendaryTrio.Questline.06	e75a611d455b5e72032d1543d197cf878e73feeb64c13985c33e1b1785cd4c10	早上好，@。抱歉这么晚才通知你。今晚午夜，我要在公会召开一次重要会议。$0#$b#希望你务必到场。还会有其他人参加，到时候我会详细说明。$0
+Lewis.CropField.03	c3b21e1459938b43179b6b84732b424c3eace697f51ca5d9426c50718d51cef7	我知道你光是打理%farm农场就已经忙得不可开交了。不过，你要是把这块地收拾出来，想种什么都行。$1#$b#我本来想把它给安迪，可他说不想接受我的“施舍”。$2#$b#你觉得怎么样，@？$0
+Lewis.CropField.04	8809d379033b20c644fae037b72179a950aebc891c9a9e00350ea156edf2b89b	$q -1 null#你想要这块地吗？#$r -1 0 lewis_event1#我可以把这块田清理干净，利用起来。#$r -1 0 lewis_event2#抱歉，我光忙自己的农场就顾不过来了。
+Lewis.MiniEvent.02	437215562359d17b8a459c8ba56a07cc97531717b14f87e1b79dd3b475361b37	@，我很高兴你在星露谷安顿下来了。你的%farm农场也经营得越来越好了！
+Linus.Event1.02	078fbdd18e8f57141aecb5950b063e33d0a13caea9f5287ff812ff95fd780ed6	真高兴见到你，@。$1#$b#今天早上过得怎么样？$0
+Linus.Event1.03	62464700e93cb666cd988dd2ab80f2dcc142a7aa7e4fd684cd7bd200657441f3	$q -1 null#（我该怎么说？）#$r -1 0 linus_event1#挺好的。你呢？#$r -1 0 linus_event2#我在农场干了些活儿。#$r -1 0 linus_event3#我睡了个懒觉，没做什么事。
+Linus.Event1.04	e42559bdc2a10916ecefac3ea77125ff15d1fb09868cbfcbee57bfa59995df4a	我们是老朋友了，@。我很高兴你搬来了星露谷。$1#$b#你的农场和山谷里其他几座农场，给咱们的社区带来了很大的变化。$0#$b#这让我想起了从前你爷爷经营%farm农场的日子。$1
+Linus.Event2.05	3170735f81a8aaedcc9610dc09a85688240d253239078954ff1b06392a42fb0b	$y '你觉得我这么做有什么不对吗？_对，太恶心了。_也许你觉得恶心。对我来说，这是一种生活方式。我到现在都没因此生过病。我只吃看起来新鲜的东西。_没有。浪费食物才可惜。_谢谢你，@。我就知道你是个开明的人。我觉得这样做挺好，又没伤害谁。$h_对，这是违法的。那是乔治的私人财产。_我不认同什么“私人财产”。再说了，你要我怎么办？我得靠这些食物活下去。体谅一下吧。$s_没什么不对，但你该找份工作，别再靠别人养活了。_*唉*……并不是每个人都适应这个世界，@。你不懂我的处境。我没伤害谁，只想按自己的方式生活。这样就大错特错了吗？'
+Magnus.MarriageDialogue.021	2094bd143655be1495ea799903e9a6b8a6e56a8dd956104a02347e8de129d7f0	$query PLAYER_HAS_SEEN_EVENT Current 5978924#今天是夏威夷宴会，对吧？$0#$b#镇上准备的食物一定会像往年一样美味。$1#$e#希望摩根能有机会见到人鱼……#$b#海滩上的庆典常会把他们吸引过来。$0|今天是夏威夷宴会，对吧？$0#$b#镇上准备的食物一定会像往年一样美味。$1
+Magnus.MarriageDialogue.049	5c0dd6f66ce106356801dca7a3dab07fd4bbbe1b728ae8e356be46600ef7ab04	欢迎回家，@。希望你今天没把自己累坏。$0
+Magnus.MarriageDialogue.058	da49d4e2d3bdc52515c72ff791cf6df1e326ecb8a0296b35dcc4a7764e3b0424	我今天消耗了大量魔力。好好休息一阵对我有好处。$0
+Magnus.MarriageDialogue.073	a90de00b82750b46ffa9772318455b11a81921fc2cace826d9ac7c3147906a68	学习魔法很费功夫，但也能带来不少收获。$0
+Marlon.CharacterDialogue.002	097cbf57a5df70f11e385dc0423020867bc46933608e460921e9f5d64e9f0e0b	嗯……我感觉到岛的另一边有怪物。$0
+Marlon.CharacterDialogue.004	23959ed8138c686cbfeee3b4563b1b771bf681bb16e2dff17ed6747590e2d6f9	第一斩公会守护着这些岛屿。他们身披蓝色斗篷，手持长矛，很容易认出来。$0
+Marlon.CharacterDialogue.005	9855676325fe1cac3e6fb26491ea0b9dc0d1e7d680d42ab11bd8a34fdb7ebb68	这片偏远海滩上的魔法屏障依旧很牢固。$0
+Marlon.GreenRain	7774335dd63d2f121294207bc844c5eee9d5a11f11dcfa0baec92852d0c57a78	今天是收集苔藓和纤维的好机会……$0
+Marlon.Intro.02	2399166b9a9abe2df8ea94bdd69a321c1963026dac89e1376944ccf38543f1ee	……我刚在想，这条矿井到底有多深。#$b#我得先解决里面的几只怪物，免得它们爬出来跑进山谷。$0
+Marlon.Intro.03	22ff2609391b3e261cda58949abc7eb6c8a839b41914f736d60160ae974429e6	我这辈子见过很多冒险家。你眼里的那种神情，我很熟悉。$1#$b#我虽然上了年纪，眼力和剑术可还没丢。$2
+Marlon.Intro.04	b8c395c14f1974917ade8e65a272ed7db46de4f90407dcb27d58dc2c1296ee83	拿着这把武器。它看起来也许不起眼，却蕴含着魔力。有了它，你就能和这里的怪物战斗了。
+Marlon.Intro.05	dd2ee16272148799a526de6b928816cf8285e1e555fa3e9ead04f8835dc5813f	我会留意你的表现。证明你的实力，我或许会考虑让你加入公会。
+Marlon.RejectBouquet	a197017ae80d844a6b5a9d0a4cc8ba372a4a9d4697b89e5484362d3342a9181a	嗯？……你在捉弄我吗？这一点都不好笑。
+Marnie.Lewis.06	cda78362fde65c6a179adc0dc48ed62f8b5a77d91ab4188db0601e7b0e2b1b6c	$q 200 null#@……你全都听到了，是吧？$s#$r 200 50 event_secret1#是的……不过我会保密的。#$r 201 -100 event_secret2#是的……而且我要告诉所有人。
+Martin.4hearts.02	3d4624fdc7cf85a1200ae442b97905d95dc7a0c6b6bf7d05e2aebf2c332715b3	$q -1 null#（我该怎么说？）#$r -1 0 martin_event1#你在看什么书？#$r -1 0 martin_event2#你休息的时候也来镇上吗？
+Martin.4hearts.05	7f8521311c118b1e38762f8490e6bdfa7be51b58bde3b03978edc165bdd07a46	$q -1 null#像我这个年纪的男生有这样的爱好，好像有点奇怪，对吧？#$r -1 25 martin_event3#嗯，是有点奇怪。#$r -1 -25 martin_event4#没那么奇怪。
+Martin.6hearts.09	1c56a6dbd7100f3c9cdb61df32b86d9420728cddd0ce2314990f7097c6d6f3a7	$q -1 null#你觉得克莱儿能去你家打个盹吗？就今天下午，等公交车来了就走。#$r -1 50 martin_event5#当然可以。#$r -1 -125 martin_event6#我不太确定这是不是个好主意。
+Martin.6hearts.15	3c1d3c415d21d677e0aee2aff72ab97413c0c4262c99db85d1a4d3bc7dd92fa0	$q -1 null#我很担心克莱儿……真的很担心。#$r -1 0 martin_event7#看得出来你很关心她。#$r -1 0 martin_event8#她对你来说是不是年纪大了点？
+Martin.CharacterDialogue.001	aa744c0e9070dea5b50365265fdd2227ebd06f3fbab24f9bf12ddba7a4e78747	嗨，你就是%farm农场的新主人吧。我们经理还专门为你开了个会呢！$0#$b#我在乔家超市做兼职。$1#$e#呃，刚才开会的事就当我没说。传出去我可要惹麻烦了。$4
+Martin.CharacterDialogue.002	7902def7a987793796b78a4bd768e9f22d71974138b7507f91058f3b4079c4a2	你觉得以后上班时，那位女士会对我好一点吗？$4
+Martin.CharacterDialogue.003	7902def7a987793796b78a4bd768e9f22d71974138b7507f91058f3b4079c4a2	你觉得以后上班时，那位女士会对我好一点吗？$4
+Martin.Gift350	af27e3d987347dad9d0cbe39f367d1d453d23a0272389bf938b64269de5df589	嘿，这是我最喜欢的果汁！太谢谢你了，@。$0
+Martin.GiftBDNeg	ac05862804d8da9bfa61bf1037233ca3be41fe51b420d585836034671d53bc75	呃……你的心意我领了……$2
+Martin.divorcedClaire	b09e9ae5db4a21fcc0ab722f757b87fe563fd2be3a17908ab7d3cb85b2ed8d74	你和克莱儿没能走到最后，我很遗憾……$2
+Maru.Event.12	09d6e2a14516a7de614c4c1355350f6b4abecd5aafffbb0b6b7dd3e2f33def3a	$q -1 null#（一个圆的周长正以每分钟0.5米的速度增加。当半径为4米时，圆的面积每分钟变化多少？）#$r -1 0 maru_event1#每分钟3米#$r -1 0 maru_event2#每分钟4平方米#$r -1 0 maru_event3#每分钟4米#$r -1 0 maru_event4#每分钟2平方米#$r -1 0 maru_event5#每分钟7米
+Maru.Event.16	d4a4d37337bc2355c5a35c9c70596e12f79dd7d9ded42b3913f880e053d522fc	$q -1 null#（混合气体中有0.60摩尔二氧化碳、0.30摩尔一氧化碳和0.10摩尔水蒸气。如果总压为0.80个标准大气压，一氧化碳的分压是多少？）#$r -1 0 maru_event6#0.24个标准大气压#$r -1 0 maru_event7#0.080个标准大气压#$r -1 0 maru_event8#0.34个标准大气压#$r -1 0 maru_event9#0.13个标准大气压#$r -1 0 maru_event10#0.48个标准大气压
+Maru.Event.18	0bb84c2dabd7aeed3b4cf72a641fa7b0e9438ba7276eed84db6e034082b41456	嘿，@！谢谢你刚才帮忙！$1#$e#遇到难题时，有个人能一起聊聊想法，真的很有帮助。$0
+Morgan.6hearts.08	a18ed14daf1d6aee78065b1d3ec69d08a5737600c8e9077092de0808dab7378e	$q -1 null#（我该怎么说？）#$r -1 0 morgan_event1#我不知道你是这么想的……#$r -1 0 morgan_event2#你在这里觉得孤单吗？
+Morgan.6hearts.11	de63b40e0cf4d72bbc1922f776795a0200e169c19085b35e66505178b3e4cb47	$q -1 null#（我该怎么说？）#$r -1 0 morgan_event3#将来，你会是很多人心目中很重要的人。#$r -1 0 morgan_event4#现在的日子是不好过，但以后会好起来的。
+Morgan.CharacterDialogue.001	6c810812832deec1d4dd4c81869cebf9d5ae561aa9d1c92b9a642a10b41c46d7	嗯……你好！我叫摩根，是马格努斯·拉斯莫迪斯的学徒。你叫什么名字？$0#$e#很高兴认识你！$1
+Morgan.GreenRain	4df6e65fc93dc6b1354807618922a37d6a7e3584d6811484b9f9d3222494ff2b	嘘！我们正在做的事是个秘密！$1
+Morgan.Razolyn.01	1a64c930ba0713120306a76b3cb95b9887de543e4ad42a8737d8e3b46cd49081	嗯……你好！我叫摩根，是伟大的拉佐琳的学徒。你叫什么名字？$0#$e#很高兴认识你！$1
+Morgan.RejectBouquet	2e955df1d29bc8f7a5ba2daddd3d2d52f95f6589abe0de86eab544710fcfc503	啊！？我还小呢，哪儿能谈这个！
+Morris.8hearts.JojaWarehouse.06	6e47b348d74d0903a486df814f129eba7553bb34a5fb22e2adf7375f14a53b8e	你在%farm农场做出了了不起的成绩，甚至上了全国新闻，同时还为社区建设出力、保护了环境。$8#$b#既然你能做到……乔家也许也能做到。你给了我启发，我也想试试这种做法。$9#$b#如果把原本应该住在这里的人都赶走，那搞这些开发还有什么意义？$8#$b#这也违背了我建设一个更美好的芬吉尔共和国的初衷。$7
+Morris.CharacterDialogue.001	907bb4694fe4faa45baabef09085342289e2515b30ba4d949b516add2ea4b1f1	啊，是农夫@呀。欢迎来到山谷。我是莫里斯，乔家超市的经理。$0#$b#要买物美价廉的种子，没有比乔家超市更好的地方了！$1#$e#要是我，就不费事去皮埃尔的店了。乔家的种子比他的好多了。$3
+Morris.CharacterDialogue.008	b5024804464732378ce5ec57f7031b5be651bc4a618906b20c98cd09c0f84b9b	半价优惠券！数量有限，快来领啊！$1
+Morris.CharacterDialogue.009	b43c7b6b0f16d37dd082c888a65a5ac431098ad76513f9283f5b54489f251552	今天就办一张乔家会员卡，下次购物能省一大笔钱！$1
+Morris.CharacterDialogue.047	2e990fd276ce9f4fbdbeffcba3c505c352182698263cf0335aa945b5832a089e	我喜欢拟订发展计划。找到最有效的资金用法，很有成就感。$0#$e#你经营%farm农场时也会这么做吧？每个季节刚开始的时候，可有得忙了。$1
+Morris.Gift727	a363effbaddf88a3c82040fe8f1f345232a0bfe9e29947c967cd4ab0bbd2d66d	心情不好的时候，我最爱喝的就是这道杂烩汤！你怎么知道的？$1
+Morris.GiftStardropTea	3adfaa2948c1d839416881ca6fed0a9ac1bd05b9f3c53e828f24997f7407a914	哎呀，真是个惊喜！谢谢你送的茶，@。$1
+Morris.GreenRain	34b0ae6b0ff6cd6b370ffbd743f27be5c0eb754f347accbfb0163debedb61fba	这该死的天气既影响生意，又把这里搞得一团糟！$3
+Morris.Luau2	29cc8ae0886e9cb2a3a076a552665d4478a227b15e8b37a57b416c262cefc159	今年州长对汤的要求很高啊，农夫@。有%farm农场帮忙，我相信这锅汤一定会让人眼前一亮！$4
+Morris.TheaterString.01	44ad3600b47c5a0ee24e859ed0918ef4aad574fdeb586e077cfabc57a2b776e8	啊，@。那个建设项目的提案，你考虑过了吗？$0#$b#$q -1 -1#只要稍微投资一点……咳咳……500,000金，就能把这事办成……$h#$r -1 -1 Yes#是#$r -1 -1 No#否
+Olivia.12hearts2.10	5757b998c24556c055212fbbd7d2b7f57938b37e4c321cb6757cb63cbebe85fe	$q -1 null#亲爱的，你打算静下心来想些什么？#$r -1 0 Olivia_event1#农场里的动物。#$r -1 0 Olivia_event2#爷爷会不会为我感到骄傲。#$r -1 0 Olivia_event3#搬来这里以后，我和大家建立的感情。#$r -1 0 Olivia_event4#我在这个世界上的位置。
+Olivia.4hearts.08	e5d787b72f430cbede6de8577e95bf2cef9c74fa829060cf79d763daad9e8492	@，前几天我在广播里听到了%farm农场的消息。你进步真大！$0
+Olivia.4hearts.14	3930216c6d69d8738aea38d3e3a37a717b36ca2ae54b8724226c27d42c82796d	@，你想过把%farm农场也改成像蓝月葡萄园那样的葡萄园吗？$1
+Olivia.6hearts.04	d79b6366793219c6ac4fcb543b30a9615c8aefda19d6795cb6c9391db29c671b	$q -1 null#希望她没出什么事……#$r -1 0 Olivia_event5#我敢肯定，哈露希没事。#$r -1 0 Olivia_event6#我没法昧着良心说她过得很好。
+Olivia.6hearts.12	77a55b50ef4b986dd2d11a627683ab5daa29f98bd57908c67f72fc719812b8f1	$q -1 null#（我该怎么说？）#$r -1 0 Olivia_event7#很高兴有她帮你和家乡保持联系。#$r -1 0 Olivia_event8#发生这种事真是太可怕了……
+Olivia.8hearts.26	9db9bda437e7aeaaab55155ff693fe7540f309a9bac2b7506f680d14ede4322c	$q -1 null#*** ** **星之果实餐吧鸡尾酒单** ** ***#$r -1 0 emily_event1#“飞驰的彗星”配料有威士忌、青柠汁、薄荷叶和糖。#$r -1 0 emily_event2#“月下地平线”配料有金酒、糖浆、青柠汁和气泡水。#$r -1 0 emily_event3#“玫瑰星云”配料有伏特加、蔓越莓汁、君度橙酒和青柠汁。#$r -1 0 emily_event4#“宇宙大爆炸”配料有白朗姆酒、黑朗姆酒、库拉索橙酒、杏仁糖浆和柠檬汁。#$r -1 0 emily_event5#“朦胧日出”配料有橙汁、柠檬汁、苏打水和石榴糖浆。
+Olivia.CharacterDialogue.001	523f95e74ad66f601b5ea376cb12d737488463898a995e5fed48737969da3ada	哎呀，真是个小可爱！亲爱的，欢迎来到山谷。$6#$b#每次有新人搬来，我都特别兴奋！$1#$e#你见过我儿子维克多了吗？$3
+Olivia.CharacterDialogue.035	dfa5ef8c5fb1154d0c073a81b438fadfdbe867586ff736d8225a0c86be4f4258	在城里上班的那段日子，已经是我人生的上一章了。$3#$q 8001/8002 joja_followup#你以前在乔家公司工作，对吧？#$r 8001 50 joja_yes#对，我以前在那儿上班。#$r 8002 -50 joja_no#不，我从没在乔家工作过。
+Olivia.CharacterDialogue.038	c4fb189f959ed8acd7fcf2194f987d704d61fecdff8d32c15ca7c2d9d0320331	$p 8001#这对你来说也一样，亲爱的。真高兴我们俩都能放下过去了。$3|这对你来说也一样，亲爱的。真高兴我们俩都能放下过去了。$3
+Olivia.CharacterDialogue.116	be648af276cfb9aa21455a883f3906ef82cd54ecc7d5e7c8eafe8f554c444285	昨天我看见%pet在镇上溜达。真是个可爱的小家伙！$1#$e#%pet让我想起了杜威……维克多可喜欢那只猫了。$2#$e#他跟你提过杜威吗？……失去那只猫让他伤透了心，可怜的孩子。$2
+Olivia.CharacterDialogue.121	523267b710125445c4726b9c26347b0fa8389407ec4f26796378f6aa7cca6174	每年这个时候，%farm农场的景色一定美得出奇。$3#$e#也许我可以给你的农舍画幅画……？$4
+Olivia.CharacterDialogue.154	b7c2bf29eebfec7226826e1de62bdea8cfb1c46c31777f9115eafca03011c6c0	冬天能放下%farm农场的活儿歇一歇，感觉真不错，对吧，@？$3#$e#我知道你喜欢这份工作，可也得抽空休息，照顾好自己。$0
+Olivia.Christmas2	5de24d5534d021517148b3fad255a28bc08b35167e04732e1b6cf67438c752d0	冬日星盛宴快乐，@。愿你今天收到心仪的礼物，开开心心地迎接新年。
+Olivia.GiftStardropTea	de1e1ff0ac2631d147648ca852df07de923788e614bf265b153bb4f20a1eb61e	天哪，这茶的滋味丰富得像一曲交响乐！谢谢你！$8
+Olivia.GreenRainFinished	aa355b4c0373f97f51e72b328815f93c5b87d569a6c8bb3f1290aae7afede0d6	一切总算恢复正常了，我这才松了口气……$0
+Olivia.MarriageDialogue.001	3d4ca672160b70db3d1b1262aece691095d3c56519544cbe7bbc37dae82ca98e	%farm农场真美，待在这儿让人心旷神怡。$3#$e#亲爱的，能和你一起住在这里，我真幸福。我爱你，也爱我们一起创造的生活。$1#$b#祝你今天工作顺利。$3
+Olivia.MarriageDialogue.005	284126803c242bbce38b6de6d7eaec1edf6f908fb0552ed0699181da7c52bfea	今天我才一会儿没看住%kid1，孩子就翻出了我的画具！$6#$b#咱家的墙差点就成了挥洒创意的画布。$1#$e#也许%kid1长大后也会当个画家呢……$3
+Olivia.MarriageDialogue.006	4dca527d641437b1f5540061c6d90587e4b3d3c45814f70fe3b211101b4fc11d	今天给%kid1讲故事可太有意思了，@！我们轮流扮演丛林里的动物，还学它们叫。$1#$e#我都快忘了，带这么小的孩子能有多少乐趣。孩子眼中的世界真是大不一样。$0
+Olivia.MarriageDialogue.007	dc5d748f30a061cd279ecdaf60961b0826cd8ce20cbfb6b7d9e12ca259c48a7b	%kid1今天可真难带。午睡时发了好大一通脾气，简直破了纪录。$6#$b#维克多从来不发脾气。亲爱的，没准这点是随了你……$2#$b#真想知道你小时候是什么样子。$4
+Olivia.MarriageDialogue.008	d507265b1ee1cb894cb99387156bb65f8a76462bfe8a48abd3582bd38bcfd37b	%kid1真像维克多这么大的时候，也特别爱听故事。$1
+Olivia.MarriageDialogue.009	99bb87c250e6a4917636b7a45e899749727c0d611fda2634356c56e792bd3621	今天看着%kid1，我看到了好多咱俩的影子……都是咱俩最好的那一面。$3#$e#我爱你，@。$3
+Olivia.MarriageDialogue.010	5f8e4d9580e0c898ddcb486818ab28dae37f71e8d43882a7eb48fa88acf85de4	我觉得%kid1有点吃%kid2的醋，因为我的注意力被分走了一些。$2#$e#亲爱的，恐怕这爱吃醋的性子是随了我。真抱歉。$2
+Olivia.MarriageDialogue.011	0204a2491d211260817f83add4202d1044a850edad616d1596239c05aa4582fd	今天，%kid1和%kid2闹了点小别扭，还动了手。$6#$e#别担心，最后都解决了。他们可在乎彼此了。$3#$b#不过亲爱的，既然你回来了，我也想歇一会儿……$1
+Olivia.OrderEvent.01	293ee079e083d1d61d45695669bd6d0dc70eb23878dd2367def3dd352535d1ea	不得不说，这次活动办得太圆满了！$3#$b#这全要归功于你，亲爱的。%farm农场出产的葡萄酒和奶酪简直无可挑剔！$1
+Olivia.funReturn.Monday.7	821f950388708ec689f5e02fa4db63b3957c797f71c50100eaa23c22e825f0be	要是%farm农场的账需要人帮忙算，尽管跟我说。$1
+Penny.2hearts.05	9f62442be7b912a399210390ff87db1d151c03cae23ed4c1233db0e940b1bdcb	$q 71 null#@？你刚才在看我们吗？#$r 71 50 event_mail1#是的。潘妮，你刚才做了件好事。#$r 71 -50 event_mail2#是的。你应该先问问乔治，别想当然地觉得他需要帮忙。#$r 71 0 event_mail3#我只是在散步，没想管闲事。
+Penny.2hearts.09	c749531decc361c925bca770c3d90d7c5d74fc9fb43c19124f54f5fc1d98fb00	#变老一定很不容易吧……$u#$r -1 0 event_old1#我宁愿不去想这件事。#$r -1 0 event_old2#那只是人生的另一个阶段。#$r -1 0 event_old3#所以我们才应该尊重长辈。#$r -1 0 event_old4#我宁愿在年轻时就死去……
+Penny.8hearts.03	282dd447d95995b19a9153fc23333d746bb83a5ec369150dd7897bf963678dc1	$q -1 null#我想问问……今天你能来当我的特邀讲师吗？#$r -1 10 event_speaker_yes#我很乐意！#$r -1 0 event_speaker_yes#当然。#$r -1 -1500 event_speaker_no#不了……我受不了小孩子。
+Penny.8hearts.fieldTripEnd.03	191d74fa1d6323f487d235f8df8bee5deff95aa7ba4fe681cafaf77157e2a43d	$q -1 null#@，你以后想有自己的孩子吗？#$r -1 0 event_speaker_kids1#我还没认真想过。#$r -1 20 event_speaker_kids2#当然。我想要个大家庭。#$r -1 20 event_speaker_kids3#应该想吧。这是很自然的愿望。#$r -1 10 event_speaker_kids4#不想，我觉得自己做不好。#$r -1 -10 event_speaker_kids5#不想，世界上已经够挤了。#$r -1 -10 event_speaker_kids6#不想，我不愿被家庭束缚。
+Penny.Teaching.02	8be762e55c67e17d959a1705c96a2d145d9ab4291eb26dc57ba21d4b000ce846	$q -1 null#昨晚我没注意时间，结果花了好几个小时备这节课。#$r -1 0 penny_event1#你真的很热爱教学。#$r -1 0 penny_event2#我相信这对文森特会很有帮助。#$r -1 0 penny_event3#看来当老师要做的事真不少。
+Phone.Alex	d43b8e617e7e56fd34732036ad15c043b96539cece728e5ad44bdd66c97c0c41	嗨，@。我刚吃完一打鸡蛋，居然还想再吃！$0#$b#要是你在%farm养了鸡，我倒是不介意帮你消耗点鸡蛋！$1#$e#好了，得挂了。回头见！咔哒。$0
+Pierre.Dialogue.01	8bb31df82e1b2f5f6a126eef7670ba972d6f7fbe26b0d352d1752e600bbc8e2b	嗨，@。我正把货物放进出货箱。刘易斯明天早上会来把它们全收走。$1
+Robin.Event.02	b6bd9ccc5c19939fa9e9518cdb4bce7664e7572b6d4e71483627e05ccad0b253	早上好，@。$0#$b#我刚晨跑回来！$1
+Sam.2hearts.07	be0696297226710abe1b22a45fb15d7a2331b510cdc474ab35fc4b094cae7fd3	$q 80 null#……你告诉她吧，@。$s#$r 80 -10 event_snack1#山姆把零食递给我的时候，没拿稳掉了。#$r 80 50 event_snack2#山姆把零食递给了我，是我没拿稳掉了。#$r 81 -50 event_snack3#山姆是故意弄掉的。他觉得这样很好玩。
+Sam.2hearts.08	521398117b3637f20954f2c4ebcc9b81b589c708e365061f507166ef6009a468	$p 80#谢谢你告诉我实情，@。其实也没什么大不了的。|你干了什么，山姆？！你这是怎么了？！$u
+Sam.2hearts.11	8dfbf3688be3f09a2d49210f147e3acf87e64e7d2a591c5ddc252803a0229b71	$p 81#我很生你的气。我真不明白你为什么要那样撒谎。$s|刚才的事，对不起。
+Sam.5hearts.09	9a3ff0a32a5888e0eee953293830d87144eb44cfc2ad27cb1a390c69b9da2c58	$q -1 null#你玩《草原之王》厉害吗？#$r -1 0 sam_event1#嗯，我玩过！#$r -1 0 sam_event2#我都通关了，还有一台这游戏的街机！#$r -1 0 sam_event3#我不玩街机，太浪费时间了。
+Sandy.Christmas2	dc5678c63fb936049599682006e3d7209049440ab9528607213e2731061a62da	节日快乐，亲爱的。祝你身体健康，也祝你的%farm农场来年春天一切顺利。$0
+Sandy.event1.TourWithSandy.24	9f8beb6588aa7050b2a393a0126e186823f8e31d3a1893a499efc5fa408e473c	$q -1 null#（我知道该说什么了）#$r -1 0 sandy_event2#咱们现在就往那边去吧！
+Sandy.event2.01	0c26e85521fd4a8da1135a44683b3520fc2560664ca9e265c674b437633dfdfd	嗨，@。我正……嗯……打算传送回城堡村的家。$0
+Scarlett.2hearts.05	577526bebf00455aff523988bbca59b161985b9ee602b96418b3cbe2437e0d71	$q -1 null#你也会看社区公告板吗？#$r -1 50 scarlett_event1#会啊，我经常接村民们的委托。#$r -1 25 scarlett_event2#我会看看最近有谁要过生日。#$r -1 25 scarlett_event3#想知道什么时候有节日，看公告板就很方便。#$r -1 -25 scarlett_event4#不怎么看。
+Scarlett.6hearts.21	c2520c266ed556ed5b77c812819185016cdcedc28f1c186cd58fc8fab453a04c	$q -1 null#说实话，你刚才是不是在偷听我说话？#$r -1 50 scarlett_event5#是的，对不起。#$r -1 -125 scarlett_event6#没有，你完全误会了！
+Scarlett.BlueMoonVineyard.000	dfb544644e7527ae9090f762e047ea37b1463713c3897b1f3e6cc7a52106bc07	嗨！今天我来帮索菲亚的忙。$1
+Scarlett.BlueMoonVineyard.007	dfb544644e7527ae9090f762e047ea37b1463713c3897b1f3e6cc7a52106bc07	嗨！今天我来帮索菲亚的忙。$1
+Scarlett.CharacterDialogue.001	310dfac07b1aaf6dab20dab8ac07917beef1e98b35ec02802da9dd1f0d3d6b3f	我现在特别想吃樱桃。$0#$e#樱桃可是我最喜欢的水果之一！$1#$b#我有个邻居，后院种着一棵很大的樱桃树。每到樱桃成熟的时候，他们都会送我们一篮。$0
+Scarlett.CharacterDialogue.002	1c539a6dbc2ac8142f7ec4df8adc5d801ff52ecfd4fac9e73798257a5f980239	说实话，我心里有点羡慕索菲亚的手工房。$0#$e#我爸爸人很好，愿意让我用车库里他的工作台做手工。$1#$e#我房里的缝纫机是家里一位老朋友用过后送给我的。$0#$b#用着挺好！$1
+Scarlett.Emerald.09	e12a43642a846ba072616993d096a5c416225fb4a29ffdb9ad2f0c6ad1db9deb	$q -1 null#我好像还没问过你。当农夫最让你开心的是什么？#$r -1 0 scarlett_event7#我喜欢能在自己的土地上随心所欲地发挥创意。#$r -1 0 scarlett_event8#看到田里种满了粮食，我心里很有成就感。#$r -1 0 scarlett_event9#我喜欢照顾农场里的动物。#$r -1 0 scarlett_event10#总有活要干。我喜欢让自己忙起来。
+Scarlett.EmeraldFarm.000	82df881513b639110bca0a71b7886dde24def1b9dc411df96dd0d128b40a5b7f	嗨！今天我在给苏珊干活儿。$1#$e#你有什么好玩的安排吗？$0
+Scarlett.FairhavenFarm.000	f64687d9a354ae73e84d307b3a0a0a6a9789d1c1215a9b10026605503c665725	安迪的房子真的翻新了吗？不知道以前是什么样子。$0
+Scarlett.MarriageDialogue.007	6ae97cefa06f1d47f33bcc0456d09cc9b5ec203516533155ea58ac47293e14d8	啦，啦，啦……$1#$e#我一唱歌，%kid1就来精神了！说不定长大后能成个出色的艺人呢。$0
+Scarlett.MarriageDialogue.008	cd9c6799c3496cfd62bbb8b55fb4100ae4c17d83e9cccdc6a76b22e254ab2939	你觉得%kid1会想要个弟弟或妹妹吗？$0#$e#家里只有一个孩子，有时候也挺孤单的……$7
+Scarlett.MarriageDialogue.009	d11c284b81e8c2f5d28bac568b0fc13566a375b694649c1eee707434c9560297	嗯……%kid2没有%kid1那么怕痒。$0#$e#希望以后不会拿这个来占便宜。$1
+Scarlett.MarriageDialogue.072	aa3526ecc634fcf2eeaa86e4842a47bc9ba4f88ac37703d36e37effc529bb560	今天过得怎么样，@？我今天可无聊了，平平淡淡，没什么事儿。$0
+Scarlett.MarriageDialogue.074	92fc12e777cac9fa6c688a31f2e9b1d6c9e3b06c93c3d1c8911ce155ddba02c6	你今天真好看，@。$0#$e#在农场干活儿还想一直漂漂亮亮的，可真不容易！
+Scarlett.MarriageDialogue.079	7ae6630002d4b8ce4d22b3e41b481b182c3f49ea940b6916e716ee9bad5b34fb	今天在山谷里看见什么有趣的事儿了吗，@？$0#$e#我这儿也还是老样子。$0
+Scarlett.MarriageDialogue.083	fdd13fa389e152bc3dfd1ab640be49fa0f266ad80e1c39cd6b130eb84417a897	今天不太想说话，@。请让我一个人待一会儿。$5
+Scarlett.funLeave.default	f4f393dea93a36c6f75b14df45f22420d1cea89305c5cece5994cd1b6c0ebd5d	嘿，我今天要出去办点事。晚点回来！$0
+Scarlett.funReturn.default	a685fcc10d9f77f299e16f9702ffd0cc15abfc42c9b6d7324a9c7416c0ea9e46	我累坏了，真想赶紧上床睡觉……$0
+Shane.Charlie.04	d3820297508b363af3ae7445f5b21bf716710281d9d1d6b640e48848a72e439e	%farm农场离咱们以前的家没多远，感觉却很不一样。$9#$b#在这儿我觉得脑子特别清醒，不会胡思乱想。$9#$b#这辈子有你和@就够了。$8
+Shane.MatureEvent.03	7995ba83398f4516d0ed4d8c9d4960502ba449a6c48765ae571d0ae80fbbb4fb	$q -1 null#（我该怎么说？）#$r -1 0 shane_event1#你在铁轨旁边做什么？#$r -1 0 shane_event2#你怎么一个人来这儿了？#$r -1 0 shane_event3#你看起来心事重重的。
+Sophia.12hearts1.02	e8f1e904188058b33469c1da70414ca068640afd23f3076d2f96652405ba7708	$q -1 null#你想吃点什么？#$r -1 0 sophia_event5#老样子！#$r -1 0 sophia_event6#给我个惊喜吧！#$r -1 0 sophia_event7#做点你爱吃的怎么样？
+Sophia.7hearts1.15	7f32dbb2375786e4a8e7581e722ffe104bc2d709d21727708bdc01b16cfdb866	$q -1 null#（我该怎么说？）#$r -1 0 sophia_event1#你把葡萄园经营得真好。#$r -1 0 sophia_event2#我想尽我所能帮你。
+Sophia.7hearts1.17	d0f108eed6a149b9a1b1cc72047337afe29c19dfc7c2ef1d5530cf35df5102e1	$q -1 null#（我该怎么说？）#$r -1 0 sophia_event3#当然，我会帮你的。#$r -1 0 sophia_event4#那我能得到什么回报吗？
+Sophia.CharacterDialogue.001	c252f95f938abf2f476702b02da4e372b46e611d7079ffbb89afc018d66d5c0e	呀！陌生人！$2#$e#等、等等。你不就是新来的农夫@吗？$0#$b#抱歉，我见到不认识的人会有点紧张……$1#$b#我叫索菲亚，是蓝月葡萄园的主人。$9#$e#嗯……那，回头见吧。$1
+Sophia.CharacterDialogue.002	d84cdb0a4fa78825d064a86611def00c125b563aeb3e9e3b44ac208b4b176683	哇，精灵石！这是我全世界最喜欢的东西。谢谢你！$1
+Sophia.CharacterDialogue.003	0bc0cd86edf5ab138c0c259fd1008c2a57fc6f26bdee12551d7cc1fa9ab8f0e9	抱歉，我不太喜欢跳舞。$2
+Sophia.CharacterDialogue.057	0b7e2d1c09ee3d7625753644b19e4c5e0673a9912d27db1533fa57ca5f41c41a	今天早上我画了眼线。$1#$q 4001/4002 makeup_followup#你觉得我这妆还行吗？#$r 3001 25 makeup_yes#你看起来很美。#$r 4002 -50 makeup_no#你不化妆也一样美。
+Sophia.CharacterDialogue.060	89ffa2c8d4feb5377d5636c94aaee7ec5a9aaa1cdc4207c369e9e41a85843b4a	$p 4001#我喜欢把自己打扮得漂漂亮亮的。$9#$b#嗯……这样我的心情会好一些。$1#$e#不知道海莉愿不愿意跟我一起化妆？$9
+Sophia.CharacterDialogue.086	deae71c16a8fa668bec8e1353b72d92493f8c59f05a36e1f3fa98952029e305f	你在%farm农场偶尔会觉得孤单吗？$0#$e#哦，嗯。我就是随便问问。$4
+Sophia.CharacterDialogue.125	a272002becfc15d62f630a0d6fbd5dbcbd48587d6c4a37faf3ad3dcc5ed3bce4	明天的展览会你要摆农产品展台吗？$0#$e#我一直很好奇你在%farm农场忙些什么！看来明天就能见识一下了！$9#$e#哦，嗯……我、我还是先走吧。再见。$0
+Sophia.Gift577	2aa9f2c69841d334b404f81a833f0f2d699594b275020b22fcafcd1ff05bec4d	哇，精灵石！这是我最喜欢的石头！真的太谢谢你了。$1
+Sophia.GreenRain	5cb3fc34fab6521212d3c7228e1a22a6e329eed29a40d8d588716e65f75c9bbf	今天这天气是、是怎么回事？电视和收音机都用不了了……$2
+Sophia.GreenRain2	4df9f620cae4caf4cca3c77facb08a9bd88ea88995030fca5925667237838f0b	我本来想看一集常追的节目，可电视上只有一片绿色的雪花点……$2
+Sophia.Marriage.000	66c3a102d81764480f16834b685bca8c02d38553442f947e0750fcbe4c215120	嘿，是你呀！我来看看酿酒桶。$9#$b#待会儿见？$1
+Sophia.Marriage.001	4908c9384b3ea2e84cb5624507f1f9569f608114ece1b8746d66571cb080524d	我还有好多事要做呢！$1#$b#祝你在%farm干农活儿顺利！这边我都安排好啦！$9
+Sophia.MarriageDialogue.001	1c4bfcae2c85376a7ec4d6fe640fcb9cbef096364728412ad4458252c9a228a7	和你一起住在这儿，我真的很开心。$1
+Sophia.MarriageDialogue.006	801efdf41a8295337194d64aa78201f67ee5487ee1ea6b7db26f27d144eb75ec	我一做鬼脸、发出怪声，%kid1就会笑。$9#$e#我就喜欢咱们家总是充满笑声！$8
+Sophia.MarriageDialogue.008	206ebda84b7f67050e17f0a88fd4f2b60fa4fb1c67971be9f83011f1d70534fb	%kid1在外面玩泥巴，我只好放了水给孩子洗澡。$0#$e#我有种预感，%kid1以后也会像咱们一样当农夫。$1
+Sophia.MarriageDialogue.009	68a223d000b099426d7378cc56d27447a41893798fada658a556776cbf144f83	我想给%kid1和%kid2搭个枕头城堡！你觉得他们会喜欢吗？$1#$e#反正我肯定喜欢。$9
+Sophia.MarriageDialogue.010	5675edbcb9901802a9985b70d60c448b813ee709dbd27e75b987ae149a69da6d	今天一早，我发现%kid2在翻我装角色扮演用品的抽屉。$0#$e#等%kid2再大点，说不定我们就能一起玩角色扮演了！$1
+Sophia.MarriageDialogue.011	a1cf8e9d2293296ab4db71bee30b62109fae022e9267ccf03eac8d698a3037b4	嘿！咱们最近找个时间，带%kid1和%kid2去鹈鹕镇的公园玩吧。$1#$b#一定很有意思！$9#$e#还可以去野餐！$1
+Sophia.MarriageDialogue.012	683f40f0e1413d60aa5812e962d9dce08687f7fb157c0f1b77617dcc26c5dae1	%kid1和%kid2相处得很好。$1#$e#咱们得让两个孩子都感受到爱！可别让他们互相吃醋。$1
+Sophia.NightMarket.001	8342f1e5fe59e75ce6a66534e076f0c7f0375ea9edf2aa8b8c9f35704e2990e2	我可能会找那个穿着讲究西装的男人买幅画。$1
+String.1012	1088cb55fb9eead1d5d26b1398130df0374153c89a729a97a0f0ab006bc7169b	抽屉锁上了。
+String.120	29cfe906692abdadb4458d895a78a4dd772d40bd06104fdf0ea293a253d1346a	门锁上了。
+String.301	1088cb55fb9eead1d5d26b1398130df0374153c89a729a97a0f0ab006bc7169b	抽屉锁上了。
+String.489	a14bb11856fdd8b8c9cea4c2b3cce1b1ea8821e6c34c766f8aa4761f679324bf	{{FarmName}}农场
+String.703	67287ad9f87d610f779d796c91ac3ea8c799f2db6da3ddaa26c3739b544c456d	这是一台平板电视。
+String.718	29cfe906692abdadb4458d895a78a4dd772d40bd06104fdf0ea293a253d1346a	门锁上了。
+String.724	67287ad9f87d610f779d796c91ac3ea8c799f2db6da3ddaa26c3739b544c456d	这是一台平板电视。
+String.751	67287ad9f87d610f779d796c91ac3ea8c799f2db6da3ddaa26c3739b544c456d	这是一台平板电视。
+String.765	1088cb55fb9eead1d5d26b1398130df0374153c89a729a97a0f0ab006bc7169b	抽屉锁上了。
+String.940	29cfe906692abdadb4458d895a78a4dd772d40bd06104fdf0ea293a253d1346a	门锁上了。
+Summit.Dialogue.Morris.02	fe7d427c1739788d461e51e19f104eb24221c87c1c13b5b52529ee20016fbc1a	你知道吗，我刚被派到这里时，觉得自己的事业倒退了一步。那已经是%year年多以前的事了。$0#$b#有点自尊心的乔家经理，谁会愿意来鹈鹕镇这种偏僻的小地方当负责人呢？$1
+Susan.2hearts.02	a109bd5150f8baf8846eaf14c18defbc4ea7b9204968c19f55262670623cd3a1	跟%farm农场比起来，翡翠农场算小的了。我都不敢想象要怎么打理那么大一片地。$0
+Susan.2hearts.05	27c0d7b44783fc30a4d103a204a503974f3e01ea565478936ad0570040b28d97	%farm农场有那么多地，要全用起来，恐怕非得靠自动化不可。$1#$b#我觉得光靠一个人可管不过来，除非再雇几个帮手。$0#$b#鹈鹕镇附近的农场大多规模不大，农夫自己就能忙得过来。可芊桦园那边的果园到了收获季，就得请季节工来帮忙。$1
+Susan.4hearts.04	984320d8120a4173be12eaa17a9385cdf290a36ce0ce324166ae6cd45a9e7bc4	哎呀，谢谢你，亲爱的。$0#$b#我在星露谷住了好多年。这些年，翡翠农场的规模可大了不少！$1#$b#看到你把%farm农场经营得越来越好，我也更有干劲了！$4
+Susan.CharacterDialogue.001	e3702bb271c4e52fc41b908b6f9a67285bc177d9f3c178f7a1b818810864e184	总算等到乔家把山崩落下的石头清走了。我和刘易斯费了好大的劲才让他们动手。$2#$b#可乔家就是不肯道歉……$3#$e#回头见，亲爱的。终于见到你了，真高兴！$1#$b#山谷里能再多一位农夫，真好。$4
+Susan.CharacterDialogue.002	95faca72258e7a947c33256f5f1b2b7fbfcc2e1b932e87db62a63bf9ff46d68e	我真羡慕罗宾的手艺。潘姆的新家就是她亲自设计的！$1
+Susan.CharacterDialogue.003	95faca72258e7a947c33256f5f1b2b7fbfcc2e1b932e87db62a63bf9ff46d68e	我真羡慕罗宾的手艺。潘姆的新家就是她亲自设计的！$1
+Susan.CharacterDialogue.004	72e8c2dde15f9fd70134b632089228993eff9c61eb1cff48ce83ea7961ddc517	我平时很少跟镇上的人一起出门。才刚出发就已经这么有意思了！$1
+Susan.CharacterDialogue.005	c4a7293586023472b6cba1fde7c85167dc97c7e368043a8f4bf387aedfa1ac28	今天可真是发生了不少事！$4
+Susan.CharacterDialogue.010	e3702bb271c4e52fc41b908b6f9a67285bc177d9f3c178f7a1b818810864e184	总算等到乔家把山崩落下的石头清走了。我和刘易斯费了好大的劲才让他们动手。$2#$b#可乔家就是不肯道歉……$3#$e#回头见，亲爱的。终于见到你了，真高兴！$1#$b#山谷里能再多一位农夫，真好。$4
+Susan.CharacterDialogue.022	daba8fb4150f1c82698a987e6bee9da60e6bd0fb6002500bec2ed4878770ff96	真高兴见到你，@。%farm农场怎么样了？$0#$e#听你这么说真好，亲爱的。我要是也像你这么有干劲就好了。$1
+Susan.Gift220	82bd9dc8f39d096552c410b26d5291c350da7e3b9b003c74be2b07c1abfb395b	哎呀……是巧克力蛋糕！谢谢你，亲爱的。我天生就对甜食没有抵抗力。$4
+Susan.Gift221	ddd5e06e68cecba413182e1d005b1b010a7d94457d203ec0cf9352829935a381	哎呀……是粉红蛋糕！谢谢你，亲爱的。我天生就对甜食没有抵抗力。$4
+Susan.GreenRainFinished	7867be862da1f19fd610f8745686ecf79b806502f5484a1046babc42c005fc45	我的小绿宝贝们从来没这么开心过！$4
+Susan.Intro.01	d512491cf1229662e1016bfc2b8fcc0032f85dae660f7871e97ceb53f0c79a37	你好！我是苏珊，铁路那边的翡翠农场是我开的。$4#$b#自从乔家引发那场山崩，我就一个人困在上头，闷得快受不了了。$0#$b#终于见到你了，真高兴，@。$1
+Susan.Intro.02	053513565ed04ef94ed862190155cd3fa57d0e0323171da2d7cbad1512405bd4	有空来翡翠农场坐坐吧！$1
+Susan.Intro.03	b3cc76a5897a4f51c434115aef7b276237284ce8c54980f74dcf2c6677d18854	总算等到乔家把山崩落下的石头清走了。我和刘易斯费了好大的劲才让他们动手。$2#$b#可乔家还是不肯道歉……$3#$e#回头见，亲爱的！$1#$b#山谷里能再多一位农夫，真好。$0
+Susan.cropMatured254	a75ba196fa76634d80123859d4aceac81ed5f8b9ed37289572771c6169a5b06e	刘易斯说，你在%farm种的甜瓜终于熟了！每次收获时，我都会留几个做粉红蛋糕。$0
+Susan.wonGrange	406f62274ca9dd34b2f3a957375a37937ca3fbc3d6d8cbcdd0f308347b0ac184	你的农产品展台让大家见识了你的本事，也看到了%farm的实力。亲爱的，这个冠军你当之无愧！$4#$e#明年翡翠农场可要跟你好好较量一番！$1
+Victor.CharacterDialogue.001	f1a7d4b4775835301fdc869f52842f6d65d4e1ebc59f822eb659c339bb138373	啊，你好！你就是%farm农场的新主人吧！$1#$b#我是维克多，很高兴认识你……你叫@，对吗？$3
+Victor.CharacterDialogue.040	bb41654cef93b95f9261ecc09ab93b7cf58016a1d293367b7a405a6af9903603	我从佩尔卡大学毕业已经有一阵子了。$6#$b#我妈一直催我找份工作，去哪儿都行。$2#$e#我知道自己得找份工作，可是……我只是……还需要一点时间。$2#$q 1001/1002 jobquestion_followup#我到现在还没找到工作，你会不会觉得我很懒？#$r 1001 50 jobquestion_no#你不懒，维克多。你需要多点时间，想清楚自己想做什么。看看我！我也是最近才摸到方向的。#$r 1002 0 jobquestion_neutral#你可以先找份兼职实习，试试自己喜不喜欢。至少这样你妈妈就不会再催你了吧？#$r 1002 -125 jobquestion_yes#说懒倒不至于，可是……维克多，你毕业都一年多了。
+Victor.CharacterDialogue.044	607c082dbcef98b10cd537bb1ad4b0b4f390c9497aa5d9c242e07d36c60c03fd	$p 1001#我得更努力地去追求梦想！$1|我得一个人好好想想，@。谢谢你陪我聊天。$6
+Victor.CharacterDialogue.045	643bf9d95a00041aabcbd2d91aa30c74be23ea67fe7566931d97cdf5e8d25096	最近我总想起以前在祖祖城的日子。那里真是……又乱又吵。$0#$e#住在山谷里，跟住在城里确实很不一样。$1#$q 3001/3002 city_followup#你会怀念住在城里的日子吗？#$r 3001 15 city_yes#会啊。#$r 3002 15 city_no#不会。
+Victor.CharacterDialogue.048	b3ef7114f44c00389cbc806dc7b7d18719894996873e33f0a8b3439166413ced	$p 3001#我很珍惜和你聊天的时光，@。$1|我很珍惜和你聊天的时光，@。$1
+Victor.CharacterDialogue.067	5d9fbd69ba99df3f52f54c9e1e5e3e1accd38a088a10147d2a3b2b8616252bed	见到你真好，@。今天我办成了不少事！希望你也一样。$1
+Victor.CharacterDialogue.093	61cc893a3e71da79c12bd06bc3e55c6f2c4c1676ef8961d33fa6724f39e10250	嗨，@。夏天这么热，你还吃得消吗？$1
+Victor.CharacterDialogue.121	80571e85767e0b024498239b1bdd33f67514f8d753cd0dab0a28624f04e92083	今天挺冷的。多穿点，@。$1
+Victor.CharacterDialogue.134	984b24361955fb53d63af95dd21b68251cec01fd2bb41a2ba77f0593c153cdf8	嘿，@！%farm农场的活儿干得怎么样了？$3#$e#那就好！$1
+Victor.CharacterDialogue.162	6dc10968c52d512736b90c261f82fed137f6548939282310661905ab7e62df77	嗨，@。今天可真冷啊。$0#$e#有空来家里坐坐吧。我给你煮杯咖啡。$1
+Victor.MarriageDialogue.005	5703353db77a7fcd3fe28d137cb5d6694fda8b3e90f48b13d491b0dc603c3d0f	你觉得%kid1长大后也会像你一样当农夫吗？$1#$e#我很希望%farm农场能在咱们家一直传下去。$3
+Victor.MarriageDialogue.006	cf81b55cb2285b2e7164f2aafefb4b5569d80ffc7839cf230512023ae21e3d1b	今天早上看着%kid1玩耍，我心里特别高兴。$3#$e#感觉这辈子做过的一切，都是为了这一刻。$1#$b#咱们真的一起有了自己的小家，@。$4#$e#我好爱你，这一点永远都不会变。$4
+Victor.MarriageDialogue.008	c2be5dce883ec4c7e1a6df44287ecb05092a1bfda71210aaab3b7c7a4ca7dafa	我妈想过几天来看看%kid1。可以吗？$3#$e#真高兴你愿意让我妈来做客。我这就告诉她！$1
+Victor.MarriageDialogue.009	8a8068394a21769790134c4e5a831ce32d49e4d7b40f584f2bce76859b72fc20	刚才%kid1朝我扔了个玩具。幸好我反应快得像忍者，一下就躲开了。$0#$e#好吧，其实正中我脸。我的反应速度更像树懒。$2
+Victor.MarriageDialogue.010	5014f9c8634684b105028265c0a2784667098bae97e2242aefc685c34a5ff349	我很高兴%kid2和%kid1相处得这么好。$1#$b#不然咱们可真要头疼了。$0
+Victor.MarriageDialogue.012	b9e502916944fc111658f359f41b17c384d00c496f23686299c323d70d63f229	昨天%kid2解开了一道谜题，@。$7#$b#我觉得%kid2将来或许会成为很有天赋的工程师或建筑师。$3#$e#什么谜题？就是……把星形积木塞进星形小孔的那种。不过……你懂我意思吧。$0
+Victor.MarriageDialogue.013	7919ba53810347a4fc20abe10f5be37290eb5802c5e9802a27c0cbe7405cc06d	今天早上%kid2和%kid1把房间弄得乱七八糟。那场面，嗯……还真壮观。$0#$e#别担心，@。我都收拾好了。$1
+Victor.MarriageDialogue.014	ca4aa3a598368c032ea2fbdd76254caf931ae3bfbc16ae19b02066b948f068ac	我又给%kid1和%kid2买了些尿布。你就不用操心啦，@！$3#$e#我爱你！$4
+Victor.MarriageDialogue.061	215340a706ccc3a8a05a7d7ac85088f278efcd9fb59b38e7c31372a9ef2c52dc	今天早上我在新闻里听到%farm农场的消息了！$1#$b#你发往祖祖城的货物，是他们这几年来收到的品质最好的一批货之一！$3#$e#亲爱的，我真为你骄傲！$4
+Victor.MarriageDialogue.062	eb100c08418e39d79b89ae0849a4408588a7dc8cf9070702cde2b7e51380e499	%pet让我想起了我家那只猫，杜威。$6#$b#看得出来，你把%pet照顾得很好。$3
+Vincent.Event.04	6cab12700381d4aa00c961478580d71a36905316a3372edad9f8900610e6d3cf	$q -1 null#（我该怎么说？）#$r -1 0 vincent_event1#把它们卖了，能很快赚点钱。#$r -1 0 vincent_event2#我看见你在潮池边，想来打个招呼。
+Willy.Event1.10	208324341c10744d32a2b70c87f3dabe61beb7ccdea01c1ded4d727cef45f1ef	$q -1 null#最近鱼钓得怎么样啊？#$r -1 0 willy_event1#我偶尔会去钓一钓。#$r -1 0 willy_event2#我一有机会就去钓鱼。#$r -1 0 willy_event3#我有段时间没碰过鱼竿了。
+Winery.Unlocked.1	be7e5d5887d6332eb1efc7599bbd763798b7634cc68ae6fd751a6a4edcb8ba15	早上好，@。这几个季节下来，%farm酿了不少酒啊！你可以考虑建座酿酒厂。$0#$b#我自作主张帮罗宾弄到了建筑图纸。不过先提醒你，造价可不便宜！$1
+Wizard.8hearts.14	a8954d92d21e9eac50c343a9a30fb11d91eb11305cbbb5a5eeda93dd327f8dd8	$q -1 null #我刚才是不是毫无威严可言？你是不是很想笑？ #$r -1 0 wizard_event3#
+Wizard.8hearts.15	deae6828c6e421e131e3d2787db6c25c0031c5786fa9fe2f698cd90adb0610fb	我压根没这么想过。#$r -1 0 wizard_event4#
+Wizard.8hearts.16	ee347392d075b70eae6d37be2968606dcf2b34f7ba7e4a4393d3dea064f29ac3	说实话……是的，特别想笑。
+Wizard.funLeave.12	a90de00b82750b46ffa9772318455b11a81921fc2cace826d9ac7c3147906a68	学习魔法很费功夫，但也能带来不少收获。$0
+Wizard.funLeave.35	99d19509407da846ea90416dc4a98fec827c54c0d92aa0bac9df4825c03b307c	我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funLeave.36	99d19509407da846ea90416dc4a98fec827c54c0d92aa0bac9df4825c03b307c	我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funLeave.37	99d19509407da846ea90416dc4a98fec827c54c0d92aa0bac9df4825c03b307c	我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funLeave.Fall_13	7a7c96616481fc3a13e1c9a3eae4ae992dec0bbb32eb1c9c9d3e379dd94cfff4	$query PLAYER_HAS_SEEN_EVENT Current 5978924#今天我要考考摩根调制魔药的本事。我很看好这孩子。#0#$e#以蘑菇为主料的魔药有个好处，就算配错了，也几乎不会反噬。|我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funLeave.Fall_7	6bed77bdaccaca406f70cd8d95ea9ddd4f9a09986a37dd208ec299b04031772f	$query PLAYER_HAS_SEEN_EVENT Current 5978924#我能感受到摩根的成长。我为这孩子感到骄傲。#$e#不过还有很多东西要学。|我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funLeave.Spring_7	61cc286685cd9a108accf6e0f0429374ef1d2f11c2e619d3eb1c10c12e73b46d	$query PLAYER_HAS_SEEN_EVENT Current 5978924#今晚我会和摩根在森林深处冥想一整夜，就不回家了。#$e#你要是愿意，也可以来。$1|我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funLeave.Summer_2	6ef89130ed6834c36e4e30da9975d6a28b4f8c8d32c1e98af4476c2b1ac809cb	$query PLAYER_HAS_SEEN_EVENT Current 5978924#我今天要教摩根调制魔药。$0#$e#要调制出上好的药水，关键在于原料。$0|我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funLeave.Summer_7	72f1b67f1d92f0f00809ed3f808afb62ebf2f2a7decb2d3454c78f09b16d4f67	$query PLAYER_HAS_SEEN_EVENT current 5978924#今天我要去森林里教摩根如何与自然融为一体。$0#$e#我正好知道一个绝佳的地方……$1|我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funLeave.Winter_2	7bf6a75f0854f54c1e63f20053f1d3f22d552e8ba5eb6bed533bd644fcea4c2b	$query PLAYER_HAS_SEEN_EVENT Current 5978924#今天我和摩根要调制魔药。$0#$e#现代医学和魔药的效果差不多。不过魔法总少不了一些超自然的成分……$0#$b#还有意外的惊喜。$1|我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funLeave.Winter_26	7dbe283aaf881d08978afa03fc420e60de670d92500c55351429850d27250940	$query PLAYER_HAS_SEEN_EVENT Current 5978924#今天我要在树林里教摩根一种从树木中汲取魔力的新方法。#$e#这是一种冥想技巧，需要绝对的安静，平时很难做到。不过冬天的积雪会吸收大部分噪声。$0#$b#冬天带来的宁静让我们更容易静下心来，与森林交流。|我得出去办几件和魔法有关的事。我保证，晚饭前一定回来。$0
+Wizard.funReturn.29	a90de00b82750b46ffa9772318455b11a81921fc2cace826d9ac7c3147906a68	学习魔法很费功夫，但也能带来不少收获。$0
+Wizard.funReturn.30	a90de00b82750b46ffa9772318455b11a81921fc2cace826d9ac7c3147906a68	学习魔法很费功夫，但也能带来不少收获。$0
+Wizard.funReturn.39	da49d4e2d3bdc52515c72ff791cf6df1e326ecb8a0296b35dcc4a7764e3b0424	我今天消耗了大量魔力。好好休息一阵对我有好处。$0
+Wizard.funReturn.40	da49d4e2d3bdc52515c72ff791cf6df1e326ecb8a0296b35dcc4a7764e3b0424	我今天消耗了大量魔力。好好休息一阵对我有好处。$0
+Wizard.funReturn.41	da49d4e2d3bdc52515c72ff791cf6df1e326ecb8a0296b35dcc4a7764e3b0424	我今天消耗了大量魔力。好好休息一阵对我有好处。$0
+Wizard.funReturn.42	da49d4e2d3bdc52515c72ff791cf6df1e326ecb8a0296b35dcc4a7764e3b0424	我今天消耗了大量魔力。好好休息一阵对我有好处。$0
+Wizard.funReturn.54	5c0dd6f66ce106356801dca7a3dab07fd4bbbe1b728ae8e356be46600ef7ab04	欢迎回家，@。希望你今天没把自己累坏。$0
+Wizard.funReturn.55	5c0dd6f66ce106356801dca7a3dab07fd4bbbe1b728ae8e356be46600ef7ab04	欢迎回家，@。希望你今天没把自己累坏。$0
+Wizard.funReturn.Fall_13	fefb1353416e3ebf92c49649043a84bc9fa887cb5e809b9c587241aed1c862aa	$query PLAYER_HAS_SEEN_EVENT Current 5978924#啊，我今天过得怎么样？可精彩了！今天上魔药课时，摩根的表现超出了我的预期。$0#$e#亲爱的，你今天过得也顺利吧？$1|回到这个美好的家真好。$1
+Wizard.funReturn.Spring_18	846bb58c48870139863170d3e3a4ad6955229124eb365ac6c9b09ba90ff133fb	$query PLAYER_HAS_SEEN_EVENT Current 5978924#摩根还有很多东西要学。$0#$e#这孩子的魔法天赋惊人。我只需稍加引导。$0|回到这个美好的家真好。$1
+Wizard.funReturn.Summer_2	fc29d9d7ae46467fc2704e1b027ddaeb789c048a2190ad2e223931bf25c6fecc	$query PLAYER_HAS_SEEN_EVENT Current 5978924#晚上好，亲爱的。我很高兴地宣布，我们今天没有把塔炸掉。#$e#全靠我在最后一刻阻止了摩根把两种魔法元素混在一起……$0|回到这个美好的家真好。$1
+big-craftables.amethyst-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.aquamarine-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.backpack.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.big-foliage.description	ad05944ce5a20fb9f2902f4192e67aad701b41f14c4bd8a4fece6ab175d16d4c	一件用来装饰农场的摆设。放在室外时，外观会随季节变化。
+big-craftables.bone-node-1.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.bone-node-2.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.cinder-shard-node-1.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.cinder-shard-node-2.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.clay-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.coal-box.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.copper-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.corn-crop-stage-1.description	f77775d43ebcab56a14a56a5cf4473e490a7c48f5f97c91b32080ee54dd3c5c1	装饰用的作物。放在室外时，会随季节生长。
+big-craftables.corn-crop-stage-2.description	f77775d43ebcab56a14a56a5cf4473e490a7c48f5f97c91b32080ee54dd3c5c1	装饰用的作物。放在室外时，会随季节生长。
+big-craftables.corn-crop-stage-3.description	f77775d43ebcab56a14a56a5cf4473e490a7c48f5f97c91b32080ee54dd3c5c1	装饰用的作物。放在室外时，会随季节生长。
+big-craftables.curly-foliage.description	ad05944ce5a20fb9f2902f4192e67aad701b41f14c4bd8a4fece6ab175d16d4c	一件用来装饰农场的摆设。放在室外时，外观会随季节变化。
+big-craftables.danger-sign.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.diamond-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.dwarf-cheste.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.dwarf-cushion.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.dwarf-table.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.emerald-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.empty-pot.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.foliage.description	ad05944ce5a20fb9f2902f4192e67aad701b41f14c4bd8a4fece6ab175d16d4c	一件用来装饰农场的摆设。放在室外时，外观会随季节变化。
+big-craftables.frozen-geode-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.frozen-stone-1.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.frozen-stone-2.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.frozen-stone-3.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.frozen-stone-4.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.gem-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.geode-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.gold-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.ice-crystal-1.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.ice-crystal-2.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.ice-crystal-3.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.iridium-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.iron-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.jade-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.large-wood-barrel-l.description	fde089bb625980328b2590c41b491ed8e76f42cf5b822d2fbb7bda06f43695b3	一件用来装饰农场的摆设。正好从中间切成了两半。
+big-craftables.large-wood-barrel-r.description	fde089bb625980328b2590c41b491ed8e76f42cf5b822d2fbb7bda06f43695b3	一件用来装饰农场的摆设。正好从中间切成了两半。
+big-craftables.little-machine.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.little-shrub.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.log-pile.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.magma-geode-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.magma-stone-1.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.magma-stone-2.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.meteorite-l.description	fde089bb625980328b2590c41b491ed8e76f42cf5b822d2fbb7bda06f43695b3	一件用来装饰农场的摆设。正好从中间切成了两半。
+big-craftables.meteorite-r.description	fde089bb625980328b2590c41b491ed8e76f42cf5b822d2fbb7bda06f43695b3	一件用来装饰农场的摆设。正好从中间切成了两半。
+big-craftables.moving-box.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.mystic-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.omni-geode-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.ordinary-mushroom.description	ad05944ce5a20fb9f2902f4192e67aad701b41f14c4bd8a4fece6ab175d16d4c	一件用来装饰农场的摆设。放在室外时，外观会随季节变化。
+big-craftables.potted-plant.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.radioactive-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.ruby-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.shrub.description	ad05944ce5a20fb9f2902f4192e67aad701b41f14c4bd8a4fece6ab175d16d4c	一件用来装饰农场的摆设。放在室外时，外观会随季节变化。
+big-craftables.sign-of-yoba.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.small-barrel.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.small-foliage.description	ad05944ce5a20fb9f2902f4192e67aad701b41f14c4bd8a4fece6ab175d16d4c	一件用来装饰农场的摆设。放在室外时，外观会随季节变化。
+big-craftables.small-opened-barrel.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.stone-1.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.stone-2.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.stone-3.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.stone-4.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.stone-5.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.stone-6.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.tall-mushroom.description	ad05944ce5a20fb9f2902f4192e67aad701b41f14c4bd8a4fece6ab175d16d4c	一件用来装饰农场的摆设。放在室外时，外观会随季节变化。
+big-craftables.tied-log-pile.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.topaz-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.tree-stump.description	ad05944ce5a20fb9f2902f4192e67aad701b41f14c4bd8a4fece6ab175d16d4c	一件用来装饰农场的摆设。放在室外时，外观会随季节变化。
+big-craftables.volcanic-copper-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.volcanic-iron-node.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.volcanic-stone-1.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.volcanic-stone-2.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.volcanic-stone-3.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.wood-barrel.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+big-craftables.wood-crate.description	3f9da4fdb9a928915369ee46584e3ff011fb0eaae42c6c728b7551ac3df651a4	一件用来装饰农场的摆设。
+event-2468001.04	0af30347adbd9bbef5e3f0b4fae7a6d629b8a44d931075f0f42e734fda7dc2e2	$q -1 null#星露谷有着怎样的历史呢？……#$r -1 0 gunther_event1#这里曾经存在过其他文明。#$r -1 0 gunther_event2#这里曾处处充满魔法。#$r -1 0 gunther_event3#一段充满暴力的过去……#$r -1 0 gunther_event4#我掌握的线索还不足以下结论。
+object.big-conch.description	cd6b28e17703c5aef58c56e53ba44d86ff59158964d55b03c5d631ab0e81f7bd	把它贴在耳边，就能听到大海的声音。
+object.birch-seed.description	4e78e31f79606363911cb5de3356ccb399215bb074b2aa1c65e568bc09258457	种下后可以长出一棵桦树。
+object.birch-syrup.description	2549ad27a63a6ddbb73bc94270dc68296277f37d79a7dd6269008c76a05fc12e	一种少见的浓郁糖浆，带有类似焦糖的风味。
+object.birch-water.description	b67c38e6f5eb91d01c46fd8f2fa471183974f475059f6151cac04c1bb794bce2	喝起来有一丝甜味。
+object.cucumber.description	43605a27303239c11983da0777d789257a10839e67e5d360241ac7f8beaefc11	口感爽脆，清新解渴。
+object.fir-cone.description	a8ed38149c950948276c934f385f765c6ff46f406d9f40c6d7a527270a912ea6	种下后可以长出一棵冷杉。
+object.fir-wax.description	849a02bfd186098c16aa32e87f95d6b5328580ac226190eea18344e263e9487e	从冷杉树液中提取的油亮物质。
+object.goldenrod.description	073ea8c262f50225a2be88e5a7902dfbd732beb6b2f51d977d3dbf9bb9307de6	上面沾满了香甜的花蜜。
+object.moneybag.description	9a9119f1d0dd95cc61aaa83a9afc25e5cde90f0f1441abcc37a56cd9e9a89413	一只装满金币的布袋。
+object.nectarine.description	402fe87beadba8079b4a8fe51bceb1c665e05d464378e56cd1a94cb565cc26de	多汁又美味。
+object.pear.description	f42a0e64450b4c6e0b1d888b14c32f699a29fbcf23412099ed49d412c329e461	一种香甜绵软的水果，常用于烘焙。
+object.persimmon.description	003b05d8cf8683be1af5aee71459fa94dfaeb523ec1d610dd632b01c80fa323d	一种香甜中略带酸味的水果。
+object.seed-cookie.description	fd203a0b179dc19b4d075b284d2811454fcd560abdaf45146ab997253bde258a	营养丰富、口感酥脆的点心，能让人迅速补充能量。
+object.snatcher-worm.description	c48e1055012f902100e2b469959ed1236e1b87fda5bfec1c87a590aca6810e86	它那对巨大的颚强劲有力，足以咬碎岩石。
+object.stamina-capsule.description	2c48a151e646df09f96664ecd6694f906db93bace300a09691b5d5cc1748c542	能让身体振作起来，效果持续一整天。
+object.thistle.description	c42cc3b528184a89ba207d835d471132bfb95dd74356737c0590f931370fc08d	山地常见的一种花。
+object.winter-star-rose.description	7329a7c81be622fc88b1aa1d21654af6a652d22e89c1b24f1e011f241cc99202	一朵带着甜味和薄荷清香的花。
+victor3hearts.01	726ed53535ae5227e9bb26131c938788f56d265468e5f66280930412884529d4	你好，@！我看你是来希尔沃特桥逛逛的吧。$1#$b#我正在做些计算，看看这座桥的结构是否稳固。$3
+victor6hearts.10	cdd9713f12a281a09c8c9f830648c3a308d4f11fcb05c6f3b72ce4e439bec5f2	嗨，@。谢谢你那天在公园陪我聊天。你很会倾听。$6
+victor6hearts.FindYourPassion.03	935f4f3f890c0ea94afe7f254756857e491dcc5d95fa73962a8b26b35b1e2cec	我相信自己很快就能想明白，@。$3#$e#谢谢你听我说完。回头见。$1
+weapon.tempered-galaxy-dagger.description	e5cd74e64cc995147527da4e63920c41d33bf2b6189787665e0790f32b83f7c7	宇宙之力在你体内流动，赋予你强大的力量和防御能力。
+weapon.tempered-galaxy-hammer.description	e5cd74e64cc995147527da4e63920c41d33bf2b6189787665e0790f32b83f7c7	宇宙之力在你体内流动，赋予你强大的力量和防御能力。
+weapon.tempered-galaxy-sword.description	e5cd74e64cc995147527da4e63920c41d33bf2b6189787665e0790f32b83f7c7	宇宙之力在你体内流动，赋予你强大的力量和防御能力。
+winterstar.claire.2	23afc3caa0649c7c1534f4fb37d1b0d49d28d3cefaeb3e16c372ef3ff3ebe853	能和你一起在%farm农场过这么美好的日子，我很感激……$1

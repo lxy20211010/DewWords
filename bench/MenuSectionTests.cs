@@ -192,6 +192,12 @@ sealed partial class Check
             CheckThat(MenuLookup.Supports(menu,true),"event menu "+menu.GetType().Name);
         CheckThat(!MenuLookup.Supports(Empty<NamingMenu>(),true)&&!MenuLookup.Supports(Empty<StrengthGame>(),true),
             "leave event input and minigames alone");
+        var foreign=Empty<DialogueBox>();
+        CheckThat(!MenuLookup.Supports(foreign)&&MenuLookup.Supports(foreign,true,true)&&
+            !MenuLookup.Supports(null,false,true)&&!MenuLookup.Supports(Empty<StrengthGame>(),true,true),
+            "Chinese UI may open a reader on dialogue, never on the HUD or event minigame");
+        foreign.transitioning=true;
+        CheckThat(!MenuLookup.Supports(foreign,false,true),"skip transitioning dialogue in Chinese UI");
         foreach(var menu in new IClickableMenu[]{Empty<GeodeMenu>(),Empty<ForgeMenu>(),Empty<TailoringMenu>(),
             Empty<CraftingPage>(),Empty<ItemGrabMenu>(),Empty<JunimoNoteMenu>(),Empty<PondQueryMenu>()}){
             Begin(menu);

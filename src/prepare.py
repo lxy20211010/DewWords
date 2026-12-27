@@ -4,6 +4,8 @@ from pathlib import Path
 root=Path(__file__).resolve().parent
 env=Path(sys.argv[sys.argv.index('--inputs')+1]) if '--inputs' in sys.argv else root.parent
 env_rules=root.parent/'lexicon'
+sys.path.insert(0,str(env_rules))
+from word_index import pack
 out=root/'assets'
 out.mkdir(exist_ok=True)
 atlas=out/'type.bin'
@@ -53,12 +55,61 @@ def write_type(glyphs,charset):
             data.write(glyph.pack(code,width,bitmap))
     print(len(glyphs),'glyphs')
 
-if '--ipa-only' in sys.argv or '--glyphs-only' in sys.argv:
+def read_type():
     raw=atlas.read_bytes()
     glyphs={c:(w,b) for c,w,b in glyph.iter_unpack(raw[4:])}
     if len(glyphs)!=struct.unpack_from('<I',raw)[0]:
         raise ValueError('Invalid glyph count')
-    write_type(glyphs,extra_characters() if '--glyphs-only' in sys.argv else set())
+    return glyphs
+
+if '--ipa-only' in sys.argv or '--glyphs-only' in sys.argv:
+    write_type(read_type(),extra_characters() if '--glyphs-only' in sys.argv else set())
+    sys.exit()
+
+def pack_words(words):
+    return pack(b'DWL',((w,tag+'|'+sense) for w,(tag,sense) in sorted(words.items())))
+
+def overrides(path):
+    for row in path.read_text(encoding='utf8').splitlines():
+        if not row or row.startswith('#'):continue
+        pos,data=row.split('|')
+        for pair in data.split():
+            word,meaning=pair.replace('~',' ').split('=')
+            yield word,(pos,meaning)
+
+def translate(translation):
+    for line in translation.split('\\n'):
+        m=re.match(r'^(n|vi|vt|v|pron|adv|a|adj|prep|interj|conj|int|num|aux|det|art)\.\s*(.+)',line)
+        if not m:continue
+        tag={'vi':'v','vt':'v','a':'adj','interj':'int'}.get(m[1],m[1])+'.'
+        senses=[]
+        s=re.sub(r'\([^)]*\)|（[^）]*）|\[[^\]]*\]','',m[2])
+        for segment in re.split('[；;，,、/]',s):
+            x=segment.strip(' 。')
+            if not re.search(r'[\u4e00-\u9fff]',x) or re.search(r'复数|分词|过去式|单数|网络|缩写|时态|第.*人称|生物学|[<>{}]',x) or len(x)>13:continue
+            if x not in senses:senses.append(x)
+            if len(senses)==2:break
+        if senses:
+            return tag,'，'.join(senses) if sum(map(len,senses))<=13 else senses[0]
+
+if '--extension-only' in sys.argv:
+    from extension import expand
+    from word_index import records
+    core={key.decode('ascii') for key,_ in records((out/'lex.bin').read_bytes(),b'DWL')}
+    glyphs=set(map(chr,read_type()))
+    reviewed=dict(overrides(env_rules/'extra-words.txt'))
+    extra=expand(env/'ecdict.csv',core,glyphs,reviewed,translate)
+    # Keep dialogue spellings exact. Never derive new words from misspellings or NPC names.
+    seen=set(reviewed)
+    for word,entry in overrides(env_rules/'mod-words.txt'):
+        if (word in core or word in seen or not word or word!=word.lower() or
+                not all(entry) or set(''.join(entry))-glyphs):
+            raise ValueError(f'Duplicate, invalid or unrenderable mod entry: {word} {entry}')
+        seen.add(word)
+        extra[word]=entry
+    index=pack_words(extra)
+    (out/'extra.bin').write_bytes(index)
+    print(len(extra),'additional entries',len(index),'bytes')
     sys.exit()
 
 def frequencies(name):
@@ -70,13 +121,6 @@ def frequencies(name):
 corpora={name:frequencies(name+'.tsv') for name in ('formcounts','extraforms','festivalforms')}
 forms=corpora['formcounts']
 targets=set().union(*corpora.values())
-def overrides(path):
-    for row in path.read_text(encoding='utf8').splitlines():
-        if not row or row.startswith('#'):continue
-        pos,data=row.split('|')
-        for pair in data.split():
-            word,meaning=pair.replace('~',' ').split('=')
-            yield word,(pos,meaning)
 words=dict(overrides(root/'core.txt'))
 for v,zh in [('pick','取回，捡起'),('drop','把东西送到，放下')]:
     for ob in ('it','them','him','her','me','us','you'):
@@ -102,20 +146,6 @@ for w in targets | words.keys():
 raw={}
 def common(d):
     return d.isdigit() and 0<int(d)<=9000
-def translate(translation):
-    for line in translation.split('\\n'):
-        m=re.match(r'^(n|vi|vt|v|pron|adv|a|adj|prep|interj|conj|int|num|aux|det|art)\.\s*(.+)',line)
-        if not m:continue
-        tag={'vi':'v','vt':'v','a':'adj','interj':'int'}.get(m[1],m[1])+'.'
-        senses=[]
-        s=re.sub(r'\([^)]*\)|（[^）]*）|\[[^\]]*\]','',m[2])
-        for segment in re.split('[；;，,、/]',s):
-            x=segment.strip(' 。')
-            if not re.search(r'[\u4e00-\u9fff]',x) or re.search(r'复数|分词|过去式|单数|网络|缩写|时态|第.*人称|生物学|[<>{}]',x) or len(x)>13:continue
-            if x not in senses:senses.append(x)
-            if len(senses)==2:break
-        if senses:
-            return tag,'，'.join(senses) if sum(map(len,senses))<=13 else senses[0]
 freq=set()
 with open(env/'ecdict.csv',encoding='utf-8-sig',newline='') as f:
     for d in csv.DictReader(f):
@@ -153,9 +183,6 @@ for name,counts in corpora.items():
     required=missed if name=='festivalforms' else {w for w in missed if '-' in w}
     if required:
         raise ValueError('Review missing words in '+name+': '+', '.join(sorted(required)))
-items=sorted(words.items())
-records=bytearray()
-offsets=[]
 charset=set(map(chr,range(32,127)))|set('’？！……，；。·、—（）查无释义暂未收录对话发音单词整句当前英文切换示例关闭读音系统语音未找到请安装英语包已开启暂停按住再试分开左键返回谷语鼠标移到词上查看释义朗听慢速下一条空格游戏使用可在设置中将语言改为英文需要')
 charset.update('十字键选词整页慢读松开退出按住查词方向换行')
 charset.update('其他义…')
@@ -165,12 +192,10 @@ for name in ('dialogue','neighbors','phrases','evidence'):
         if row and not row.startswith('#'):
             charset.update(''.join(row.split('\t')[-4:]))
 charset.update(extra_characters())
-for w,(part,cn) in items:
-    offsets.append(len(records))
-    records.extend((w+'\0'+part+'|'+cn).encode())
+for part,cn in words.values():
     charset.update(cn)
-offsets.append(len(records))
-(out/'lex.bin').write_bytes(b'DWL1'+struct.pack('<I',len(items))+struct.pack('<%dI'%len(offsets),*offsets)+records)
-print(len(items),'entries',len(records),'bytes')
+index=pack_words(words)
+(out/'lex.bin').write_bytes(index)
+print(len(words),'entries',len(index),'bytes')
 if '--lex-only' in sys.argv:sys.exit()
 write_type({},charset)

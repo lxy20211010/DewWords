@@ -1,40 +1,69 @@
 using System;
-using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
 namespace DewWords;
 
-// One packed index format for sorted ASCII keys and UTF-8 values. No string table at startup.
+// Both file versions use sorted ASCII keys and UTF-8 values. Expand only the
+// positions on load so binary searches never need to decode record lengths.
 internal sealed class WordIndex
 {
-    private readonly byte[] file;
-    private readonly int first;
-    public readonly int Count;
-    public WordIndex(string path,string magic)
+    private readonly byte[] data;
+    private readonly int[] offsets;
+    public int Count=>offsets.Length-1;
+    public WordIndex(string path,string kind,HashSet<int>? phraseStarts=null)
     {
-        file=File.ReadAllBytes(path);
-        if(file.Length<12||!file.AsSpan(0,4).SequenceEqual(Encoding.ASCII.GetBytes(magic)))throw new InvalidDataException("Invalid word index");
-        Count=Read(4);
-        if(Count<1||Count>1000000)throw new InvalidDataException("Invalid word count");
-        first=12+4*Count;
-        if(first>file.Length||Pos(0)!=first||Pos(Count)!=file.Length)throw new InvalidDataException("Truncated word index");
-        for(int i=0;i<Count;i++){
-            int start=Pos(i),end=Pos(i+1);
-            if(end<=start||end>file.Length||Array.IndexOf(file,(byte)0,start,end-start)<=start)
-                throw new InvalidDataException("Invalid word record");
+        using var reader=new BinaryReader(File.OpenRead(path));
+        string header=Encoding.ASCII.GetString(reader.ReadBytes(4));
+        bool compact=header==kind+"2";
+        if(!compact&&header!=kind+"1")throw new InvalidDataException("Invalid word index");
+        int count=reader.ReadInt32();
+        if(count is <1 or >1000000)throw new InvalidDataException("Invalid word count");
+        long size=reader.BaseStream.Length-reader.BaseStream.Position-(compact?count:4*(count+1));
+        if(size<2*count||size>(compact?byte.MaxValue*count:Array.MaxLength))throw new InvalidDataException("Invalid word index size");
+        offsets=new int[count+1];
+        data=new byte[(int)size];
+        if(compact){
+            // Borrow the payload buffer for the length table before loading its contents.
+            ReadFully(reader,data.AsSpan(0,count));
+            for(int i=0;i<count;i++)offsets[i+1]=offsets[i]+data[i];
+        }else{
+            for(int i=0;i<=count;i++)offsets[i]=reader.ReadInt32();
+        }
+        if(offsets[0]!=0||offsets[count]!=size)throw new InvalidDataException("Truncated word index");
+        ReadFully(reader,data);
+        for(int i=0;i<count;i++){
+            int start=offsets[i],end=offsets[i+1];
+            if(end<=start||end>data.Length)throw new InvalidDataException("Invalid word position");
+            var record=data.AsSpan(start,end-start);
+            // A space before the key terminator is only possible in a phrase.
+            int split=record.IndexOfAny((byte)0,(byte)' ');
+            if(split<=0)throw new InvalidDataException("Invalid word record");
+            if(record[split]==0)continue;
+            int keyEnd=record.IndexOf((byte)0);
+            if(keyEnd<0)throw new InvalidDataException("Invalid phrase");
+            // A common first word alone ("a", "the", "in") admits too many probes.
+            int next=record[(split+1)..keyEnd].IndexOf((byte)' ');
+            int pairEnd=next<0?keyEnd:split+1+next;
+            phraseStarts?.Add(Encoding.ASCII.GetString(record[..pairEnd]).GetHashCode());
         }
     }
-    private int Read(int offset)=>BinaryPrimitives.ReadInt32LittleEndian(file.AsSpan(offset,4));
-    private int Pos(int i)=>first+Read(8+i*4);
+    private static void ReadFully(BinaryReader reader,Span<byte> remaining)
+    {
+        while(!remaining.IsEmpty){
+            int read=reader.Read(remaining);
+            if(read==0)throw new EndOfStreamException();
+            remaining=remaining[read..];
+        }
+    }
     public int Find(ReadOnlySpan<char> key)
     {
         int lo=0,hi=Count-1;
         while(lo<=hi){
-            int mid=(lo+hi)>>1,p=Pos(mid),j=0;
-            while(j<key.Length&&file[p+j]==key[j])j++;
-            int diff=(j<key.Length?key[j]:0)-file[p+j];
+            int mid=(lo+hi)>>1,p=offsets[mid],j=0;
+            while(j<key.Length&&data[p+j]==key[j])j++;
+            int diff=(j<key.Length?key[j]:0)-data[p+j];
             if(diff==0)return mid;
             if(diff>0)lo=mid+1;else hi=mid-1;
         }
@@ -42,37 +71,55 @@ internal sealed class WordIndex
     }
     public ReadOnlySpan<byte> Value(int id)
     {
-        int s=Pos(id),end=Pos(id+1);
-        int a=Array.IndexOf(file,(byte)0,s,end-s)+1;
-        return file.AsSpan(a,end-a);
+        var record=data.AsSpan(offsets[id],offsets[id+1]-offsets[id]);
+        return record[(record.IndexOf((byte)0)+1)..];
     }
 }
 
 internal sealed class Lexicon
 {
     private readonly WordIndex words;
+    private readonly WordIndex? extra;
+    private readonly HashSet<int> phraseStarts=new();
+    internal bool StartsPhrase(ReadOnlySpan<char> pair)=>phraseStarts.Contains(string.GetHashCode(pair));
     internal readonly WordIndex? Sounds;
     internal readonly ContextIndex? Context;
-    public int Count=>words.Count;
-    public Lexicon(string path,Action<string>? warn=null)
+    public int Count=>words.Count+(extra?.Count??0);
+    public Lexicon(string path,Action<string>? warn=null,Func<string,bool>? isLoaded=null)
     {
-        words=new WordIndex(path,"DWL1");
+        words=new WordIndex(path,"DWL",phraseStarts);
         string dir=Path.GetDirectoryName(path)!;
-        try{Context=new ContextIndex(Path.Combine(dir,"context.bin"));}
+        // Load only when preparing the reader. Page construction may run inside Draw,
+        // so even an uncommon first miss must never touch disk.
+        string extension=Path.Combine(dir,"extra.bin");
+        if(File.Exists(extension)){
+            try{extra=new WordIndex(extension,"DWL",phraseStarts);}
+            catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or FormatException){
+                warn?.Invoke("Extended dictionary unavailable. Core lookup remains enabled. "+ex.Message);
+            }
+        }
+        try{Context=new ContextIndex(Path.Combine(dir,"context.bin"),isLoaded);}
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or FormatException){
             warn?.Invoke("Context dictionary unavailable. Basic lookup remains enabled. "+ex.Message);
         }
-        try{Sounds=new WordIndex(Path.Combine(dir,"ipa.bin"),"DWI1");}
+        try{Sounds=new WordIndex(Path.Combine(dir,"ipa.bin"),"DWI");}
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException){
             warn?.Invoke("Pronunciation dictionary unavailable. Basic lookup remains enabled. "+ex.Message);
         }
     }
-    public int Find(ReadOnlySpan<char> key)=>words.Find(key);
+    public int Find(ReadOnlySpan<char> key)
+    {
+        int id=words.Find(key);
+        if(id>=0||extra==null)return id;
+        id=extra.Find(key);
+        return id<0?-1:words.Count+id;
+    }
     public (string Type,string Meaning) ReadTerms(int n)
     {
         if(n<0)return ("","暂未收录");
-        var value=words.Value(n);
+        var value=n<words.Count?words.Value(n):extra!.Value(n-words.Count);
         int split=value.IndexOf((byte)'|');
+        if(split<0)return ("","暂未收录");
         return (Encoding.UTF8.GetString(value[..split]),Encoding.UTF8.GetString(value[(split+1)..]));
     }
 }
@@ -97,6 +144,7 @@ internal sealed class Page
     private readonly WordIndex? sounds;
     private readonly int[] group;
     private readonly string lower;
+    private readonly bool menuLabels;
     public readonly string VoiceText;
     private static bool Alpha(char c)=>c is >= 'a' and <= 'z';
 
@@ -117,9 +165,10 @@ internal sealed class Page
     // The gold suffix belongs to the amount, not to the selectable words.
     internal static bool GoldSuffix(string text,int i)=>i>0&&text[i] is 'g' or 'G'&&
         text[i-1] is >= '0' and <= '9'&&(i+1==text.Length||!char.IsLetter(text[i+1]));
-    public Page(string text, int x,int y,int width,IMetrics metrics,Lexicon lex,List<ContextIndex.Rule>? annotations=null)
+    public Page(string text, int x,int y,int width,IMetrics metrics,Lexicon lex,List<ContextIndex.Rule>? annotations=null,bool menuLabels=false)
     {
         Text=text;
+        this.menuLabels=menuLabels;
         sounds=lex.Sounds;
         lower=text.ToLowerInvariant().Replace('’','\'').Replace('‘','\'').Replace('\u2010','-').Replace('\u2011','-');
         VoiceText=text.Replace('^',' ').Replace('\r',' ').Replace('\n',' ').Replace('~',' ');
@@ -183,19 +232,42 @@ internal sealed class Page
                 break;
             }
         }
-        var candidates=lex.Context?.StartingWith(lower[Marks[start].Start..Marks[start].End]);
-        var rule=Match(candidates,start,limit);
+        int firstWordHash=string.GetHashCode(Span(start,start));
+        var rule=Match(lex.Context?.StartingWith(firstWordHash),start,limit);
+        // A hash collision only causes extra searches. Find checks the whole phrase.
+        if(limit>start&&!lex.StartsPhrase(Span(start,start+1))){
+            if(rule!=null)return FromRule(start,rule);
+            limit=start;
+        }
         for(int end=limit;;end--){
             if(rule!=null&&end-start+1==rule.Words)return FromRule(start,rule);
-            int id=lex.Find(Span(start,end));
-            if(id<0&&end>start)continue;
-            // Match ordinal suffixes only next to numbers, never as standalone words.
+            // Prefer the suffix in 23rd, but use the road abbreviation in Prairie Rd.
             int offset=Marks[start].Start;
-            if(id<0&&offset>0&&char.IsDigit(lower[offset-1])&&Marks[end].End-offset==2)
-                id=lex.Find(string.Concat("-",Span(start,end)));
+            var key=Span(start,end);
+            int id=key.Length==2&&offset>0&&char.IsDigit(lower[offset-1])
+                ?lex.Find(string.Concat("-",key)):-1;
+            if(id<0)id=lex.Find(key);
+            if(id<0&&end>start)continue;
+            if(id<0)id=FindStammer(lex,key);
             var (tag,meaning)=lex.ReadTerms(id);
             return new Entry(Head(start,end),tag,meaning,end);
         }
+    }
+
+    // Keep the original range and speech. Only retry an unknown word with a
+    // repeated onset (s-sorry, th-thanks, d-d-don't), never a generic suffix.
+    private static int FindStammer(Lexicon lex,ReadOnlySpan<char> word)
+    {
+        int prefix=word.IndexOf('-');
+        if(prefix is <1 or >2)return -1;
+        var onset=word[..prefix];
+        if(prefix==2&&!(onset.SequenceEqual("th")||onset.SequenceEqual("wh")))return -1;
+        do{
+            word=word[(prefix+1)..];
+            if(!word.StartsWith(onset,StringComparison.Ordinal))return -1;
+        }while(word.Length>prefix&&word[prefix]=='-');
+        if((word.Length==prefix&&word[0]!='i')||word.Contains('-'))return -1;
+        return lex.Find(word);
     }
 
     private Entry FromRule(int start,ContextIndex.Rule rule)
@@ -214,9 +286,14 @@ internal sealed class Page
         foreach(var rule in rules){
             int end=start+rule.Words-1;
             if(end>limit||!Span(start,end).SequenceEqual(rule.Target))continue;
+            if(rule.Tag=="name"&&!char.IsUpper(Text[Marks[start].Start]))continue;
             bool atStart=start==0||lower.AsSpan(Marks[start-1].End,Marks[start].Start-Marks[start-1].End).Contains('^');
             ReadOnlySpan<char> before=atStart?"^":Adjacent(start-1)?Span(start-1,start-1):"";
-            ReadOnlySpan<char> after=end+1<Marks.Count&&Adjacent(end)?Span(end+1,end+1):"";
+            // A soft line wrap is never a field boundary. Only the menu reader
+            // opts into standalone-label meanings, e.g. Volume -> 音量.
+            bool fieldEnd=menuLabels&&(end+1==Marks.Count||
+                lower.AsSpan(Marks[end].End,Marks[end+1].Start-Marks[end].End).Contains('^'));
+            ReadOnlySpan<char> after=fieldEnd?"$":end+1<Marks.Count&&Adjacent(end)?Span(end+1,end+1):"";
             if(rule.Fits(before,after))return rule;
         }
         return null;

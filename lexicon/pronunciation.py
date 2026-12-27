@@ -4,6 +4,8 @@ from pathlib import Path
 import hashlib, re, struct, sys
 
 here = Path(__file__).resolve().parent
+sys.path.insert(0,str(here))
+from word_index import pack as pack_index, records
 assets = here.parent / "src/assets"
 # https://github.com/cmusphinx/cmudict  (terms in src/licenses/CMUdict.txt)
 snapshot = "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
@@ -35,15 +37,12 @@ def transcribe(seq):
     return "".join(symbols)
 
 def headwords():
-    raw = (assets/"lex.bin").read_bytes()
-    magic,n = struct.unpack_from("<4sI",raw)
-    if magic!=b"DWL1":
-        raise ValueError("Unknown lexicon format")
-    offset = struct.unpack_from(f"<{n+1}I",raw,8)
-    data = raw[12+4*n:]
-    entries = (data[i:j].split(b"\0",1) for i,j in zip(offset,offset[1:]))
     # A dictionary pronunciation of a name need not be the intended one for an NPC.
-    return {key.decode("ascii"):not value.startswith(b"name|") for key,value in entries}
+    words = {}
+    for file in ("lex.bin", "extra.bin"):
+        for key,value in records((assets/file).read_bytes(),b"DWL"):
+            words.setdefault(key.decode("ascii"),not value.startswith(b"name|"))
+    return words
 
 def dictionary(path,words):
     raw = path.read_bytes()
@@ -90,7 +89,7 @@ def pack(values):
     glyphs = {chr(c) for c,w,data in struct.iter_unpack("<HB32s",(assets/"type.bin").read_bytes()[4:]) if w and any(data)}
     glyphs.add(" ")
     allowed = set("".join(phones.values())+"ˈˌ ɚə")
-    offsets,body = [],bytearray()
+    entries = []
     for key,ipa in sorted(values.items()):
         if not re.fullmatch(r"[<>]?[a-z][a-z' -]*",key) or (ipa and (
                 not set(ipa)<=allowed or ipa!=ipa.strip() or "  " in ipa or
@@ -99,12 +98,10 @@ def pack(values):
         value = f"/{ipa}/" if ipa else ""
         if set(value)-glyphs:
             raise ValueError(("Missing glyphs",set(value)-glyphs))
-        offsets.append(len(body))
-        body.extend((key+"\0"+value).encode("utf8"))
-    n = len(offsets)
-    output = struct.pack(f"<4sI{n+1}I",b"DWI1",n,*offsets,len(body))+body
+        entries.append((key,value))
+    output = pack_index(b"DWI",entries)
     (assets/"ipa.bin").write_bytes(output)
-    print("Packed",n,"records,",len(output),"bytes")
+    print("Packed",len(entries),"records,",len(output),"bytes")
 
 if __name__=="__main__":
     words = headwords()

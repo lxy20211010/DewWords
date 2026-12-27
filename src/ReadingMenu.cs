@@ -20,6 +20,8 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     private readonly Voice voice;
     private readonly MenuTranslation translation;
     private readonly ListeningDay? today;
+    private readonly Favorites? favorites;
+    private FavoriteButton? wordStar;
     private readonly record struct Block(int Start,int Count,string Display);
     private readonly MenuField[] source;
     private string? original;
@@ -42,10 +44,11 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     private int Top=>yPositionOnScreen+22+20*scale;
     public int Height=>18*scale;
     internal ReadingMenu(ModEntry mod,Artwork art,Lexicon lex,Voice voice,ModOptions options,
-        MenuTranslation translation,ListeningDay? today,MenuCapture capture,bool pad)
+        MenuTranslation translation,ListeningDay? today,MenuCapture capture,bool pad,Favorites? favorites=null)
     {
         this.mod=mod;this.art=art;this.lex=lex;this.voice=voice;this.options=options;
         this.translation=translation;this.today=today;this.pad=pad;
+        this.favorites=today==null?null:favorites;
         source=capture.Lines.ToArray();
         offsets=new int[source.Length];
         Resize();
@@ -56,13 +59,7 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     {
         if(sw==Game1.uiViewport.Width&&sh==Game1.uiViewport.Height)return;
         // Remember the word relative to its source field across page splits and merges.
-        int field=blocks.Count==0?0:blocks[block].Start,position=0;
-        if(selection.Active){
-            position=page.Marks[selection.Index].Start;
-            int end=field+blocks[block].Count;
-            while(field+1<end&&offsets[field+1]<=position)field++;
-            position-=offsets[field];
-        }
+        var (field,position)=SelectedField();
         sw=Math.Max(310,Game1.uiViewport.Width);sh=Math.Max(200,Game1.uiViewport.Height);
         scale=sw>=640&&sh>=480?2:1;
         width=Math.Min(sw-20,900);
@@ -72,6 +69,18 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         Reflow(field);
         Build(offsets[field]+position);
     }
+    private (int Field,int Offset) SelectedField()
+    {
+        if(blocks.Count==0)return (0,0);
+        var current=blocks[block];
+        int field=current.Start;
+        if(!selection.Active)return (field,0);
+        int position=page.Marks[selection.Index].Start;
+        while(field+1<current.Start+current.Count&&offsets[field+1]<=position)field++;
+        return (field,position-offsets[field]);
+    }
+    private int SourcePosition(int field,int offset)=>
+        FavoriteSentence.SourcePosition(page.Text.AsSpan(offsets[field]),offset,source[field].Text);
 
     // Keep a short list or a complete card together, even if it must scroll.
     // Only unstructured text flows across pages according to available space.
@@ -136,7 +145,7 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         close=new(xPositionOnScreen+width-36*scale-12,yPositionOnScreen+8,36*scale,26*scale);
         down=new(close.X-24*scale,close.Y,24*scale,20*scale);
         up=down with{X=down.X-down.W};
-        page=new Page(display,xPositionOnScreen+Inset,Top,width-2*Inset,this,lex);
+        page=new Page(display,xPositionOnScreen+Inset,Top,width-2*Inset,this,lex,menuLabels:true);
         original=null;
         heading=source[blocks[block].Start].Section.Title??"谷语";
         if(blocks.Count>1)heading+="   "+(block+1)+" / "+blocks.Count;
@@ -185,12 +194,16 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     }
     private void Place()
     {
+        wordStar=null;
         if(!selection.Active)return;
         var anchor=page.Anchor(selection.Focus);
         int row=(anchor.Y-Top)/Height;
         first=Math.Clamp(first,Math.Max(0,row-shown+1),row);
         string key=options.VoiceEnabled?Key(StudyAction.Word):"";
-        bubble=art.Place(page.Lookup(selection.Index),anchor with{Y=anchor.Y-first*Height},sw,sh,yPositionOnScreen,key);
+        var entry=page.Lookup(selection.Index);
+        if(favorites!=null)wordStar=FavoriteButton.Word(favorites,today!.Day,entry);
+        bubble=art.Place(entry,anchor with{Y=anchor.Y-first*Height},sw,sh,yPositionOnScreen,key,
+            favorite:wordStar,favoriteKey:wordStar==null?"":Key(StudyAction.Favorite));
     }
     private void Select(int index)
     {
@@ -222,12 +235,17 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         if(caption!=null){if(!caption.Next())caption=null;return;}
         var current=blocks[block];
         var lines=new List<string>(current.Count);
-        bool found=false,partial=false;
+        var (field,offset)=SelectedField();
+        FavoriteButton? star=null;
+        bool found=false,partial=false,fromMod=false;
         for(int i=current.Start;i<current.Start+current.Count;i++){
             var (part,section,_)=source[i];
-            string? text=translation.Resolve(part,GetParentMenu(),section.IsTip);
+            string? text=translation.Resolve(part,GetParentMenu(),out bool modLine,section.IsTip);
+            fromMod|=modLine;
             if(text==null&&section.IsTip&&i>current.Start&&source[current.Start].Section==section)
                 text=translation.ItemDescription(source[current.Start].Text,part);
+            if(i==field&&wordStar!=null)
+                star=FavoriteButton.Sentence(favorites,today!.Day,FavoriteSentence.Select(part,SourcePosition(field,offset),text));
             found|=text!=null;
             partial|=text==null;
             lines.Add(text??part);
@@ -235,17 +253,27 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         string? result=found?string.Join('\n',lines):null;
         today?.Line(Original,result,false);
         if(found&&partial)result="部分文字暂无译文，保留英文\n"+result;
-        caption=new TranslationPanel(art,result??MenuTranslation.Gloss(page),sw,sh,yPositionOnScreen,pad,Key(StudyAction.Translate));
+        caption=new TranslationPanel(art,result??MenuTranslation.Gloss(page),sw,sh,yPositionOnScreen,pad,Key(StudyAction.Translate),
+            favorite:star,favoriteKey:Key(StudyAction.Favorite),fromMod:fromMod);
     }
-    private void Speak(bool full,bool slow)
+    private void ToggleFavorite()
+    {
+        if(caption!=null){caption.Favorite?.Toggle();return;}
+        if(wordStar==null)return;
+        var (field,offset)=SelectedField();
+        var line=FavoriteSentence.Select(source[field].Text,SourcePosition(field,offset),null);
+        wordStar.Toggle(line.English);
+    }
+    private void Speak(StudyAction action)
     {
         if(!options.VoiceEnabled||page.Marks.Count==0)return;
-        selection.RepeatPage=full;
-        if(full){
+        int index=selection.SpeechIndex(action);
+        bool slow=action==StudyAction.Slow;
+        if(index<0){
             voice.Say(page.VoiceText,slow);
             today?.Line(Original,null,false);
         }else{
-            var word=page.Lookup(selection.Index);
+            var word=page.Lookup(index);
             voice.Say(word.Head,slow);
             today?.Word(word,false);
         }
@@ -255,7 +283,7 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     {
         if(pad==controller)return;
         pad=controller;
-        caption?.SetInput(art,pad,Key(StudyAction.Translate));
+        caption?.SetInput(art,pad,Key(StudyAction.Translate),favoriteKey:Key(StudyAction.Favorite));
         LayoutControls();
         Place();
     }
@@ -267,8 +295,8 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         switch(action){
             case StudyAction.Back:Back();break;
             case StudyAction.Translate:Translate();break;
-            case StudyAction.Slow:Speak(selection.RepeatPage,true);break;
-            case StudyAction.Word:case StudyAction.Page:Speak(action==StudyAction.Page,false);break;
+            case StudyAction.Favorite:ToggleFavorite();break;
+            case StudyAction.Slow:case StudyAction.Word:case StudyAction.Page:Speak(action);break;
             case StudyAction.Previous:Turn(-1);break;
             case StudyAction.Next:Turn(1);break;
             default:
@@ -323,13 +351,15 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
     internal void Pointer(SButton button,StudyAction action,int x,int y)
     {
         if(button==SButton.MouseLeft){
+            var star=caption!=null?caption.Favorite:wordStar;
+            if(star?.Bounds.Hit(x,y)==true){Command(StudyAction.Favorite,false);return;}
             if(close.Hit(x,y)){exitThisMenu(false);return;}
             if(first>0&&up.Hit(x,y)){Scroll(false);return;}
             if(first+shown<rows.Length&&down.Hit(x,y)){Scroll(true);return;}
             if(blocks.Count>1&&previous.Hit(x,y)){Command(StudyAction.Previous,false);return;}
             if(blocks.Count>1&&next.Hit(x,y)){Command(StudyAction.Next,false);return;}
         }
-        if(action==StudyAction.Word){
+        if(action==StudyAction.Word||action==StudyAction.Favorite&&caption==null){
             int n=Hit(x,y);
             if(n<0)return;
             Select(n);
@@ -370,16 +400,18 @@ internal sealed class ReadingMenu:IClickableMenu,IMetrics
         int footer=Top+shown*Height+2;
         art.Text(canvas,guide,x,footer,guideSize,0x365A2A);
         art.Text(canvas,back,backX,footer,guideSize,0x8B4721);
-        if(caption!=null)caption.Draw(canvas,art);
-        else if(page.Marks.Count>0){
+        if(page.Marks.Count>0&&(caption==null||caption.Favorite!=null)){
             var word=page.Lookup(selection.Index);
             for(int i=selection.Index;i<=word.Last;i++){
                 var r=page.Marks[i].Box;
                 int sy=r.Y-first*Height;
                 if(sy>=Top&&sy<Top+shown*Height)Artwork.Underline(canvas,r with{Y=sy});
             }
-            art.Bubble(canvas,word,bubble);
-            if(today is {Waiting:true})today.Observe(page,selection.Index,Environment.TickCount64,false);
+            if(caption==null){
+                art.Bubble(canvas,word,bubble,wordStar);
+                if(today is {Waiting:true})today.Observe(page,selection.Index,Environment.TickCount64,false);
+            }
         }
+        caption?.Draw(canvas,art);
     }
 }

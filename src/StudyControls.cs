@@ -5,18 +5,18 @@ using StardewValley.Objects;
 
 namespace DewWords;
 
-internal enum StudyAction { None, Toggle, Back, Previous, Next, Left, Right, Up, Down, Word, Page, Slow, Translate, Block }
+internal enum StudyAction { None, Toggle, Back, Previous, Next, Left, Right, Up, Down, Word, Page, Slow, Translate, Favorite, Block }
 
 // Decode only SMAPI button edges. Game menu key callbacks can be synthesized by sticks and triggers.
 internal static class StudyControls
 {
     internal static readonly StudyAction[] Actions={StudyAction.Toggle,StudyAction.Word,StudyAction.Page,
-        StudyAction.Slow,StudyAction.Translate,StudyAction.Previous,StudyAction.Next};
+        StudyAction.Slow,StudyAction.Translate,StudyAction.Previous,StudyAction.Next,StudyAction.Favorite};
 
     internal static string ActionName(StudyAction action)=>action switch{
         StudyAction.Toggle=>"查词开关",StudyAction.Word=>"朗读单词",StudyAction.Page=>"朗读整页",
         StudyAction.Slow=>"慢读",StudyAction.Translate=>"整段翻译",
-        StudyAction.Previous=>"上一页",StudyAction.Next=>"下一页",_=>""
+        StudyAction.Previous=>"上一页",StudyAction.Next=>"下一页",StudyAction.Favorite=>"收藏词句",_=>""
     };
 
     internal static string Label(StudyBindings keys,bool pad,StudyAction action)
@@ -42,6 +42,10 @@ internal static class StudyControls
     // MonoGame maps the two macOS Command keys to the SDL GUI keys.
     internal static bool CommandHeld(IInputHelper? input)=>
         input!=null&&(input.IsDown(SButton.LeftWindows)||input.IsDown(SButton.RightWindows));
+    // Apply the same focus and text-entry guards to button presses and menu hints.
+    internal static bool AcceptsInput(IClickableMenu? menu)=>
+        Game1.game1.IsActiveNoOverlay&&!Game1.IsChatting&&Game1.textEntry==null&&
+        !(menu is GameMenu&&GameMenu.forcePreventClose)&&Game1.keyboardDispatcher?.Subscriber is not TextBox {Selected:true};
     internal static bool Mouse(SButton button)=>button is SButton.MouseLeft or SButton.MouseRight or SButton.MouseMiddle or SButton.MouseX1 or SButton.MouseX2;
     internal static bool SafeShortcut(SButton key)=>Allowed(false,StudyAction.Toggle,key);
     private static bool Allowed(bool pad,StudyAction action,SButton key)
@@ -68,6 +72,28 @@ internal static class StudyControls
         foreach(var action in Actions)
             if(!ValidKey(keys.Keyboard,false,action)||!ValidKey(keys.Gamepad,true,action))return false;
         return true;
+    }
+    // Legacy layouts may already use F or A. Keep all seven existing actions, including
+    // the menu toggle fallback. Never swap a player's binding during migration.
+    internal static StudyBindings WithFavoriteKey(ModOptions options,bool pad)
+    {
+        var keys=options.Bindings;
+        var layout=keys.For(pad);
+        if(layout==null)return keys;
+        bool Reserved(SButton key)=>key==options.MenuKey||key==options.ReadKey||key==options.TranslationKey||
+            key==options.ToggleKey||key==options.PreviewKey;
+        if(layout.Favorite==SButton.F&&pad||layout.Favorite==StudyBindings.Default.For(pad).Favorite&&
+            (!ValidKey(layout,pad,StudyAction.Favorite)||Reserved(layout.Favorite))){
+            var choices=pad
+                ?new[]{SButton.ControllerA,SButton.LeftStick,SButton.ControllerX,SButton.ControllerY,SButton.LeftTrigger,
+                    SButton.RightTrigger,SButton.LeftShoulder,SButton.RightShoulder,SButton.RightStick}
+                :new[]{SButton.G,SButton.V,SButton.R,SButton.T,SButton.C,SButton.B,SButton.H,SButton.J,
+                    SButton.K,SButton.L,SButton.M,SButton.N,SButton.P};
+            foreach(var key in choices)
+                if(layout.Match(key)==StudyAction.None&&!Reserved(key))
+                    return keys.With(pad,layout with{Favorite=key});
+        }
+        return keys;
     }
     private static bool ValidKey(StudyKeys keys,bool pad,StudyAction action)
     {
@@ -140,7 +166,7 @@ internal static class StudyControls
         if(button==keys.Keyboard.Toggle)return !(menu is GameMenu&&GameUses(button))&&!Hotkey(menu,button);
         return button==options.MenuKey&&CanUseMenuKey(options,menu);
     }
-    internal static StudyAction Resolve(SButton button,ModOptions options,IInputHelper? input=null,StudyBindings? active=null)
+    internal static StudyAction Resolve(SButton button,ModOptions options,IInputHelper? input=null,StudyBindings? active=null,bool passive=false)
     {
         if(button==SButton.None)return StudyAction.None;
         bool pad=Pad(button);
@@ -148,7 +174,8 @@ internal static class StudyControls
         var keys=(active??options.Bindings).For(pad);
         var action=keys.Match(button);
         if(action==StudyAction.Page&&keys.Slow==SButton.None&&Shift(input))return StudyAction.Slow;
-        if(action!=StudyAction.None)return action;
+        // A key such as F7 may mean "favorite" inside lookup but still reads in hover mode.
+        if(action!=StudyAction.None&&!(passive&&action==StudyAction.Favorite))return action;
         if(!pad&&button is not (SButton.Escape or SButton.Up or SButton.Down or SButton.Left or SButton.Right)){
             if(button==options.MenuKey)return StudyAction.Toggle;
             if(button==options.TranslationKey)return StudyAction.Translate;
@@ -171,6 +198,12 @@ internal static class StudyControls
     internal static bool Shift(IInputHelper? input)=>input!=null&&(input.IsDown(SButton.LeftShift)||input.IsDown(SButton.RightShift));
 
     // The gramophone has fixed navigation even when study keys are reassigned.
+    internal static SButton AlbumKey(ModOptions? options,bool undo)
+    {
+        bool Free(SButton key)=>key!=options?.ReadKey&&key!=options?.ToggleKey;
+        if(undo)return Free(SButton.Z)?SButton.Z:Free(SButton.U)?SButton.U:SButton.I;
+        return Free(SButton.F)?SButton.F:Free(SButton.G)?SButton.G:SButton.V;
+    }
     internal static StudyAction Fixed(SButton button)=>button switch{
         SButton.LeftShoulder or SButton.PageUp=>StudyAction.Previous,
         SButton.RightShoulder or SButton.PageDown=>StudyAction.Next,
@@ -207,12 +240,19 @@ internal sealed class Selection
     internal int Index {get;private set;}=-1;
     internal int Focus {get;private set;}=-1;
     internal bool Active=>Index>=0;
-    internal bool RepeatPage {get;set;}
+    private bool repeatPage;
+    // -1 reads the page. Passive dialogue hover can supply a word without locking input.
+    internal int SpeechIndex(StudyAction action,int hovered=-1)
+    {
+        int word=Active?Index:hovered;
+        repeatPage=action==StudyAction.Page||word<0||action==StudyAction.Slow&&repeatPage;
+        return repeatPage?-1:word;
+    }
     internal void Set(int index)
     {
         Index=Focus=index;
         column=int.MinValue;
-        RepeatPage=false;
+        repeatPage=false;
     }
     internal bool Move(StudyAction action,Page page,int visible)
     {
@@ -233,7 +273,7 @@ internal sealed class Selection
             default:return false;
         }
         if(Index==old)return false;
-        RepeatPage=false;
+        repeatPage=false;
         return true;
     }
 }

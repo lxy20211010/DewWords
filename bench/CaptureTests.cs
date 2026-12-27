@@ -7,9 +7,11 @@ using System.Text;
 using DewWords;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using StardewValley;
 
 sealed partial class Check
 {
+    private sealed class ModSettingsMenu:StardewValley.Menus.IClickableMenu {}
     // Exercise the observers offline without installing process-wide detours in the test runner.
     static void CaptureTests()
     {
@@ -104,6 +106,48 @@ sealed partial class Check
         Draw("Explicit lookup");
         capture.End();
         CheckThat(!probe.HasText&&capture.Lines.Single().Text=="Explicit lookup","passive hint stole active lookup");
+        var player=typeof(Game1).GetField("_player",BindingFlags.Static|BindingFlags.NonPublic)!;
+        var previous=player.GetValue(null);
+        var farmer=Empty<Farmer>();
+        typeof(Character).GetField("name")!.SetValue(farmer,new Netcode.NetString("Misty Rain"));
+        typeof(Farmer).GetField("farmName")!.SetValue(farmer,new Netcode.NetString("Golden Grove"));
+        var mixed=new StringBuilder("Mod Settings").Append(' ',150).Append("设置");
+        void Noise()
+        {
+            Draw("中文");Draw("交换 Golden Token");Draw("Golden Token^数量");
+            Draw("X");Draw("A B C D E F");Draw("12,000g");Draw("Mon. 15");Draw("Day 21 of Fall, Year 1");
+            Draw("Sebastian");Draw("Misty Rain");Draw("Golden Grove");Draw(@"Strings\UI:ModOptions");
+            Draw("Mod Settings",4);
+            plain(batch,font,mixed,Vector2.Zero,Color.White);
+            plain(batch,font,"Hidden English\n数字",new Vector2(0,-24),Color.White);
+        }
+        try{
+            player.SetValue(null,farmer);
+            probe.Probe(batch,640,480,englishOnly:true);
+            Noise();
+            probe.End();
+            CheckThat(!probe.HasText,"Chinese UI hint rejected names, dates, keys and mixed text");
+            var custom=Empty<ModSettingsMenu>();
+            probe.Probe(batch,640,480,custom,englishOnly:true);
+            Draw("Save");
+            probe.End();
+            CheckThat(probe.HasText,"single label in a custom menu");
+            capture.Begin(batch,640,480,custom,englishOnly:true);
+            Draw("Enabled");Draw("中文");Draw("Misty Rain");Draw("LT");Draw("12g");
+            capture.End();
+            CheckThat(capture.Lines.Single().Text=="Enabled","custom menu label filtering");
+            probe.Probe(batch,640,480,englishOnly:true);
+            plain(batch,font,"中文\nMod Settings",new Vector2(0,-24),Color.White);
+            probe.End();
+            CheckThat(probe.HasText,"visible English in clipped Chinese UI");
+            capture.Begin(batch,640,480,englishOnly:true);
+            Noise();
+            plain(batch,font,"中文\nMod Settings",new Vector2(0,-24),Color.White);
+            Draw("You’ve collected 12 tokens!");
+            capture.End();
+            CheckThat(capture.Lines.Select(f=>f.Text).SequenceEqual(new[]{"Mod Settings","You’ve collected 12 tokens!"}),
+                "Chinese lookup should contain only visible English");
+        }finally{player.SetValue(null,previous);}
         var visible=Hook<Func<object,int,bool,float,float,Rectangle,bool>>("VisibleWord");
         var clip=new Rectangle(0,24,120,24);
         CheckThat(!visible("Above^1^Below",100,true,0,24,clip)&&visible("1^Visible^2",100,true,0,24,clip),
@@ -137,25 +181,28 @@ sealed partial class Check
                 "current batch scissor and UI scale");
         }
         clipped.Dispose();
-        label.Append("Bait");
-        void ProbeFrame()
+        void ProbeFrame(bool englishOnly)
         {
-            probe.Probe(batch,640,480);
+            probe.Probe(batch,640,480,englishOnly:englishOnly);
             Draw("123g");
+            if(englishOnly)Draw("Press here 查看");
             tip(batch);
             scaled(batch,font,label,Vector2.One,Color.White,Vector2.Zero,Vector2.One);
             finish(batch);
             Draw("Later");
             probe.End();
         }
-        for(int i=0;i<10000;i++)ProbeFrame();
-        long ticks=Stopwatch.GetTimestamp();
-        long baseline=GC.GetAllocatedBytesForCurrentThread();
-        for(int i=0;i<20000;i++)ProbeFrame();
-        long allocated=GC.GetAllocatedBytesForCurrentThread()-baseline;
-        ticks=Stopwatch.GetTimestamp()-ticks;
-        CheckThat(allocated==0&&probe.HasText&&probe.Lines.Capacity==0,"passive probe bytes "+allocated);
-        Console.WriteLine($"Capture hints: 20000 probes, {allocated} B, {ticks*1000.0/Stopwatch.Frequency:F3} ms.");
+        foreach(bool strict in new[]{false,true}){
+            label.Clear().Append(strict?"Special Bait":"Bait");
+            for(int i=0;i<10000;i++)ProbeFrame(strict);
+            long ticks=Stopwatch.GetTimestamp();
+            long baseline=GC.GetAllocatedBytesForCurrentThread();
+            for(int i=0;i<20000;i++)ProbeFrame(strict);
+            long allocated=GC.GetAllocatedBytesForCurrentThread()-baseline;
+            ticks=Stopwatch.GetTimestamp()-ticks;
+            CheckThat(allocated==0&&probe.HasText&&probe.Lines.Capacity==0,"passive probe bytes "+allocated);
+            Console.WriteLine($"Capture hints (englishOnly={strict}): 20000 probes, {allocated} B, {ticks*1000.0/Stopwatch.Frequency:F3} ms.");
+        }
         label.Clear();
         void Idle()
         {

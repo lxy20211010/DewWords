@@ -13,11 +13,11 @@ internal sealed class ManualView
     private readonly Artwork art;
     private readonly ModOptions options;
     private readonly record struct Shortcuts(string Toggle,string Word,string Page,string Slow,string Translate,
-        string Previous,string Next);
+        string Previous,string Next,string Favorite);
     private readonly Shortcuts keyboard,gamepad,menuPad;
-    private readonly string preview,toggle,fallback;
+    private readonly string preview,toggle,fallback,albumSave,albumUndo;
     private readonly string? swap;
-    private static readonly string[] Pages={"1 / 7","2 / 7","3 / 7","4 / 7","5 / 7","6 / 7","7 / 7"};
+    private static readonly string[] Pages={"1 / 8","2 / 8","3 / 8","4 / 8","5 / 8","6 / 8","7 / 8","8 / 8"};
     private int scale;
     private bool spread;
     internal int Page {get;private set;}
@@ -33,6 +33,8 @@ internal sealed class ManualView
         this.art=art;this.options=options;Pad=pad;
         preview=options.PreviewKey.ToString();
         toggle=options.ToggleKey.ToString();
+        albumSave=StudyControls.AlbumKey(options,false).ToString();
+        albumUndo=StudyControls.AlbumKey(options,true).ToString();
         fallback=StudyControls.HasMenuKey(options)?"试试 "+options.MenuKey:"在设置里改键";
         var keys=options.Bindings;
         keyboard=Labels(keys,false);
@@ -59,7 +61,7 @@ internal sealed class ManualView
             }
             return new(Key(StudyAction.Toggle),Key(StudyAction.Word),Key(StudyAction.Page),
                 Key(StudyAction.Slow),Key(StudyAction.Translate),(controller?"":"滚轮上或 ")+Key(StudyAction.Previous),
-                (controller?"":"滚轮下或 ")+Key(StudyAction.Next));
+                (controller?"":"滚轮下或 ")+Key(StudyAction.Next),Key(StudyAction.Favorite));
         }
     }
     internal void Resize(int width,int height)
@@ -174,13 +176,21 @@ internal sealed class ManualView
                 Row(Pad?"A":"Enter","试听");
                 Row(Pad?"B":"Esc","保存返回");
                 break;
-            default:
+            case 6:
                 Heading("按键设置","改键","手柄和键鼠分别设置","只恢复当前设备的按键","回到设置页再保存。");
                 Row(Pad?"X":"O","设置里改键");
                 Row(Pad?"十字键左右":"左右","切换设备");
                 Row(Pad?"十字键上下":"上下","选择动作");
                 Row(Pad?"A":"Enter","再按新键");
                 Row("恢复默认",Pad?"按两次 A":"按两次 Enter");
+                break;
+            default:
+                Heading("收藏词句","我的收藏","查词时选中想收藏的词","打开翻译可收藏所在句","也可以点星星。");
+                Row(keys.Favorite,"查词时收藏词");
+                Row(keys.Favorite,"翻译时收藏句");
+                Row("唱片左右切换","查看收藏");
+                Row(Pad?"RT":albumSave,"唱片里收藏或取消");
+                Row(Pad?"L3":albumUndo,"撤销上次取消");
                 break;
         }
         int center=(start+end)/2*scale;

@@ -131,6 +131,7 @@ sealed partial class Check
         }
         try{
             SectionTests(art,lex,tr);
+            FavoriteReaderTests(art,lex,tr);
             foreach(var (w,h) in new[]{(310,200),(480,300),(640,480),(800,600),(1280,720),(1920,1080)}){
                 Game1.uiViewport=new(0,0,w,h);
                 capture.Lines.Clear();AddLines(new[]{original,"Accept Quest"});

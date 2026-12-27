@@ -11,7 +11,7 @@ public sealed record StudyBindings
     public StudyKeys Gamepad {get;init;}=new(){
         Toggle=SButton.RightStick,Word=SButton.ControllerX,Page=SButton.ControllerY,
         Slow=SButton.LeftTrigger,Translate=SButton.RightTrigger,
-        Previous=SButton.LeftShoulder,Next=SButton.RightShoulder
+        Previous=SButton.LeftShoulder,Next=SButton.RightShoulder,Favorite=SButton.ControllerA
     };
 
     internal StudyKeys For(bool pad)=>pad?Gamepad:Keyboard;
@@ -29,11 +29,12 @@ public sealed record StudyKeys
     public SButton Translate {get;init;}=SButton.MouseRight;
     public SButton Previous {get;init;}=SButton.PageUp;
     public SButton Next {get;init;}=SButton.PageDown;
+    public SButton Favorite {get;init;}=SButton.F;
 
     internal SButton Get(StudyAction action)=>action switch{
         StudyAction.Toggle=>Toggle,StudyAction.Word=>Word,StudyAction.Page=>Page,
         StudyAction.Slow=>Slow,StudyAction.Translate=>Translate,StudyAction.Previous=>Previous,
-        StudyAction.Next=>Next,_=>SButton.None
+        StudyAction.Next=>Next,StudyAction.Favorite=>Favorite,_=>SButton.None
     };
     internal StudyAction Match(SButton button)
     {
@@ -46,7 +47,7 @@ public sealed record StudyKeys
         StudyAction.Toggle=>this with{Toggle=key},StudyAction.Word=>this with{Word=key},
         StudyAction.Page=>this with{Page=key},StudyAction.Slow=>this with{Slow=key},
         StudyAction.Translate=>this with{Translate=key},StudyAction.Previous=>this with{Previous=key},
-        StudyAction.Next=>this with{Next=key},_=>this
+        StudyAction.Next=>this with{Next=key},StudyAction.Favorite=>this with{Favorite=key},_=>this
     };
     internal StudyKeys Bind(StudyAction action,SButton key)
     {

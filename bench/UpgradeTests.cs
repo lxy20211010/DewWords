@@ -56,8 +56,21 @@ sealed partial class Check
                       &&File.ReadAllText(file)==old,"keep old settings and supply missing defaults");
             int before=data.Writes;
             CheckThat(Open().Load()==settings&&data.Writes==before,"unchanged startup made no writes");
+            string legacy=@"{""Bindings"":{""Keyboard"":{""Word"":""F""},""Gamepad"":{
+                ""Toggle"":""RightStick"",""Word"":""ControllerA"",""Page"":""ControllerY"",""Slow"":""LeftTrigger"",
+                ""Translate"":""RightTrigger"",""Previous"":""LeftShoulder"",""Next"":""RightShoulder""}}}";
+            File.WriteAllText(file,legacy);
+            var migrated=Open().Load();
+            CheckThat(File.ReadAllText(file)==legacy&&StudyControls.Valid(migrated.Bindings)&&
+                migrated.Bindings.Keyboard.Word==SButton.F&&migrated.Bindings.Gamepad.Word==SButton.ControllerA&&
+                StudyControls.Resolve(migrated.Bindings.Keyboard.Favorite,migrated)==StudyAction.Favorite&&
+                StudyControls.Resolve(migrated.Bindings.Gamepad.Favorite,migrated)==StudyAction.Favorite,"legacy favorites preserve F and A");
+            CheckThat(Open().Save(migrated)&&Open().Load()==migrated,"favorite key migration roundtrip");
+            File.WriteAllText(file,old);
             settings.SpeechVolume=0;
             settings.LookupHint=false;
+            settings.EnglishInChinese=false;
+            settings.ReadModTranslations=false;
             settings.MenuKey=SButton.F3;
             StudyControls.Assign(settings,settings.Bindings,true,StudyAction.Toggle,SButton.LeftTrigger,out var pad);
             StudyControls.Assign(settings,pad,false,StudyAction.Page,SButton.R,out var both);

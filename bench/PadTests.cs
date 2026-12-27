@@ -40,7 +40,16 @@ sealed partial class Check
             options.ControllerEnabled=true;
         }
         CheckThat(Key(SButton.LeftTrigger)==StudyAction.Slow&&Key(SButton.ControllerY)==StudyAction.Page,"LT and Y");
-        CheckThat(Key(SButton.ControllerA)==StudyAction.Block&&Key(SButton.LeftThumbstickDown)==StudyAction.None,"no confirm or stick navigation");
+        CheckThat(Key(SButton.ControllerA)==StudyAction.Favorite&&Key(SButton.F)==StudyAction.Favorite&&
+            Key(SButton.LeftThumbstickDown)==StudyAction.None,"favorite without confirm or stick navigation");
+        foreach(var key in new[]{options.ReadKey,options.TranslationKey}){
+            var custom=options.Bindings.With(false,options.Bindings.Keyboard.Bind(StudyAction.Favorite,key));
+            CheckThat(StudyControls.Resolve(key,options,active:custom)==StudyAction.Favorite&&
+                StudyControls.Resolve(key,options,active:custom,passive:true)==Key(key),"passive legacy shortcut survives favorite rebind");
+        }
+        var albumKeys=options with{ReadKey=SButton.F,ToggleKey=SButton.Z};
+        CheckThat(StudyControls.AlbumKey(albumKeys,false)==SButton.G&&StudyControls.AlbumKey(albumKeys,true)==SButton.U,
+            "album avoids legacy speech and toggle keys");
         CheckThat(Key(SButton.None)==StudyAction.None,"empty trigger echo");
         options.MenuKey=SButton.F11;
         CheckThat(Key(SButton.F11)==StudyAction.Toggle&&Key(SButton.F10)==StudyAction.None,"remapped opening key");
@@ -48,9 +57,14 @@ sealed partial class Check
         pad.Move(StudyAction.Right,p,8);CheckThat(pad.Index==0,"partial next");
         pad.Move(StudyAction.Right,p,15);CheckThat(pad.Index==1,"next word");
         pad.Move(StudyAction.Right,p,15);CheckThat(pad.Index==1,"partial phrase");
-        pad.Set(2);pad.RepeatPage=true;
+        pad.Set(-1);
+        CheckThat(pad.SpeechIndex(StudyAction.Word)==-1&&pad.SpeechIndex(StudyAction.Slow,2)==-1,"no word: repeat page");
+        CheckThat(pad.SpeechIndex(StudyAction.Word,2)==2&&pad.SpeechIndex(StudyAction.Slow,2)==2&&!pad.Active,"passive hover");
+        pad.Set(2);
+        CheckThat(pad.SpeechIndex(StudyAction.Slow,4)==2,"locked word takes priority");
+        CheckThat(pad.SpeechIndex(StudyAction.Page)==-1&&pad.SpeechIndex(StudyAction.Slow)==-1,"slow repeats page");
         CheckThat(p.Lookup(pad.Index).Head=="drop off","initial phrase");
-        CheckThat(pad.Move(Key(SButton.Right),p,999)&&pad.Index==4&&!pad.RepeatPage,"skip phrase");
+        CheckThat(pad.Move(Key(SButton.Right),p,999)&&pad.Index==4&&pad.SpeechIndex(StudyAction.Slow)==4,"skip phrase");
         pad.Move(Key(SButton.DPadLeft),p,999);CheckThat(pad.Index==2,"back phrase");
         pad.Move(Key(SButton.Down),p,999);CheckThat(pad.Index>=6,"next line");
         pad.Move(Key(SButton.DPadUp),p,999);CheckThat(pad.Index==2,"return column");
@@ -113,6 +127,14 @@ sealed partial class Check
         public bool Wrap(string s,int i,int x,int width)=>i==6;
         public float Step(string s,int i)=>8;
     }
+    static IInputHelper InputFor(object state)
+    {
+        var helperType=typeof(Mod).Assembly.GetType("StardewModdingAPI.Framework.ModHelpers.InputHelper")!;
+        var input=(IInputHelper)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(helperType);
+        var getter=helperType.GetField("CurrentInputState",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!;
+        getter.SetValue(input,Expression.Lambda(getter.FieldType,Expression.Constant(state,state.GetType())).Compile());
+        return input;
+    }
     // Feed synthetic MonoGame input through the installed API's actual override machinery.
     static void TestSMAPI(){
         var type=typeof(Mod).Assembly.GetType("StardewModdingAPI.Framework.Input.SInputState")!;
@@ -124,10 +146,7 @@ sealed partial class Check
             var state=Activator.CreateInstance(type)!;
             var map=(IDictionary<SButton,SButtonState>)type.GetProperty("ButtonStates")!.GetValue(state)!;
             var prop=type.GetProperty("ControllerState")!;
-            var helperType=typeof(Mod).Assembly.GetType("StardewModdingAPI.Framework.ModHelpers.InputHelper")!;
-            var input=(IInputHelper)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(helperType);
-            var getter=helperType.GetField("CurrentInputState",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!;
-            getter.SetValue(input,Expression.Lambda(getter.FieldType,Expression.Constant(state,type)).Compile());
+            var input=InputFor(state);
             var apply=type.GetMethod("ApplyOverrides",Type.EmptyTypes)!.CreateDelegate<Action>(state);
             var tilt=new Vector2(.25f,y);
             GamePadState Sim(params Buttons[] buttons)=>new(Vector2.Zero,tilt,key==SButton.LeftTrigger?1f:0f,key==SButton.RightTrigger?1f:0f,

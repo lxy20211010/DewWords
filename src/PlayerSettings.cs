@@ -15,6 +15,8 @@ public sealed record ModOptions
     public StudyBindings Bindings {get;set;}=StudyBindings.Default;
     public bool PickupNames {get;set;}=true;
     public bool LookupHint {get;set;}=true;
+    public bool ReadModTranslations {get;set;}=true;
+    public bool EnglishInChinese {get;set;}=true;
     public bool PendingBindingHint {get;set;}
     public bool GramophoneEnabled {get;set;}=true;
     public int SpeechRate {get;set;}=-1;
@@ -67,6 +69,10 @@ internal sealed class PlayerSettings
     private static ModOptions? Check(ModOptions? options)
     {
         if(options is {FormatVersion:not 1})throw new InvalidDataException("Unsupported settings format.");
+        if(options?.Bindings!=null){
+            options.Bindings=StudyControls.WithFavoriteKey(options,false);
+            options.Bindings=StudyControls.WithFavoriteKey(options,true);
+        }
         if(options!=null&&!StudyControls.Valid(options.Bindings))throw new InvalidDataException("Invalid study bindings.");
         return options;
     }

@@ -50,14 +50,21 @@ internal sealed class MenuLookup
         sign=mod.DrawHint(batch);
     }
     // Only a real parent menu can own a reader. Never inspect the world HUD or claim its buttons.
-    internal static bool Supports(IClickableMenu? menu,bool duringEvent=false)=>
-        menu!=null&&menu is not (RecordMenu or ReadingMenu or DialogueBox{transitioning:true})&&menu.GetChildMenu()==null&&
-        (!duringEvent||menu is ShopMenu or ItemGrabMenu or StorageContainer or ItemListMenu or TutorialMenu or DialogueBox {isQuestion:true})&&
-        !(menu is DialogueBox box&&ModEntry.PlainDialogue(box,box))&&
-        !(menu is Billboard board&&Board.Daily(board)&&Game1.questOfTheDay!=null);
-    private bool Allowed(IClickableMenu? menu)=>available&&Supports(menu,Game1.eventUp)&&Context.IsWorldReady&&
-        !(menu is GameMenu&&GameMenu.forcePreventClose)&&!Game1.game1.takingMapScreenshot&&Game1.game1.IsActiveNoOverlay&&!Game1.IsChatting&&Game1.textEntry==null&&
-        Game1.keyboardDispatcher?.Subscriber is not TextBox {Selected:true}&&Game1.uiViewport.Width>=310&&Game1.uiViewport.Height>=200;
+    internal static bool Supports(IClickableMenu? menu,bool duringEvent=false,bool englishOnly=false)
+    {
+        if(menu is null or RecordMenu or ReadingMenu or DialogueBox{transitioning:true}||menu.GetChildMenu()!=null)return false;
+        // Native word positioning uses English font metrics. On a Chinese UI
+        // only a positive English probe can open the standard child reader.
+        if(menu is DialogueBox box){
+            if(box.questionFinishPauseTimer>0)return false;
+            if(englishOnly||box.isQuestion)return true;
+            return !duringEvent&&!ModEntry.PlainDialogue(box,box);
+        }
+        if(duringEvent&&menu is not (ShopMenu or ItemGrabMenu or StorageContainer or ItemListMenu or TutorialMenu))return false;
+        return englishOnly||menu is not Billboard board||!Board.Daily(board)||Game1.questOfTheDay==null;
+    }
+    private bool Allowed(IClickableMenu? menu)=>available&&Supports(menu,Game1.eventUp,mod.ChineseLookup)&&Context.IsWorldReady&&
+        !Game1.game1.takingMapScreenshot&&StudyControls.AcceptsInput(menu)&&Game1.uiViewport.Width>=310&&Game1.uiViewport.Height>=200;
     internal bool Clicked(SButton button)
     {
         if(button!=SButton.MouseLeft||sign.W==0||target==null||target!=Current)return false;
@@ -70,6 +77,7 @@ internal sealed class MenuLookup
         if(menu==null)return false;
         if(!Clicked(button)&&!StudyControls.Opens(button,options,mod.Controls,menu))return false;
         if(options.LookupHint&&(target!=menu||sign.W==0))return false;
+        if(mod.ChineseLookup&&(target!=menu||!probe.HasText))return false;
         if(!Allowed(menu))return false;
         target=menu;fromPad=StudyControls.Pad(button);requested=true;
         return true;
@@ -79,12 +87,12 @@ internal sealed class MenuLookup
         var menu=Current;
         sign=default;
         if(requested){
-            if(menu==target)capture.Begin(batch,Game1.uiViewport.Width,Game1.uiViewport.Height,target);
+            if(menu==target)capture.Begin(batch,Game1.uiViewport.Width,Game1.uiViewport.Height,target,mod.ChineseLookup);
             return;
         }
-        if(!mod.CanHint(batch)||!Allowed(menu))return;
+        if(!mod.CanProbe(batch)||!Allowed(menu)){target=null;return;}
         target=menu;probing=true;
-        probe.Probe(batch,Game1.uiViewport.Width,Game1.uiViewport.Height,menu);
+        probe.Probe(batch,Game1.uiViewport.Width,Game1.uiViewport.Height,menu,mod.ChineseLookup);
     }
     private void End(SpriteBatch batch)
     {

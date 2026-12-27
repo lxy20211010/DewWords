@@ -1,0 +1,246 @@
+# SVE vocabulary in context. Multi-word senses avoid splitting fixed expressions.
+adj.|above-average=高于平均水平的
+n.|abutment=桥台，支座 add-on=附加组件 adulting=处理成年人的日常事务 alligator=短吻鳄 anime=日本动画
+abbr.|ac=空调，交流电 adhd=注意缺陷多动障碍 atm=标准大气压，自动取款机
+int.|adieu=再见，告别 cya=回头见 heya=嗨，你好
+v.|acted=表现，扮演 advancing=进步，向前推进 amounted=合计，达到 apprenticing=当学徒，跟师学艺
+phr.|amounted~to=总计，相当于 amounted~to~much=大有成就
+n.|apple's-friend=苹果的朋友 apple-friend=苹果的朋友 apple-friends=苹果的朋友们 apples-friend=苹果的朋友 apples-friends=苹果的朋友们
+n.|backrub=背部按摩 backrubs=背部按摩 backs=背部，后背 baneberry=类叶升麻的有毒浆果 baneberries=类叶升麻的有毒浆果 barricades=路障，围栏 bartending=调酒，酒吧服务 bearberry=熊果
+n.|best-friend=最好的朋友 big-man=大个子 biology=生物学，生物因素 blobs=团块 bonefish=骨鱼 boron=硼 brainpower=脑力，智力 bribes=贿赂，贿金
+n.|bridge-making=造桥 bushels=蒲式耳（容量单位） butterfish=奶油鱼，鲳鱼
+adj.|better-known=较知名的 blah-blah-nothing-much=平淡无聊的 bone-tired=累得筋疲力尽的 braver=更勇敢的 bravest=最勇敢的 bumpy=颠簸的，坎坷的
+v.|bagging=装进袋子 battled=与之战斗 bested=击败 blamed=责怪，归咎于 blames=责怪，归咎于 blanketed=覆盖 brushing=刷，擦 bugging=纠缠，惹恼
+phr.|bona~fide=真正的，名副其实的
+n.|cactuses=仙人掌 calories=卡路里，热量 carbs=碳水化合物 cardio=有氧运动 casking=入桶陈酿 cds=光盘 charcuterie=腌制熟肉，冷肉拼盘 churner=搅乳器 cliffside=悬崖边，崖壁
+n.|clownfish=小丑鱼 co-worker=同事 cobalt=钴 cointreau=君度橙酒 colds=感冒 conversationalist=谈话者，健谈的人 core=核心，中心
+n.|cosplay=角色扮演 cosplayer=角色扮演者 cosplays=角色扮演活动 crafters=手艺人 crepe=法式薄饼 crepes=法式薄饼 cretin=蠢货 cuddles=拥抱，依偎 curacao=库拉索橙酒
+abbr.|corp=公司，企业 csc=余割（三角函数）
+adj.|caffeinated=含咖啡因的 caramel-like=像焦糖的 cheapest=最便宜的 close-knit=关系紧密的 coldest=最冷的 coolest=最酷的，最凉爽的 cozier=更舒适温馨的 crisper=更清新的，更爽脆的
+adj.|custom-crafted=特别定制的 cuter=更可爱的 cutest=最可爱的
+n.|cuties=小可爱们
+v.|captured=捕获，抓住 capturing=捕捉 cashed=兑现，换成现金 caved=屈服，塌陷 ceases=停止，中止 chatted=闲聊 chatting=聊天 clears=清除，放晴 comforted=安慰 contacted=联系
+v.|cosplaying=扮演角色 cropping=收割，裁剪 culturing=培养，培育
+phr.|cashed~out=套现，变现 caved~in=心软让步，坍塌 clears~up=放晴，澄清 cropping~up=不断出现，冒出来
+abbr.|d'you=do~you（你是否） dev=开发者
+n.|daggerfish=匕首鱼 deliciousness=美味 dewdrop=露珠 dozens=许多，数十 dropoff=投递，交付点 drumset=架子鼓 dulse=掌状红皮藻 durability=耐用性，耐久度
+adj.|dairy-free=不含乳制品的 darkest=最黑暗的 disheartened=灰心的，沮丧的 dwarfish=矮人族的，矮小的
+v.|dealt=造成，处理 displaying=展示，陈列 distancing=拉开距离 drying=变干，晾干
+adv.|dreadfully=极其，非常
+n.|easter=复活节 egg-in-the-hole=面包挖孔煎蛋 emails=电子邮件 engravings=刻字，雕刻图案 errands=跑腿的事，杂事 eyepatch-guy=戴眼罩的人
+v.|eases=缓解，使放松 egg-hunt=寻找彩蛋 emailing=发电子邮件 exchanged=交换，互相给予 exchanging=交换，互换
+adj.|eyeball-like=像眼球的 eggsellent=极好的（鸡蛋谐音）
+n.|facetime=当面交流的时间 farmwork=农活 findings=研究结果，发现 fir=冷杉 fundraiser=募捐活动，募款人 funnies=报纸上的连环漫画
+n.|flying-friend=会飞的朋友 flying-friends=会飞的朋友们
+adj.|far-away=遥远的 finer=更好的，更精细的 flat-screen=平板显示的 freer=更自由的 freshly-cut=刚砍下的，刚切好的 freshly-made=刚做好的 frumpy=衣着老气的 funnier=更好笑的
+v.|faced=面对，遭遇 figuring=思考，计算 frees=解救，使自由 furthering=促进，推动
+phr.|figuring~out=想出，弄明白
+n.|gameboard=棋盘，游戏板 ganache=巧克力奶油酱 gar=雀鳝 gemfish=宝石鱼 glowfish=发光鱼 golems=魔像，傀儡 good-friend=好朋友 good-friends=好朋友们 grabber=抓取器，收集器
+n.|gramps=爷爷，外公 greatsword=大剑，巨剑 grenadine=石榴糖浆 grimoire=魔法书 gulls=海鸥 gumdrop=软糖
+adj.|gentler=更温和的 gold-like=像黄金一样的
+v.|gasping=喘气，倒吸气 gleams=闪光，闪耀 grouped=聚在一起，分组
+adj.|haired=有某种头发的 hand-carved=手工雕刻的 hand-crafted=手工制作的 hands-on=亲手实践的 high-end=高档的 high-grade=优质的，高级的 high-paying=高薪的 hotter=更热的 house-made=店家自制的
+n.|hand-me-down=别人传下来的旧物 headpats=轻拍脑袋 helpings=食物的份数 hide-and-seek=捉迷藏 higher-ups=上级，高层 horseradishes=辣根 horsey=马儿 hotspring=温泉 houseplant=室内盆栽 houseplants=室内盆栽
+v.|handled=处理，应付 highlighting=标出重点，高亮显示 hafta=不得不（口语）
+adj.|humbled=谦卑的，深感荣幸的
+abbr.|heat'll=heat~will，暑热将
+int.|hurray=好哇，万岁
+adj.|ice-cold=冰凉的 immersive=让人身临其境的 in-person=当面的，亲自的 innocent-looking=看似无害的
+adv.|irritatingly=令人恼火地
+abbr.|int=智力（游戏属性）
+num.|ix=九（罗马数字）
+phr.|ins~and~outs=来龙去脉，细节和门道
+
+# Dialogue with a dropped final g (farmin', fishin', etc.).
+n.|actin=表演，演技 adventurin=冒险 anglin=钓鱼 campin=露营 darlin=亲爱的 farmin=务农，耕作 foragin=采集，觅食
+pron.|anythin=任何东西 everythin=一切，所有东西
+prep.|durin=在……期间
+adj.|amazin=令人惊叹的 deservin=值得的，应得的 devastatin=破坏性极强的 freezin=极冷的
+v.|battlin=战斗 beamin=笑容满面 burnin=燃烧，消耗 changin=改变 chattin=闲聊 checkin=查看，检查 chillin=放松，休闲 cleanin=打扫 comin=来，到来 craftin=制作 creepin=悄悄靠近，爬行
+v.|dancin=跳舞 disappearin=消失 donatin=捐赠 droopin=低垂，蔫下去 dyin=濒死，枯死 earnin=赚取 eatin=吃 enjoyin=享受，喜爱 enterin=进入，参加 eyeballin=盯着看 eyein=注视，打量
+v.|feelin=感觉 fightin=战斗，对抗 fittin=适应，合身 flappin=扑腾，忙乱地走动 flashin=闪烁 flockin=成群聚集 flyin=飞行 glowin=发光 grabbin=抓取，抢拿
+v.|hangin=悬挂，逗留 happenin=发生 harvestin=收获，采收 headin=前往 hearin=听见 helpin=帮忙 hirin=雇用，招聘 holdin=握住，支撑 huntin=寻找，打猎
+v.|improvin=改进，进步 inspirin=启发，激励 investin=投资 invitin=邀请
+
+# Additional dialogue, item and menu vocabulary (J-R).
+n.|jello=果冻 jewelers=珠宝匠，珠宝商 jumprope=跳绳 kickball=足垒球 kittyfish=小猫鱼 knifejaw=石鲷
+v.|joinin=加入，一起参加 jumpin=跳跃 k-i-s-s-i-n-g=接吻，亲嘴 kiddin=开玩笑 knocking=敲，敲打 knowin=知道，了解
+adj.|jam-packed=塞得满满的 jellyfish-inspired=以水母为灵感的 joja-brand=乔家牌的 keto=生酮的 kinder=更友善的
+abbr.|kg=千克，公斤 kg-artisan=千克手工制品 kg-cheese=千克奶酪 kg-produce=千克农产品 kg-wool=千克羊毛
+n.|laughingstock=笑柄 legendaries=传说中的生物
+v.|laughed=笑了 lazin=偷懒，闲散度日 leadin=带路，引领 leavin=离开 lettin=让，允许 licked=舔了 lollygag=闲混，磨蹭 lovin=喜爱
+adj.|labor-intensive=费人力的 lava-fed=以熔岩为热源的 lazier=更懒的 light-headed=头晕的 long-ago=很久以前的 long-forgotten=早已被遗忘的 low-quality=质量差的
+phr.|lemme=让我 lotsa=很多 lotta=很多
+abbr.|lbs=磅
+n.|magnesium=镁 manganese=锰 manifests=货物清单 mashes=捣成泥的食物 meetup=聚会 mercenaries=雇佣兵 merch=商品，周边商品 merlot=梅洛葡萄酒
+n.|mid-twenties=二十五岁左右 millions=数百万，大量 mineralization=矿化作用 mini-series=迷你剧，短剧 mirages=海市蜃楼，幻象 mondays=每周一 moodiness=喜怒无常
+v.|managin=管理，经营 manifesting=显露，表现出 mastering=掌握，精通 mendin=修补，修复 messed=弄乱，搞砸了 messing=乱动，摆弄
+v.|mistaking=认错，误解 moonlightin=做兼职 mulchin=给土壤铺覆盖物
+adj.|meditation-based=以冥想为基础的 mismanaged=管理不善的 missin=不见了的，失踪的 mole-like=像鼹鼠的 monster-free=没有怪物的 multi-cellular=多细胞的
+phr.|many'll=许多会 more'n=比……更多 mustn't=绝不能，不得
+abbr.|mg=毫克 ml=毫升 mmo=魔法改造生物，大型网游 mol=摩尔，物质的量单位 mt=山，山峰
+n.|naptime=午睡时间，小睡时间 nectarine=油桃 nectarines=油桃 neoprene=氯丁橡胶 new-friend=新朋友 new-friends=新朋友
+v.|needa=需要 nestin=筑巢 nibblin=小口啃食
+adj.|next-generation=新一代的 ninja-like=像忍者一样的 non-alcoholic=不含酒精的 non-magic=不会魔法的，无魔法的 non-perishable=不易腐坏的
+phr.|nothin'll=什么也不会
+n.|oaf=笨蛋，粗笨的人 oathkeeper=守誓者 oodles=大量，许多 organics=有机成分，有机物 orgeat=杏仁糖浆 other-friend=别的朋友 other-friends=别的朋友
+adj.|ole=老的，旧的 one-bedroom=一居室的 one-on-one=一对一的 overactive=过于活跃的
+v.|organizin=整理，组织 outfish=钓得比对方多 outgrow=长得太大而容不下 outranged=射程超过 outsell=比对方卖得多 overslept=睡过头了 owning=拥有 owns=拥有
+phr.|outta=从……出来，离开
+n.|palate=味觉，口味 palladium=钯 parries=格挡，招架 patio=露台，庭院 pennies=便士，少量的钱 persimmons=柿子 pick-me-up=提神的东西
+n.|placemat=餐垫 plant-friends=植物朋友 plantings=栽种，栽种的植物 plushie=毛绒玩具 plushies=毛绒玩具 post-production=后期制作 potassium=钾 potionmaking=配制药水 preorder=预订 puppyfish=小狗鱼
+v.|participatin=参加 patterin=发出滴答声 pausing=暂停，停下 pepped=使振奋，使有精神 perfected=完善了 pickin=采摘，挑选 piling=堆积，积累 piloting=驾驶飞机
+v.|piqued=引起了，激起了 pitying=同情，怜悯 plannin=计划，打算 playin=玩，演奏 pokin=戳，探出 ponderin=思考，琢磨 pregaming=出门前先喝几杯
+v.|presenting=赠送，展示 pressuring=施压，迫使 progressed=进步了，发展了 pushes=推，推动 puttin=放置，放入
+adj.|peckish=有点饿的 pettable=可以抚摸的 pizza-flavored=披萨味的 pre-historic=史前的 pre-installed=预装的 put-together=安排得当的，整齐的
+phr.|plants'll=植物会
+abbr.|pc=个人电脑 pto=带薪休假 ptsd=创伤后应激障碍
+n.|rafflesia=大王花 ramen=拉面 real-estate=房地产 reaver=掠夺者 recolors=改色版本，配色模组 redesign=重新设计，改版 reds=红葡萄酒，红色
+n.|replayability=耐玩性，重复游玩价值 riches=财富 roast-beef=烤牛肉 rockslide=山石崩落，塌方 rockslides=山石崩落，塌方 romaine=罗马生菜 rulebook=规则手册
+v.|rainin=下雨 re-watch=重看，再看一遍 recolor=重新上色，变色 reeks=散发臭味 regretting=后悔 ridin=骑，乘 risked=冒险，拿……冒险 rollin=滚动，涌来 roostin=栖息 roundin=绕过，使圆满结束
+adj.|rarest=最稀有的 record-breaking=破纪录的 richest=最富有的，最肥沃的
+abbr.|rd=路（road的缩写）
+
+# Expanded dialogue, items, quests and descriptions.
+n.|salal=白珠树（一种灌木） saturdays=每周六 scepters=权杖，法杖 scotch=苏格兰威士忌 seedmaker=种子生产器 self-discovery=自我认识 self-reflection=自我反思 shadow-person=暗影人
+n.|shrooms=蘑菇（口语） slingshots=弹弓 smashers=粉碎者 smithing=锻造，打铁 snatcher=抢夺者 snips=小剪刀 snow-apple=雪做的苹果 snowlady=女雪人 snowperson=雪人
+n.|speed-gros=生长激素 spellbooks=魔法书 spooler=绕线机 starfruits=杨桃 storytime=讲故事的时间 swordsman=剑士
+n.|tacks=图钉 telekinesis=意念移物 teleportation=瞬间传送 tens=几十 titan=巨人 toolkit=工具箱 toolkits=工具箱 townhouses=联排住宅 troubleshooting=排查故障 turretfish=炮塔鱼
+n.|undeadfish=亡灵鱼 unknowns=未知的事物 viper=毒蛇 viticulture=葡萄种植 voicemails=语音留言 warmup=热身 winemaking=酿葡萄酒 woodcrafters=木工匠人 workings=运作方式，内部构造 wrongs=错事，不公 youngin=小家伙，年轻人 zinc=锌 zoomies=突然兴奋地疯跑
+n.|spirit-friend=精灵朋友 starfruit-friends=杨桃朋友们 water-friends=水里的朋友们 yellow-friend=黄色的朋友 krobus-friend=科罗布斯朋友 peaches-friend=桃子的朋友
+adj.|scatterbrained=丢三落四的 scummy=有浮渣的，卑鄙的 self-centered=自我中心的 seven-year=七年的 shorter=更短的，更矮的 slide-in=嵌入式的 smallest=最小的 smartest=最聪明的 snobby=势利的
+adj.|strange-colored=颜色奇怪的 strangest=最奇怪的 sub-par=低于一般水平的 suiting=合适的，恰当的 tastier=更美味的 thirstier=更渴的 three-person=三人的 tingly=有刺痛感的
+adj.|top-down=从上向下的 top-quality=品质上乘的 top-shelf=顶级的 trodden-down=被踩平的 two-player=双人玩的 underwhelming=不尽如人意的 unfulfilling=不能让人满足的 untampered=未被动过手脚的 urban-like=像城市的
+adj.|well-made=制作精良的 well-maintained=保养良好的 well-used=经常使用的，物尽其用的 wiser=更明智的 wizarding=巫师的，魔法的
+adv.|single-handedly=独自，单枪匹马地 singlehandedly=独自，靠一己之力 sustainably=可持续地
+v.|sacrificed=牺牲了 scratched=抓破，刮花 scrubbed=用力擦洗 self-destructed=自毁了 shopped=购物 showcased=展示了 showcasing=展示 sighs=叹气 snowed=下雪
+v.|spilt=洒出，打翻 spying=暗中监视 squashing=压扁 squeezing=挤压，挤进 squishing=挤扁，压烂 starred=主演 stockpiled=储备了 stockpiling=大量储备 storing=存放，储藏 strayed=迷路，偏离 stressing=感到压力，强调
+v.|supplied=提供了，供应了 supplying=供应 swatching=试色，制作色样 tackled=着手解决，扑倒 texting=发短信 thanked=感谢了 thawing=解冻 tinkering=摆弄，修修补补 toggling=切换开关
+v.|tracked=追踪了 traded=交易，交换 trespassing=擅自闯入 tripping=绊倒 tweaked=扭伤，微调 twittering=叽叽喳喳地叫 unpick=解开，弄清楚 weirded=使感到古怪 witnessed=目睹了，见证了 witnessing=亲眼目睹
+v.|shapin=形成，塑造 sharin=分享 shippin=出货，运送 showin=展示 sittin=坐着 sleepin=睡觉 speakin=说话 spendin=花费，度过 spikin=使激增 spinnin=旋转，纺线 spreadin=传播，铺开
+v.|startin=开始 starvin=饿极了 stockin=进货，备货 supplyin=供应 surroundin=围绕，包围 swelterin=热得难受 tendin=照料，照看 trekkin=长途跋涉 usin=使用 visitin=拜访，参观
+v.|walkin=走路 waterin=浇水 willin=愿意 winnin=获胜 workin=工作，干活 wrappin=包裹，收尾
+abbr.|sdv=星露谷物语 sve=星露谷物语扩展模组 tbsp=汤匙（计量单位） vhs=家用录像带格式
+pron.|themself=自己（指一个人）
+phr.|s'pose=我想，猜想 sorta=有点儿，算是 these'll=这些将会 whaddaya=你……什么（口语） woulda=本来会，本可以 y'know=你知道的（口语） you-know-where=你知道的那个地方
+phr.|higher~ups=上级，高层 tens~of~millions=数千万 tweaked~my~back=扭伤了腰 shippin~bin=出货箱 weirded~out=觉得怪怪的，吓到了 yarn~spooler=纱线绕线机 viper~eel=毒蛇鳗
+int.|meep=啾（叫声） gwee=嘻嘻（兴奋的叫声） gweee=嘻嘻（兴奋的叫声） bawk=咯咯（鸡叫声） sqwak=嘎（鸟叫声） tch=啧 woohoo=呜呼（欢呼声） tarnation=见鬼（表示惊讶）
+adv.|sooo=太……了（拖长音） soooo=太……了（拖长音） tooootally=完完全全地 waaaay=远远地，非常 weeeell=嗯……（拖长音）
+n.|spoop=搞怪的惊吓（戏称）
+
+# Possessives, contractions and common phrases in dialogue.
+poss.|good-friend's=好朋友的 sea's=海的，海上的 vineyard's=葡萄园的 village's=村庄的 blacksmith's=铁匠的 geologist's=地质学家的 chef's=厨师的 enchanter's=附魔师的 employer's=雇主的
+poss.|tower's=塔的 manager's=经理的 festival's=节日的 public's=公众的 sloth's=树懒的 cat's=猫的 bridge's=桥的 mission's=任务的 else's=其他人的 universe's=宇宙的
+poss.|artist's=艺术家的 family's=家人的，家庭的 driver's=驾驶员的 papa's=爸爸的 child's=孩子的 woman's=女士的 instructor's=老师的 article's=文章的 kind's=同类的
+poss.|clown's=小丑的 saloon's=酒吧的 customer's=顾客的 warlock's=术士的 store's=商店的 lover's=爱好者的，恋人的 tv's=电视的 reception's=招待会的
+phr.|each~other's=彼此的 harm's~way=险境，危险之中 child's~play=轻而易举的事 driver's~license=驾驶证 artist's~block=创作瓶颈 snowball's~chance=极小的机会 lot's~of=很多（通常写作lots~of）
+abbr.|diet's=饮食的，饮食已经 spring's=春天的，春天是 wind's=风的，风正 rain's=雨的，雨正 nobody's=没有人的，还没有人 why's=为什么会 door's=门的，门是
+abbr.|back's=背部的，背部是 automation's=自动化的，自动化是 sword's=剑的，剑已经 marnie'd=玛妮会，玛妮曾
+n.|cd's=光盘（复数） gallons-milk=加仑牛奶
+num.|xii=十二（罗马数字）
+int.|argh=啊（懊恼或痛苦） arr=唉（抱怨声） duh=那当然（口语） dang=哎呀，真是的 eugh=呃（表示厌恶） pfft=噗（轻笑或不屑） rawr=嗷（模仿吼叫） roaar=嗷（吼叫声）
+int.|aaaahhhh=啊（惊叫声） awwww=哎呀（感叹声） c'monnn=快点嘛 heeey=嘿（打招呼） hmmmpff=哼（表示不满） noooooooo=不（拖长音） ohhh=哦（拖长音） oooo=哦（拖长音） ooooo=哦（拖长音） oooooo=哦（拖长音）
+int.|gwaaaah=啊（叫喊声） gwaaaahaa=哇哈哈（大笑） gwahahaha=哇哈哈（大笑） nyahaha=哈哈哈（笑声） waaaahhhh=哇（哭喊声） greee-ah=啊（叫喊声）
+adv.|reeeeeally=真的，实在是
+int.|pleeease=拜托了
+conj.|aaaand=还有，然后（拖长音）
+adj.|boooooring=好无聊（拖长音）
+n.|maaaann=老兄（感叹）
+phr.|no-no=不，不行，禁忌 jump-jump-jump=跳呀跳
+# Nonstandard spellings seen in the source. Show the standard form when useful.
+n.|attrocities=暴行（atrocities） catuses=仙人掌（cactuses） coordinater=协调员（coordinator） fertilzer=肥料（fertilizer） kindess=善意（kindness） knicknacks=小摆件（knickknacks） lazer=激光（laser） portait=肖像（portrait） wisard=巫师（wizard） zuchinni=西葫芦（zucchini）
+adv.|accidently=意外地（accidentally） afterall=毕竟（after~all） easilly=轻易地（easily） onced=曾经（once）
+adj.|devasting=毁灭性的（devastating） rechargable=可充电的（rechargeable） slimey=黏糊糊的（slimy） wonderous=奇妙的（wondrous）
+v.|casted=施法（通常用cast） overcomed=被压倒（overcome）
+phr.|incase=以防（in~case） thats=那是，或引导从句的that everday=每天（every~day）
+phr.|event~coordinater=活动协调员（coordinator）
+
+abbr.|isaac's=艾萨克是，艾萨克的
+n.|elm=榆树 krabby=小螃蟹（昵称） fest=节庆，庆典
+adj.|corneal=角膜的
+v.|gib=给（精灵口语）
+poss.|someones=某人的（someone's）
+phr.|nick~nacks=小摆件，小玩意儿 pre~perfection=达成完美之前
+
+# SVE names as used in English dialogue, letters, signs and labels.
+# Local readings are not imported from a translation pack.
+name|alesia=阿莱西娅 alexa=亚历克莎 alice=爱丽丝 ander=安德 angelica=安杰莉卡 arriens=阿里恩斯 atlantes=阿特兰提斯（人名） axel=阿克塞尔
+name|bam=班姆（名字） barabar=巴拉巴尔 barin=巴林（人名） bella=贝拉 betcy=贝茜 brianna=布里安娜 brooklyn=布鲁克林
+name|camilla=卡米拉 cassandra=卡桑德拉 chloe=克洛伊 chungus=昌格斯（昵称） cicely=西塞莉 claus=克劳斯 cordelia=科迪莉娅 cosmo=科斯莫
+name|dawkins=道金斯 dewey=杜威 draco=德拉科 ed=埃德（名字） ekon=埃孔 eleanor=埃莉诺 emin=埃明 fector=费克特 freya=芙蕾雅
+name|gerta=格尔塔 gideon=吉迪恩 gingi=金吉 gribble=格里布尔 hamish=哈米什 haruhi=哈露希（人名） higott=希戈特 hoomus=胡姆斯 isabelle=伊莎贝尔
+name|jace=杰斯 jadu=贾杜 jax=贾克斯 jerad=杰拉德 jolyne=乔琳 katie=凯蒂 keiko=惠子 kendra=肯德拉 ketra=凯特拉 kiyoko=清子
+name|lulu=露露 magnus=马格努斯 martin=马丁 marton=马顿 merlin=梅林 morgan=摩根 mylo=迈洛 nyx=尼克斯
+name|olivia=奥利维亚 ozul=奥祖尔 peterson=彼得森 pipsie=皮普西 poot=普特 pythagoras=毕达哥拉斯
+name|ralph=拉尔夫 razolyn=拉佐琳 razzy=拉兹（昵称） ricken=里肯 robert=罗伯特 ronson=龙森
+name|scarlett=斯嘉丽 silvian=西尔维安 skott=斯科特 sophia=索菲亚 stacie=斯泰茜 suki=苏琪 treyvon=特雷冯 whitley=惠特利 zoey=佐伊
+name|ankar=安卡尔（碑铭） konkor=康科尔（碑铭） vunok=武诺克（碑铭） zinnes=有毒水母名 zines=有毒水母名，独立小刊物
+name|camika=卡米卡（猜测的名字） camalla=卡玛拉（猜测的名字） camina=卡米娜（猜测的名字） rasomodius=法师名的异拼
+
+# Named places, institutions and groups.
+name|abeja=阿贝哈 atlantis=亚特兰蒂斯 cascadian=喀斯喀特的 everton=埃弗顿（镇名） fairhaven=费尔黑文 ferngillian=芬吉尔的
+name|galdora=加尔多拉 galdoran=加尔多拉的 gotoran=戈托罗的 gotoroan=戈托罗的 grenville=格伦维尔 kohldur=科尔杜尔
+name|merrychester=梅里切斯特 pellcar=佩尔卡 pine-mesa=松台地（地名） pondwood=池林（地名） sakura=樱花（葡萄园名） sautine=索汀
+name|shearwater=希尔沃特（桥名） vataku=瓦塔库（矿区） volvos=沃尔沃斯（山名） zaza=扎扎（城市名）
+name|abeja~vineyard=阿贝哈葡萄园 aurora~vineyard=极光葡萄园 blue~moon~vineyard=蓝月葡萄园 sakura~vineyard=樱花葡萄园 sunshine~vineyard=阳光葡萄园
+name|emerald~farm=翡翠农场 fairhaven~farm=费尔黑文农场 grampleton~fields=格兰普顿田野 grampleton~suburbs=格兰普顿郊区 grampleton~coastline=格兰普顿海岸
+name|cascadian~mountain~range=喀斯喀特山脉 cascadian~mountains=喀斯喀特山脉 corneal~mountain=科尼尔山 mount~kohldur=科尔杜尔山 grenville~falls=格伦维尔瀑布
+name|castle~village=城堡村 castle~village~outpost=城堡村前哨站 crimson~badlands=猩红荒地 crimson~sands=猩红沙地 fable~reef=寓言礁
+name|enchanted~grove=魔法林地 forbidden~maze=禁忌迷宫 junimo~woods=祝尼魔森林 junimo~village=祝尼魔村 sprite~spring=精灵泉
+name|first~slash~guild=第一斩公会 galdoran~outpost=加尔多拉前哨站 highlands~cavern=高地洞穴 joja~emporium=乔家百货商场
+name|pine-mesa~city=松台地市 pondwood~suburbs=池林郊区 sautine~city=索汀市 zaza~city=扎扎市 pellcar~university=佩尔卡大学 shearwater~bridge=希尔沃特桥
+
+# Proper names on products, in works of fiction and in mod settings.
+name|algren=奥尔格伦（品牌） casper=卡斯珀（工具包名） celestron=星特朗 cellstar=塞尔斯塔（树名） cjb=辅助菜单模组名的一部分 concernedmonkey=游戏中开发者的网名
+name|eemie=改色模组的相关专名 flashshifter=扩展模组作者名 forsont=福尔松（船名） garden-tone=园艺肥料名 ge=通用电气（品牌） gostation=游戏主机名
+name|jajo=贾乔（公司名） jojafamily=乔家员工折扣码 metube=视频平台名 morson=莫森（船名） mulch-tone=园艺肥料名 neendo=游戏机品牌 nexsstar=望远镜系列名
+name|nvidia=英伟达 plantix=栽培基质名 reuters=路透（公司名） riva=显卡系列名 starblue=星蓝（模组名）
+name|arcandium=阿坎迪姆 doomshadow=末日暗影 flamebound=烈焰之缚 galaxa=街机游戏名 gatsbish=盖茨比什 grenchin=格伦钦
+name|honjo=本庄 jpk=草原之王（游戏简称） lonk=隆克（游戏角色名） lunzar=伦扎尔（饮品名） masamune=正宗（刀名） moonshard=月之碎片 murkers=默克斯（书名用词） nosferatu=诺斯费拉图
+name|sharnia=夏尼亚 solorian=索洛里安 soulspell=灵魂咒语 waluigi=瓦路易吉 yashi=雅西
+name|goblin~murkers=哥布林默克斯 honjo~masamune=本庄正宗 lazer~battleships=激光战舰 merlin~doctrine=梅林准则 solorian~chronicles=索洛里安编年史 starblue~valley=星蓝谷（改色模组）
+name|stardew~valley~expanded=星露谷物语扩展模组 casper~toolkit=卡斯珀工具包 casper~toolkits=卡斯珀工具包 cjb~cheats~menu=游戏辅助菜单模组
+
+# Possessives. A few spellings are also contractions in the same dialogue files.
+poss.|alice's=爱丽丝的 andy's=安迪的，或安迪是 bex's=贝克斯的 camilla's=卡米拉的，或卡米拉是 celcia's=塞尔西亚的 claire's=克莱儿的，克莱儿是或已 clarsha's=克拉莎的
+poss.|dewey's=杜威的 elliot's=艾利欧特的 ferngill's=芬吉尔的 grampleton's=格兰普顿的 hank's=汉克的 henchman's=随从的 highland's=高地的
+poss.|jajo's=贾乔公司的 jojo's=乔乔的 jolyne's=乔琳的 kohldur's=科尔杜尔的 lance's=兰斯的 lori's=洛里的
+poss.|morgan's=摩根的 morris's=莫里斯的 olivia's=奥利维亚的 razzy's=拉兹的 scarlett's=斯嘉丽的，或斯嘉丽是 smith's=史密斯的
+poss.|sophia's=索菲亚的，或索菲亚是 suki's=苏琪的，苏琪正或已 susan's=苏珊的，或苏珊是 treyvon's=特雷冯的 ursula's=厄休拉的 victor's=维克多的，或维克多是
+
+# Unusual speech and identifiers visible in the configuration or in-game code sample.
+poss.|other's=对方的，另一个的
+int.|la=啦（哼唱声）
+v.|hab=有（精灵口语）
+adv.|leas=至少（口语，least）
+adj.|goated=和山羊玩够了（双关）
+n.|cheez=奶酪（cheese的趣拼）
+phr.|cheez~curls=奶酪味卷卷脆 dusty~marsh~tonics=蒙尘的沼泽补剂
+name|rasmatasmodius=对法师名字的戏称 warplocation=传送位置设置 grandpasshed=爷爷的棚屋
+name|ondaystarted=新的一天开始时 daystartedeventargs=新一天开始事件的参数 masterplayer=主玩家，房主 mailreceived=已收到的信件 cciscomplete=社区中心完成标记
+name|hascompletedcommunitycenter=是否已完成社区中心 removecharacterfromitslocation=将角色移出所在地点 morristod=莫里斯的角色标识
+name|onsaveloaded=读取存档时 saveloadedeventargs=读取存档事件的参数 isworldready=游戏世界是否就绪 getfield-multiplayer=获取联机字段 typeof=获取类型 getvalue=获取值
+name|farmanimal=农场动物 whitecow=白色奶牛 getnewid=获取新编号 tilesize=图块边长 getlocationfromname=按名称获取地点 marnieslivestock=玛妮的牲畜
+
+# Lookup Anything. Fixed expressions only; isolated labels are in neighbors.tsv.
+name|abigailmine=矿洞中阿比盖尔的临时标识
+phr.|gift~tastes=礼物喜好 loved~gifts=最爱的礼物 liked~gifts=喜欢的礼物 neutral~gifts=反应一般的礼物 disliked~gifts=不喜欢的礼物 hated~gifts=讨厌的礼物
+phr.|today's~schedule=今日日程 npc~profile=角色资料
+phr.|critical~chance=暴击率 critical~damage=暴击伤害 attack~speed=攻击速度 normal~damage=普通伤害 player~bonuses=玩家加成 speed~bonuses=速度加成
+phr.|spawn~rules=生成规则 spawn~conditions=出现条件 fish~pond~drops=鱼塘产物 fishing~level=钓鱼等级 uncaught~fish=尚未钓到的鱼 fishing~area=钓鱼区域
+phr.|even~days=偶数日 odd~days=奇数日 bear~fruit=结出果实，取得成果 out~of~season=过季，不当季 next~harvest=下次收获 per~harvest=每次收获
+phr.|growth~stage=生长阶段 fully~grown=已长成 date~planted=种植日期 tea~bush=茶树 tea~leaves=茶叶 fruit~tree=果树
+phr.|feed~trough=喂食槽 feed~slots=饲料槽位 water~trough=水槽 water~troughs=水槽 water~bowl=水碗 golden~animal~cracker=金色动物饼干
+phr.|shipping~box=出货箱 full~shipment~achievement=全部出货成就 construction~costs=建造所需费用和材料 quest~progress=任务进度 current~quests=当前任务 eradication~goal=消灭目标
+phr.|input~item=放入的物品 target~item=目标物品 produces~dye=产出染料 can~be~dyed=可以染色 output~ready=产物已就绪 output~processing=正在加工
+phr.|sells~for=售价为 sells~to=卖给 see~also=另见 needed~for=用于，所需 due~to=由于，因为
+phr.|adventure~guild=探险家公会 bulletin~board=公告栏 boiler~room=锅炉房 crafts~room=工艺室 fish~tank=鱼缸 farm~cave=农场洞穴 mine~level=矿井层数
+phr.|ginger~island=姜岛 night~market=夜市 forest~spirit=森林精灵 flute~block=长笛块 flute~blocks=长笛块 gem~birds=宝石鸟 pitch~values=音高数值
+phr.|raw~data=原始数据 data~mining~fields=原始数据字段 data~mining=数据挖掘 data~miners=数据挖掘者 context~tag=上下文标签 context~tags=上下文标签 internal~id=内部编号 qualified~id=包含类型的编号
+phr.|map~tile=地图图块 map~tiles=地图图块 map~properties=地图属性 tile~property=图块属性 index~property=索引属性 tile~lookups=图块查询 blend~mode=混合模式
+phr.|advanced~options=高级选项 progression~mode=进度模式 visual~theme=界面主题 save~format=存档格式 invalid~recipes=无效配方 broken~items=无效或损坏的物品
+phr.|collapse~large~fields=折叠过长的字段 search~menu=搜索菜单 lookup~menu=查询菜单 lookup~results=查询结果 target~redirection=目标重定向
+phr.|scroll~up=向上滚动 scroll~down=向下滚动 page~up=向上翻页 page~down=向下翻页 scroll~amount=滚动距离 double~tap=双击屏幕
+phr.|left~mouse~button=鼠标左键 hide~on~key~up=松开按键时隐藏 lookup~key=查询键 toggle~lookup=切换查询界面 toggle~search=切换搜索界面 toggle~debug=切换调试模式
+phr.|break~apart=打碎，拆开 sundry~goods=各种物品 on~specific~days=在特定日期 random~checks=随机判定 crystal~id=水晶编号
+phr.|unowned~items=尚未拥有的物品 unowned~gifts=尚未拥有的礼物 unrevealed~gifts=喜好尚未知的礼物 puzzle~solutions=解谜方法 debug~information=调试信息

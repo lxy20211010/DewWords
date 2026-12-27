@@ -27,6 +27,10 @@ internal sealed class Artwork
         ".kGkkkkkkkkkkgk.",".kgGGGGGGGGGggk.",".kkkkkkkkkkkkkk.",".kYWWWWooWWWWk..",
         ".kwwwwwbbwwwwkk.",".kkkkkkbbkkkkkk.",".......bB.......",".......b........"};
     private const int BulbX=80, BulbSize=15;
+    private static readonly string[] star={
+        "......k......",".....kyk.....",".....kyk.....","....kyyyk....","kkkkkyyykkkkk",
+        ".kyyyyyyyyyk.","..kyyyyyyyk..","...kyyyyyk...","...kyyyyyk...","..kyyykyyyk..",
+        "..kykk.kkyk..","..kk.....kk..","..k.......k.."};
     private static readonly string[] bulb={
         ".......B.......","..B....o....B..","...o..kkk..o...",".....kYYYk.....","....kYWWYyk....",
         "...kYWYyyyok...","...kYYyyyyok...","Bo.kyyyyyyok.oB","...koyyyyook...","....koyyyok....",
@@ -71,17 +75,18 @@ internal sealed class Artwork
             for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)Point(xx+i,yy+j,0x8b431c);
             Point(xx,yy,0xffdf78);Point(xx,yy+1,0xc26724);
         }
-        void Icon(string[] icon,int baseX){
+        void Icon(string[] icon,int baseX,int top=0,bool hollow=false){
             for(int y=0;y<icon.Length;y++)for(int x=0;x<icon[y].Length;x++){
                 int c=icon[y][x] switch{
                     'k'=>0x533119,'g'=>0x57903b,'G'=>0x92c83c,'L'=>0xe1eb73,'w'=>0xffcd64,
                     'o'=>0xd68334,'b'=>0xa45b25,'B'=>0x7e401d,'W'=>0xffffff,'Y'=>0xfffbac,
                     'y'=>0xffdf09,'T'=>0xd3dfed,'t'=>0x817391,_=>-1
                 };
-                if(c>=0)Point(x+baseX,y,c);
+                if(c>=0&&(!hollow||icon[y][x]=='k'))Point(x+baseX,y+top,c);
             }
         }
         Icon(sprout,32);Icon(sound,48);Icon(bulb,BulbX);Icon(book,96);Point(63,0,0xffffff);
+        Icon(star,32,16,true);Icon(star,48,16);
         for(int j=0;j<6;j++)for(int k=j;k<11-j;k++)
             Point(64+k,j,j==5||k==j||k==10-j?0x51281e:k==j+1||k==9-j?0x98431a:0xf49527);
 
@@ -137,6 +142,11 @@ internal sealed class Artwork
         Text(b,key,x+26*size,top+9*size,size,0xffeea5);
         Text(b,"查词",x+26*size+cap,top+9*size,size);
         return new(x,x,width,height);
+    }
+    internal bool CanDisplay(string text)
+    {
+        foreach(char c in text)if(!char.IsWhiteSpace(c)&&!letters.ContainsKey(c))return false;
+        return true;
     }
     private (int X,int Y,int W) Glyph(char ch)=>letters.TryGetValue(ch,out var g)?g:letters['?'];
     public int Advance(char ch,int scale)=>Glyph(ch).W*scale;
@@ -194,7 +204,7 @@ internal sealed class Artwork
 
     internal readonly record struct Layout(
         int X,int Y,int W,int H,int Tip,
-        string Title,int TitleScale,int TagX,int TagY,string Hotkey,int ButtonX,
+        string Title,int TitleX,int TitleScale,int TagX,int TagY,string Hotkey,int ButtonX,
         int IpaX,int IpaY,int IpaScale,
         int ZScale,int OtherX,int OtherY,int NoteY,int NoteScale,string Guide,int GuideScale,int GuideX,int GuideY);
 
@@ -210,7 +220,7 @@ internal sealed class Artwork
     }
 
     // A missing symbol can change the pronunciation. Never substitute '?' or truncate IPA.
-    private int IpaWidth(string? text)
+    internal int IpaWidth(string? text)
     {
         if(string.IsNullOrEmpty(text))return 0;
         int width=0;
@@ -222,16 +232,16 @@ internal sealed class Artwork
     }
 
     private static (int TitleScale,int TagX,int TagY,int IpaX,int IpaY,int IpaScale) Header(
-        int inner,int head,int ipa,int controls,int maxTagY)
+        int inner,int head,int ipa,int controls,int maxTagY,int titleX)
     {
         const int gap=10,first=24,second=56;
-        int room=inner+Inset-TitleStart,available=room-gap-controls;
+        int room=inner+Inset-titleX,available=room-gap-controls;
         int titleScale=head*2<=room?2:1;
         for(int scale=2;ipa>0&&scale>0;scale--){
             int span=ipa*scale+gap;
             if(head*2+span<=available){
                 int size=head*3+span<=available?3:2;
-                int x=TitleStart+head*size+gap;
+                int x=titleX+head*size+gap;
                 return (size,x+span,first,x,first+(2-scale)*8,scale);
             }
             // Wrap at the boundaries between the word, pronunciation and controls.
@@ -239,22 +249,25 @@ internal sealed class Artwork
             if(span+controls<=inner)
                 return (titleScale,Inset+span,second,Inset,second+(2-scale)*8,scale);
             if(head*titleScale+span<=room)
-                return (titleScale,Inset,second,TitleStart+head*titleScale+gap,first+(2-scale)*8,scale);
+                return (titleScale,Inset,second,titleX+head*titleScale+gap,first+(2-scale)*8,scale);
             int third=second+16*scale+2;
             if(ipa*scale<=inner&&third<=maxTagY)
                 return (titleScale,Inset,third,Inset,second,scale);
         }
         if(head*3<=available)titleScale=3;
-        return head*2>available?(titleScale,Inset,50,0,0,0):(titleScale,TitleStart+head*titleScale+gap,first,0,0,0);
+        return head*2>available?(titleScale,Inset,50,0,0,0):(titleScale,titleX+head*titleScale+gap,first,0,0,0);
     }
 
-    public Layout Place(Entry e,Area a,int width,int height,int fallbackTop,string hotkey,bool pad=false,string? keyboardGuide=null,StudyBindings? keysForPad=null)
+    public Layout Place(Entry e,Area a,int width,int height,int fallbackTop,string hotkey,bool pad=false,string? keyboardGuide=null,
+        StudyBindings? keysForPad=null,FavoriteButton? favorite=null,string favoriteKey="")
     {
         int room=Math.Min(pad?616:564,width-18),inner=room-2*Inset;
         int tag=Length(e.Tag,2);
         hotkey=Fit(hotkey,(inner-tag-38)/2,out int key);
         int controls=tag+(key==0?0:38+key*2);
         string title=Fit(e.Head,room-TitleStart-Inset,out int head);
+        int titleX=favorite==null?TitleStart:Math.Max(TitleStart,Inset+6+
+            favorite.Layout(this,favoriteKey,Math.Min(156,inner-6-head*2)));
         int ipa=IpaWidth(e.Ipa);
         const int senseRow=86;
 
@@ -266,7 +279,7 @@ internal sealed class Artwork
         bool stack=combined>inner;
         int senseHeight=senseRow+(stack?20:0);
         int maxTagY=height-10-senseHeight-(string.IsNullOrEmpty(e.Note)?0:20);
-        var header=Header(inner,head,ipa,controls,maxTagY);
+        var header=Header(inner,head,ipa,controls,maxTagY,titleX);
         int h=header.TagY+senseHeight;
         int body=stack?Math.Max(sense*zs,other):combined;
         int noteScale=0;
@@ -286,7 +299,7 @@ internal sealed class Artwork
             guideScale=1;
             controls+=12+Length(guide,1);
             h-=header.TagY;
-            header=Header(inner,head,ipa,controls,height-10-h);
+            header=Header(inner,head,ipa,controls,height-10-h,titleX);
             h+=header.TagY;
         }else if((pad||keyboardGuide!=null)&&space>=22){
             guide=keyboardGuide??PadGuide(inner,hotkey.Length!=0,false,keysForPad??StudyBindings.Default);
@@ -297,7 +310,7 @@ internal sealed class Artwork
             h+=16*guideScale+6;
         }
         var (titleScale,tagX,tagY,ipaX,ipaY,ipaScale)=header;
-        int need=Math.Max(TitleStart+head*titleScale,Math.Max(tagX+controls,ipaX+ipa*ipaScale))+Inset;
+        int need=Math.Max(titleX+head*titleScale,Math.Max(tagX+controls,ipaX+ipa*ipaScale))+Inset;
         int guideX=inline?tagX+tag+12:Inset;
         int guideY=inline?tagY+8:h-15-16*guideScale;
         int otherY=tagY+(stack?senseRow-12:48),noteY=tagY+senseHeight-12;
@@ -314,16 +327,18 @@ internal sealed class Artwork
             if(y+h>height-6)y=fallbackTop-h-6;
             y=Math.Clamp(y,5,Math.Max(5,height-h-6));
         }
-        return new(x,y,w,h,tip,title,titleScale,tagX,tagY,hotkey,w-Inset-key*2,ipaX,ipaY,ipaScale,
+        favorite?.Place(x+Inset,y+38);
+        return new(x,y,w,h,tip,title,titleX,titleScale,tagX,tagY,hotkey,w-Inset-key*2,ipaX,ipaY,ipaScale,
             zs,otherX,otherY,noteY,noteScale,guide,guideScale,guideX,guideY);
     }
-    public void Bubble(IBlit b,Entry entry,in Layout p)
+    public void Bubble(IBlit b,Entry entry,in Layout p,FavoriteButton? favorite=null)
     {
         int x=p.X,y=p.Y,w=p.W,h=p.H;
         Frame(b,x,y,w,h);
         if(p.Tip>=0)b.Draw(64,0,11,6,x+p.Tip,y+h-2,22,12,0xffffff);
-        b.Draw(32,0,12,13,x+23,y+25,24,26,0xffffff);
-        Text(b,p.Title,x+TitleStart,y+(p.TitleScale==3?16:23),p.TitleScale);
+        if(favorite==null)b.Draw(32,0,12,13,x+23,y+25,24,26,0xffffff);
+        else favorite.Draw(b,this);
+        Text(b,p.Title,x+p.TitleX,y+(p.TitleScale==3?16:23),p.TitleScale);
         if(p.IpaScale>0)Text(b,entry.Ipa!,x+p.IpaX,y+p.IpaY,p.IpaScale,Chestnut);
         int row=y+p.TagY;
         Text(b,entry.Tag,x+p.TagX,row,2,Green);

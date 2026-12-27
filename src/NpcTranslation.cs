@@ -91,6 +91,15 @@ internal sealed partial class MenuTranslation
         return words.GetValueOrDefault(word);
     }
 
+    // Ignore non-matches. Identical translations agree, conflicting ones are ambiguous.
+    private static bool TryMergeMatch(ref string? result,string? candidate)
+    {
+        if(candidate==null)return true;
+        if(result!=null)return result==candidate;
+        result=candidate;
+        return true;
+    }
+
     private string? NpcText(string key,DialogueBox box)
     {
         var d=box.characterDialogue;
@@ -107,12 +116,8 @@ internal sealed partial class MenuTranslation
         string[] a=en.Split('/'),b=zh.Split('/');
         if(a.Length<9||b.Length<9)return null;
         string? result=null;
-        for(int i=0;i<=8;i+=2){
-            var match=Translation.Match(a[i],b[i],key,d);
-            if(match==null)continue;
-            if(result!=null&&result!=match)return null;
-            result=match;
-        }
+        for(int i=0;i<=8;i+=2)
+            if(!TryMergeMatch(ref result,Translation.Match(a[i],b[i],key,d)))return null;
         if(result!=null||!ValidAssetName(who)||Game1.game1?.instanceGameLocation?.currentEvent!=null)return result;
 
         // chooseResponse discards the key. Only search the current speaker's
@@ -122,9 +127,7 @@ internal sealed partial class MenuTranslation
         foreach(var (id,script) in lines.English){
             if(who=="Lewis"&&id!="Phone_Ring_Lewis"||!script.Contains("$y '",StringComparison.Ordinal)||
                 !lines.Chinese.TryGetValue(id,out var translated))continue;
-            if(QuickText(script,translated,key,box) is not string match)continue;
-            if(result!=null&&result!=match)return null;
-            result=match;
+            if(!TryMergeMatch(ref result,QuickText(script,translated,key,box)))return null;
         }
         return result;
     }
@@ -146,7 +149,12 @@ internal sealed partial class MenuTranslation
     {
         if(en.Contains("$y '",StringComparison.Ordinal))return QuickText(en,zh,key,box);
         if(!box.isQuestion||box.responses==null||!en.Contains("$r ",StringComparison.Ordinal))return null;
-        string? responseKey=Array.Find(box.responses,r=>r?.responseText is string text&&Key(text)==key)?.responseKey;
+        string? responseKey=null;
+        foreach(var response in box.responses){
+            if(response?.responseText is not string text||Key(text)!=key)continue;
+            responseKey=response.responseKey;
+            break;
+        }
         if(string.IsNullOrWhiteSpace(responseKey))return null;
         string[] a=en.Split('#','|'),b=zh.Split('#','|');
         if(a.Length!=b.Length)return null;
@@ -158,9 +166,7 @@ internal sealed partial class MenuTranslation
             // Some event options have extra effects after the response key.
             if(args.Length<4||args[3]!=responseKey)continue;
             var match=Translation.Match(a[i],b[i],key,box.characterDialogue,DialogueParameter);
-            if(match==null)continue;
-            if(result!=null&&result!=match)return null;
-            result=match;
+            if(!TryMergeMatch(ref result,match))return null;
         }
         return result;
     }
@@ -215,11 +221,8 @@ internal sealed partial class MenuTranslation
         if(!current||d.TranslationKey!=null)return null;
         static string Pages(string text)=>text.Replace("**","\u0001").Replace('*','#').Replace('\u0001','*');
         string? result=null;
-        for(int i=2;i<a.Length;i+=2){
-            if(Translation.Match(Pages(a[i]),Pages(b[i]),line,d) is not string value)continue;
-            if(result!=null&&result!=value)return null;
-            result=value;
-        }
+        for(int i=2;i<a.Length;i+=2)
+            if(!TryMergeMatch(ref result,Translation.Match(Pages(a[i]),Pages(b[i]),line,d)))return null;
         return result;
     }
 }

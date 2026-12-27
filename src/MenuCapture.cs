@@ -4,6 +4,7 @@ using System.Text;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using StardewValley;
 using StardewValley.BellsAndWhistles;
 using StardewValley.Menus;
 
@@ -20,7 +21,7 @@ internal sealed class MenuCapture
     private SpriteBatch? batch;
     private int width,height,chars,tooltipDepth,tip;
     private IClickableMenu? menu;
-    private bool probing,waitingForChild;
+    private bool probing,waitingForChild,englishOnly;
     internal List<MenuField> Lines {get;}=new();
     internal bool HasText {get;private set;}
 
@@ -69,7 +70,7 @@ internal sealed class MenuCapture
         }
     }
 
-    internal void Begin(SpriteBatch batch,int width,int height,IClickableMenu? parent=null)
+    internal void Begin(SpriteBatch batch,int width,int height,IClickableMenu? parent=null,bool englishOnly=false)
     {
         active?.End();
         Clear();
@@ -79,17 +80,18 @@ internal sealed class MenuCapture
         this.batch=batch;
         this.width=width;
         this.height=height;
+        this.englishOnly=englishOnly;
         active=this;
     }
 
-    internal void Probe(SpriteBatch batch,int width,int height,IClickableMenu? parent=null)
+    internal void Probe(SpriteBatch batch,int width,int height,IClickableMenu? parent=null,bool englishOnly=false)
     {
         // An explicit lookup takes precedence over a passive hint on the same screen.
         if(active!=null&&!active.probing){
             if(active!=this)Clear();
             return;
         }
-        Begin(batch,width,height,parent is BuildingPaintMenu or BuildingSkinMenu?parent:null);
+        Begin(batch,width,height,englishOnly||parent is BuildingPaintMenu or BuildingSkinMenu?parent:null,englishOnly);
         probing=active==this;
     }
 
@@ -169,7 +171,8 @@ internal sealed class MenuCapture
             if(probing)
             {
                 // Don't measure partly obscured labels to provide a hint.
-                if(x>=clip.Left&&VisibleWord(source,limit,font==null,y,row,clip))
+                if(x>=clip.Left&&(englishOnly?VisibleEnglish(source,limit,font==null,y,row,clip)
+                                             :VisibleWord(source,limit,font==null,y,row,clip)))
                 {
                     HasText=true;
                     End();
@@ -189,30 +192,79 @@ internal sealed class MenuCapture
                 float length=font==null?SpriteText.getWidthOfString(text):font.MeasureString(text).X*scale.X;
                 if(x+length<=clip.Left)return;
             }
-            // Scrolled quest details can draw whole paragraphs under a scissor rectangle.
-            int start=0;
-            while(y+row<=clip.Top)
-            {
-                int split=text.IndexOf('\n',start);
-                if(split<0)return;
-                start=split+1;
-                y+=row;
-            }
-            float top=y;
-            int end=start;
-            while(y<clip.Bottom&&end<text.Length)
-            {
-                int split=text.IndexOf('\n',end);
-                end=split<0?text.Length:split+1;
-                y+=row;
-            }
-            Add(text[start..end].Replace("\r","").Trim(),x,top,font==null);
+            var range=VisibleRange(text,false,ref y,row,clip);
+            if(englishOnly&&!ReliableEnglish(text.AsSpan()[range]))return;
+            Add(text[range].Replace("\r","").Trim(),x,y,font==null);
         }
         catch(Exception)
         {
             // A changed or disposed graphics resource must never interrupt the native draw.
             End();
         }
+    }
+
+    // Apply the same scissor boundaries to the passive hint and the captured text.
+    private static Range VisibleRange(ReadOnlySpan<char> text,bool pixel,ref float y,float row,Rectangle clip)
+    {
+        int start=0;
+        char split=pixel?'^':'\n';
+        while(y+row<=clip.Top){
+            int next=text[start..].IndexOfAny('\n',split);
+            if(next<0)return 0..0;
+            start+=next+1;
+            y+=row;
+        }
+        int end=start;
+        for(float top=y;top<clip.Bottom&&end<text.Length;top+=row){
+            int next=text[end..].IndexOfAny('\n',split);
+            if(next<0)return start..text.Length;
+            end+=next+1;
+        }
+        return start..end;
+    }
+
+    private bool VisibleEnglish(object source,int limit,bool pixel,float y,float row,Rectangle clip)
+    {
+        if(source is string s){
+            var text=s.AsSpan(0,Math.Min(limit,s.Length));
+            return ReliableEnglish(text[VisibleRange(text,pixel,ref y,row,clip)]);
+        }
+        if(source is not StringBuilder b)return false;
+        // Bounded by MaxBlockLength. Never materialize a tooltip just to show a hint.
+        Span<char> buffer=stackalloc char[Math.Min(limit,b.Length)];
+        b.CopyTo(0,buffer,buffer.Length);
+        return ReliableEnglish(buffer[VisibleRange(buffer,pixel,ref y,row,clip)]);
+    }
+
+    // In a Chinese UI a name, key legend or embedded English label isn't enough.
+    // Check the whole visible block, even when the first line already looks English.
+    private bool ReliableEnglish(ReadOnlySpan<char> text)
+    {
+        text=text.Trim();
+        if(text.Length<4||text.StartsWith(@"Strings\",StringComparison.OrdinalIgnoreCase)||
+           text.StartsWith("Strings/",StringComparison.OrdinalIgnoreCase))return false;
+        int letters=0,words=0,run=0;
+        bool number=false;
+        foreach(char ch in text){
+            if(IsLetter(ch)){
+                letters++;
+                if(++run==2)words++;
+                continue;
+            }
+            if(ch>127&&ch is not ('‘' or '’' or '“' or '”' or '…' or '–' or '—')&&!char.IsWhiteSpace(ch))return false;
+            if(ch is >= '0' and <= '9')number=true;
+            if(ch is not ('-' or '\'' or '’'))run=0;
+        }
+        // An isolated label (e.g. "Save") is useful in a mod's own menu. On
+        // vanilla screens keep the stricter rule so names don't claim Q/R3.
+        if(words<2||letters<6){
+            if(words!=1||letters<4||number||menu==null||menu.GetType().Assembly==typeof(IClickableMenu).Assembly)return false;
+        }
+        if(number&&(text.StartsWith("Day ",StringComparison.OrdinalIgnoreCase)||
+                    text.Contains("Year ",StringComparison.OrdinalIgnoreCase)))return false;
+        var player=Game1.player;
+        return !text.Equals(player?.Name,StringComparison.OrdinalIgnoreCase)&&
+               !text.Equals(player?.farmName?.Value,StringComparison.OrdinalIgnoreCase);
     }
 
     private static bool VisibleWord(object source,int limit,bool pixel,float y,float row,Rectangle clip)

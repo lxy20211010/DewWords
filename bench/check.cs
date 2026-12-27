@@ -52,6 +52,10 @@ sealed partial class Check : IBlit
         TestSMAPI();
         StudyBindingTests();
         LexTests.Run();
+        ModTextTests.Run();
+        ModTranslationTests.Run();
+        LookupTemplateTests.Run();
+        SveDialogueTests.Run();
         PronunciationTests.Run();
         TranslationTests.Run(g);
         MenuTimeTests.Run(g);
@@ -64,6 +68,9 @@ sealed partial class Check : IBlit
         V3Tests.Run();
         BubbleTests.Run();
         RecordTests();
+        FavoritesTests.Run();
+        FavoriteSentenceTests.Run();
+        FavoriteViewTests.Run(new Artwork("src/assets/type.bin",out _));
         UpgradeTests();
         SpeechGainTests();
         BackgroundMixTests(g);
@@ -93,7 +100,7 @@ sealed partial class Check : IBlit
         var plugin=Activator.CreateInstance(dllType)!;
         const BindingFlags f=BindingFlags.NonPublic|BindingFlags.Instance;
         Type cls(string name)=>dllType.Assembly.GetType("DewWords."+name)!;
-        dllType.GetField("lex",f)!.SetValue(plugin,Activator.CreateInstance(cls("Lexicon"),"src/assets/lex.bin",null));
+        dllType.GetField("lex",f)!.SetValue(plugin,Activator.CreateInstance(cls("Lexicon"),"src/assets/lex.bin",null,null));
         dllType.GetField("voice",f)!.SetValue(plugin,Activator.CreateInstance(cls("Voice")));
         var map=dllType.GetMethod("MapPage",f)!.CreateDelegate<Action<StardewValley.Menus.DialogueBox>>(plugin);
         object read()=>dllType.GetField("page",f)!.GetValue(plugin)!;
@@ -239,7 +246,7 @@ sealed partial class Check : IBlit
         var voice=new Voice{Speed=-1,Volume=Voice.DefaultVolume};
         var lex=new Lexicon("src/assets/lex.bin");
         var s=new Sample(new Artwork("src/assets/type.bin",out _),lex,924,486);
-        using var speech=new Voice.Engine();
+        using var speech=new WindowsVoice();
         var engine=speech.Player;
         var terms=s.Sheet.Marks.Select((m,i)=>s.Sheet.Hit(m.Box.X+1,m.Box.Y+1,999)).Distinct().ToArray();
         Directory.CreateDirectory("sound");

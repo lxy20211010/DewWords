@@ -9,6 +9,20 @@ project = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(project))
 sys.dont_write_bytecode = True
 from package import check_manifest, check_paths, shared
+from lexicon.word_index import pack, records
+
+# Exercise both index versions at the byte boundary, including empty IPA values.
+for size, header in [(255, b"DWI2"), (256, b"DWI1")]:
+    sample = [("a", ""), ("b", "ɑ"+"x"*(size-4))]
+    raw = pack(b"DWI", sample)
+    assert raw[:4] == header
+    assert [(k.decode("ascii"), v.decode("utf8")) for k,v in records(raw, b"DWI")] == sample
+    for invalid in (raw[:-1], raw[:4]+bytes(4)+raw[8:], raw[:8]+b"\1"+raw[9:]):
+        try:
+            list(records(invalid, b"DWI"))
+        except ValueError:
+            continue
+        raise AssertionError("Damaged index accepted")
 
 manifest = json.loads((project / "src/manifest.json").read_text("utf8"))
 version = manifest["Version"]
@@ -37,7 +51,7 @@ for names in [["assets/ipa.bin", "Assets/IPA.bin"], ["é", "e\u0301"], [r"assets
 out = project.parent / "outputs"
 build = Path(sys.argv[1]) if len(sys.argv) > 1 else out / "local"
 assert "licenses/CMUdict.txt" in shared
-assert {p.name for p in (project / "src/assets").iterdir() if p.suffix in {".bin", ".png"}} == {
+assert {p.name for p in (project / "src/assets").iterdir() if p.suffix in {".bin", ".png", ".tsv"}} == {
     Path(name).name for name in shared if name.startswith("assets/")
 }
 for mode, folder in [("Mod", "DewWords/"), ("源码", f"DewWords-{version}/src/")]:
@@ -46,11 +60,13 @@ for mode, folder in [("Mod", "DewWords/"), ("源码", f"DewWords-{version}/src/"
         if mode == "Mod":
             assert set(archive.namelist()) == {folder + name for name in [*shared, manifest["EntryDll"]]}
         assert json.loads(archive.read(folder+"manifest.json")) == manifest
+        if mode == "源码":
+            assert f"DewWords-{version}/lexicon/word_index.py" in archive.namelist()
         for asset in shared:
             assert archive.read(folder+asset) == (project / "src" / asset).read_bytes()
         for name in archive.namelist():
             assert Path(name).name.lower() not in ("config.json", "settings.json")
-            assert not Path(name).name.lower().startswith("record-")
+            assert not Path(name).name.lower().startswith(("record-", "favorites-"))
 
 custom = {"SpeechVolume": 0, "ReadKey": "F2", "VoiceEnabled": False, "LookupHint": False}
 count = 0

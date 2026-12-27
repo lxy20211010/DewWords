@@ -31,15 +31,18 @@ internal sealed class ContextIndex
         }
     }
 
-    private readonly Dictionary<string,List<Rule>> general=new(StringComparer.Ordinal);
+    private readonly Dictionary<int,List<Rule>> general=new();
     private readonly Dictionary<(string,ulong),List<Rule>> overrides=new();
 
-    internal ContextIndex(string path)
+    internal ContextIndex(string path,Func<string,bool>? isLoaded=null)
     {
         using var reader=new BinaryReader(File.OpenRead(path),new UTF8Encoding(false,true));
         if(reader.ReadUInt32()!=0x31435744)throw new InvalidDataException("Invalid DWC1 header");
         int count=reader.ReadInt32();
         if(count is <1 or >50000)throw new InvalidDataException("Invalid context record count");
+        // Most rules have a distinct dialogue key. Avoid growing and copying
+        // the largest table repeatedly while the first dialogue opens.
+        overrides.EnsureCapacity(count);
         string? Optional()=>reader.ReadString() is {Length:>0} value?value:null;
         string[] Choices()=>reader.ReadString().Split('|',StringSplitOptions.RemoveEmptyEntries);
         for(int i=0;i<count;i++){
@@ -50,8 +53,14 @@ internal sealed class ContextIndex
             if(rule.Target.Length==0||rule.Words>MaxWords||rule.Meaning.Length==0)
                 throw new InvalidDataException("Invalid expression");
             if(key.Length==0){
-                int space=rule.Target.IndexOf(' ');
-                Add(general,space<0?rule.Target:rule.Target[..space],rule);
+                // Resolve mod-specific name hints once, never while hovering a word.
+                if(rule.Before.Length==1&&rule.Before[0].StartsWith('@')){
+                    if(isLoaded?.Invoke(rule.Before[0][1..])!=true)continue;
+                    rule=rule with{Before=Array.Empty<string>()};
+                }
+                var target=rule.Target.AsSpan();
+                int space=target.IndexOf(' ');
+                Add(general,string.GetHashCode(space<0?target:target[..space]),rule);
             }else Add(overrides,(key,signature),rule);
         }
         if(reader.BaseStream.Position!=reader.BaseStream.Length)throw new InvalidDataException("Trailing context data");
@@ -64,7 +73,9 @@ internal sealed class ContextIndex
         list.Add(rule);
     }
 
-    internal List<Rule>? StartingWith(string word)=>general.GetValueOrDefault(word);
+    // Bucket by the first word without allocating a substring per token. Page.Match
+    // always checks the entire target, including when two words share a hash.
+    internal List<Rule>? StartingWith(int firstWordHash)=>general.GetValueOrDefault(firstWordHash);
 
     // FNV-1a on UTF-16 code units matches the offline builder. Do not fold case
     // or punctuation here: altered wording should fall back to the general rules.

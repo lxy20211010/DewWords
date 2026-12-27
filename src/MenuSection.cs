@@ -12,7 +12,7 @@ internal readonly record struct MenuSection(string? Title=null,bool Secondary=fa
 
     internal static IClickableMenu? VisiblePage(IClickableMenu? menu)
     {
-        if(menu is GameMenu {pages:{Count:>0}} game)menu=game.GetCurrentPage();
+        if(menu is GameMenu {pages:{Count:>0}} game&&(uint)game.currentTab<(uint)game.pages.Count)menu=game.GetCurrentPage();
         return menu is CollectionsPage {letterviewerSubMenu:{ } letter}?letter:menu;
     }
 

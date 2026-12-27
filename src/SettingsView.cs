@@ -26,8 +26,8 @@ internal sealed class SettingsView
     {
         this.art=art;
         speech=options.VoiceEnabled;
-        Volume=Math.Clamp(options.SpeechVolume,0,Voice.MaxVolume);
-        Rate=Math.Clamp(options.SpeechRate,-6,4);
+        Volume=Voice.ClampVolume(options.SpeechVolume);
+        Rate=Voice.ClampRate(options.SpeechRate);
         Pickups=options.PickupNames;
         LookupHint=options.LookupHint;
         Bindings=options.Bindings;
@@ -65,8 +65,8 @@ internal sealed class SettingsView
     }
     private void Adjust(int step)
     {
-        if(selected==0)Volume=Math.Clamp(Volume+5*step,0,Voice.MaxVolume);
-        else if(selected==1)Rate=Math.Clamp(Rate+step,-6,4);
+        if(selected==0)Volume=Voice.ClampVolume(Volume+5*step);
+        else if(selected==1)Rate=Voice.ClampRate(Rate+step);
         else if(selected==2)Pickups=step>0;
         else LookupHint=step>0;
         SaveFailed=false;
@@ -113,7 +113,7 @@ internal sealed class SettingsView
             string value=i==0?volumeLabel:rateLabel;
             art.Text(b,value,plus.X-(44*s+art.Length(value,s))/2,line,s);
             int start=x+22+68*s,total=minus.X-start-10*s;
-            int filled=i==0?total*Volume/Voice.MaxVolume:total*(Rate+6)/10;
+            int filled=i==0?total*Volume/Voice.MaxVolume:total*(Rate-Voice.MinRate)/(Voice.MaxRate-Voice.MinRate);
             Artwork.Bar(b,start,line+6*s,total,5*s,0xd68d42);
             Artwork.Bar(b,start,line+6*s,filled,5*s,0x577635);
         }

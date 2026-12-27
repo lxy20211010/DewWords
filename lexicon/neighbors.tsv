@@ -1,4 +1,99 @@
 # 左侧词 | 右侧词 | 匹配内容 | 词性 | 主释义 | 其他义 | 语感。列以 Tab 分隔，- 不限制，^ 页首，同行优先。
+# ^ 和 $ 同时使用，限定为阅读框内独立菜单字段。自动换行不切断字段。
+^	$	advanced	adj.	高级的	-	-
+^	$	apply	v.	应用，确认更改	-	-
+^	$	back	adv.	返回	-	-
+^	$	controls	n.	操作设置	-	-
+^	$	default	n.	默认值	-	-
+^	$	defaults	n.	默认设置	-	-
+^	$	disable	v.	禁用	-	-
+^	$	disabled	adj.	已禁用	-	-
+^	$	enable	v.	启用	-	-
+^	$	enabled	adj.	已启用	-	-
+^	$	exit	v.	退出	-	-
+^	$	hover	v.	悬停	-	-
+^	$	interface	n.	界面	-	-
+^	$	item	n.	物品，项目	-	-
+^	$	load	v.	读取，加载	-	-
+^	$	loaded	v.	已加载	-	-
+^	$	loading	v.	正在加载	-	-
+^	$	mode	n.	模式	-	-
+^	$	option	n.	选项	-	-
+^	$	options	n.	选项	-	-
+^	$	preferences	n.	偏好设置	-	-
+^	$	quit	v.	退出	-	-
+^	$	reset	v.	重置	-	-
+^	$	resume	v.	继续	-	-
+^	$	save	v.	保存，存档	-	-
+^	$	saves	n.	存档	-	-
+^	$	saved	v.	已保存	-	-
+^	$	saving	v.	正在保存	-	-
+^	$	scroll	v.	滚动	-	-
+^	$	setting	n.	设置	-	-
+^	$	slot	n.	栏位，槽位	-	-
+^	$	volume	n.	音量	-	-
+# Lookup Anything 等菜单中的独立字段
+^	$	knockback	n.	击退	-	-
+^	$	reach	n.	攻击范围，触及范围	-	-
+^	$	pitch	n.	音高	-	-
+^	$	health	n.	生命值，耐久度	-	-
+^	$	drops	n.	掉落物，产物	-	-
+^	$	love	n.	好感度，喜爱	-	-
+^	$	growth	n.	生长，成熟进度	-	-
+^	$	dating	v.	交往中	-	-
+^	$	engaged	adj.	已订婚	-	-
+^	$	aging	v.	陈酿中，老化中	-	-
+^	$	appearance	n.	外观	-	-
+^	$	pinned	adj.	已置顶，已固定	-	-
+^	$	player	n.	玩家	-	-
+^	$	custom	adj.	自定义	-	-
+^	$	tile	n.	图块	-	-
+^	$	population	n.	种群数量，人口	-	-
+^	$	complaints	n.	问题，不满	-	-
+^	$	construction	n.	建造，施工	-	-
+^	$	unlocked	adj.	已解锁	-	-
+^	$	plain	adj.	朴素的，无装饰的	-	-
+^	$	vault	n.	金库	-	-
+^	$	accuracy	n.	精准度	-	-
+^	$	solution	n.	解法，解决方案	-	-
+^	$	owned	adj.	已拥有	-	-
+^	$	friendship	n.	友谊，好感度	-	-
+^	$	contents	n.	内容，所含物品	-	-
+^	$	preference	n.	喜好，偏好	-	-
+^	$	achievement	n.	成就	-	-
+^	$	building	n.	建筑	-	-
+^	$	gifted today	phr.	今天是否已送礼	-	-
+^	$	gifted this week	phr.	本周送礼次数	-	-
+^	$	can romance	phr.	可发展恋爱关系	-	-
+^	$	neutral about this	phr.	对此反应一般	-	-
+^	$	produce ready	phr.	产物已就绪	-	-
+^	$	farm map	phr.	农场地图	-	-
+^	$	added by mod	phr.	由模组添加	-	-
+^	$	lookup anything	phr.	查询一切（模组名）	-	-
+^	$	id	n.	编号，标识符	-	-
+# @ 后跟模组 ID，只有启用该模组且首字母大写时才提示人名，保留常用义。
+@FlashShifter.StardewValleyExpandedCP	-	victor	name	维克多	胜利者	-
+@FlashShifter.StardewValleyExpandedCP	-	lance	name	兰斯	长矛	-
+@FlashShifter.StardewValleyExpandedCP	-	hank	name	汉克	一束，一圈	-
+@FlashShifter.StardewValleyExpandedCP	-	morris	name	莫里斯	莫里斯舞	-
+@FlashShifter.StardewValleyExpandedCP	-	claire	name	克莱儿	-	-
+@FlashShifter.StardewValleyExpandedCP	-	apples	name	苹果（精灵名）	苹果	-
+@FlashShifter.StardewValleyExpandedCP	-	peaches	name	桃子（精灵名）	桃子	-
+@FlashShifter.StardewValleyExpandedCP	-	dusty	name	达斯蒂（狗名）	满是灰尘的	-
+# 左右半边、坐标轴和角标按相邻词识别，避免把单字母全局当作生词。
+bush|boulder|barrel|meteorite	-	l	abbr.	左半边	-	-
+bush|boulder|barrel|meteorite	-	r	abbr.	右半边	-	-
+warp	-	x	n.	传送点横坐标	-	-
+warp	-	y	n.	传送点纵坐标	-	-
+-	coordinate	x	n.	横坐标	-	-
+-	coordinate	y	n.	纵坐标	-	-
+angle	-	b	n.	角B	-	-
+angle	-	c	n.	角C	-	-
+angle	-	z	n.	角Z	-	-
+circle	-	z	n.	圆Z	-	-
+# 对话里用 'n 或 n' 代替 and。保留其他场合的首字母和按键标识。
+-	appreciation|go	n	conj.	和，又	-	口语中的 and
+syrup	-	n	conj.	和	-	口语中的 and
 -	you|i|we|they|she|he|it	can	aux.	能不能，可以	-	-
 a|the|tin	-	can	n.	罐子	-	-
 the|a|our|my	-	well	n.	水井	-	-

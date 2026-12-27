@@ -1,0 +1,51 @@
+# Additional single words and reviewed phrases for English content packs.
+# The main Stardew lexicon takes precedence over every entry in this file.
+# Keep the existing senses when a larger font admits competing ECDICT entries.
+n.|guillotines=断头台，截断机 jolts=震摇，摇动
+adj.|mercenary=为钱而工作的，被雇的
+v.|winnow=扬谷，分出好坏
+v.|download=下载 downloads=下载 downloaded=已下载 downloading=正在下载 uninstall=卸载 uninstalling=正在卸载 toggled=已切换
+phr.|advanced~settings=高级设置 mod~settings=模组设置 default~settings=默认设置 reset~settings=重置设置 save~game=保存游戏 load~game=读取存档 load~order=加载顺序
+phr.|enable~mod=启用模组 disable~mod=禁用模组 hover~over=将鼠标悬停在 item~list=物品列表 music~volume=音乐音量 sound~effects=音效
+n.|lookup=查询，查找 lookups=查询，查找 mod=游戏模组 mods=游戏模组 overlay=叠加层，覆盖层 overlays=叠加层，覆盖层 whitelist=白名单 blacklist=黑名单
+n.|hotkey=快捷键 hotkeys=快捷键 keybind=按键绑定 keybinds=按键绑定 keybinding=按键绑定 keybindings=按键绑定 keymap=按键映射 hotbar=快捷栏 quickbar=快捷栏
+n.|dropdown=下拉菜单 checkbox=复选框 checkboxes=复选框 slider=滑块 sliders=滑块 tooltips=提示框 opacity=不透明度 inset=内嵌，插图 highlighter=高亮工具
+n.|changelog=更新日志 config=配置，设置 configs=配置信息 fallback=备用方案 uninstaller=卸载程序 launcher=启动器 modpack=模组包 modpacks=模组包 content-pack=内容包
+n.|startup=启动 compatibility=兼容性 connectivity=连接状态 workaround=变通办法 redirection=重定向，转向 pixels=像素 milliseconds=毫秒 tilesheet=图块集
+n.|connectors=连接器 screenshots=屏幕截图 savegame=游戏存档 modifier=修饰符，调整项 modifiers=修饰符，调整项 cooldowns=冷却时间
+abbr.|xp=经验值 min=最小值，分钟 pts=点数，分数 npcs=非玩家角色 uis=用户界面
+v.|configure=配置，设置 debug=调试，排错 reload=重新加载 resets=重置 overwrite=覆盖，改写 uninstalled=已卸载 scrolling=滚动 held=按住，拿着
+adv.|remotely=远程地，遥远地 globally=全局地，全球地
+adj.|in-game=游戏内的 full-screen=全屏的 clickable=可点击的 comma-delimited=用逗号分隔的 custom-machine=自定义机器的 single-player=单人游戏的 singleplayer=单人游戏的
+adj.|uncaught=未捕获的 unowned=无主的 unrevealed=尚未揭晓的 sundry=各式各样的 northmost=最北端的 stored=已储存的 matched=匹配的，相配的
+adj.|throwable=可投掷的 unbreakable=不会损坏的 stackable=可堆叠的 unstackable=不可堆叠的 unstacked=未堆叠的 toggleable=可以开关的
+adj.|craftable=可制作的 uncraftable=不可制作的 interactable=可互动的 unlockable=可解锁的 pickable=可采摘的 collectable=可收集的
+n.|craftables=可制作的物品 interactables=可互动的对象 unlockables=可解锁的内容 consumable=消耗品 consumables=消耗品 collectibles=收藏品
+n.|sorter=分类机 sorters=分类机 sorting=分类，排序 conveyor=传送带 conveyors=传送带 locator=定位器 pathfinding=寻路
+poss.|chest's=箱子的
+
+# Common menu prompts and controller hints.
+phr.|press~a~key=按一个键 press~any~key=按任意键 press~and~hold=按住不放 hold~down=按住 click~on=点击
+phr.|left~click=左键点击 right~click=右键点击 double~click=双击 mouse~wheel=鼠标滚轮 scroll~wheel=滚轮 drag~and~drop=拖放
+phr.|drop~down=下拉，下降 drop~down~menu=下拉菜单 hot~key=快捷键 hot~keys=快捷键 key~binding=按键绑定 key~bindings=按键绑定
+phr.|search~bar=搜索栏 search~box=搜索框 text~box=文本框 scroll~bar=滚动条 status~bar=状态栏
+phr.|save~changes=保存更改 discard~changes=放弃更改 save~file=存档文件，保存文件 default~value=默认值 restore~defaults=恢复默认设置 reset~to~default=恢复默认值
+phr.|input~slot=输入槽 output~slot=输出槽 inventory~slot=背包栏位 inventory~slots=背包栏位 out~of~range=超出范围 within~range=在范围内
+phr.|collapse~all=全部折叠 expand~all=全部展开 toggle~key=切换键 split~stack=拆分堆叠 full~screen=全屏 windowed~mode=窗口模式
+
+# Farming, crafting, relationships, exploration and fantasy.
+n.|autofeed=自动喂食 edibility=可食用性 enrichers=施肥器 apiary=养蜂场 apiaries=养蜂场 beekeeper=养蜂人 vineyard=葡萄园 vineyards=葡萄园
+n.|harvester=收割机，收割者 harvesters=收割机，收割者 composters=堆肥箱 fertiliser=肥料 seeder=播种机 seedlings=幼苗 forageables=可采集物
+n.|aquaculture=水产养殖 fishpond=鱼塘 fishponds=鱼塘 crabpot=蟹笼 crabpots=蟹笼 pickaxes=镐 watering-can=洒水壶 watering-cans=洒水壶
+n.|tillage=耕作，耕地 haystack=干草堆 haystacks=干草堆 corral=畜栏 paddock=围场，牧场 alpaca=羊驼 alpacas=羊驼 llama=美洲驼 llamas=美洲驼
+n.|earthworm=蚯蚓 earthworms=蚯蚓 stablehand=马夫 steed=坐骑，战马 treehouse=树屋 lair=巢穴，藏身处 sawmill=锯木厂 windmill=风车
+n.|artisanry=手工艺 ingot=金属锭 ingots=金属锭 platinum=白金 snowdrop=雪花莲
+n.|wintertime=冬季 summertime=夏季 midsummer=仲夏 midwinter=隆冬 gifting=赠送礼物 townfolk=镇民 townie=城镇居民
+adj.|farmable=可耕种的 tillable=可耕种的 autumnal=秋天的 courtable=可追求的 dateable=可约会的 datable=可确定年代的，可约会的 marriageable=可结婚的
+v.|petted=抚摸了 experimenting=尝试，做实验 kissed=亲吻了 killed=击杀了 knead=揉，揉面
+n.|questline=任务线 sidequest=支线任务 sidequests=支线任务 minigame=小游戏 cutscene=过场动画 cutscenes=过场动画 heart-event=好感度事件 hardmode=困难模式
+n.|alchemy=炼金术 alchemist=炼金术士 alchemists=炼金术士 necromancy=通灵术，死灵法术 mage=法师 mages=法师 mana=魔力，法力 potion=药水，药剂 potions=药水，药剂
+n.|wand=魔杖，指挥棒 wands=魔杖，指挥棒 werewolf=狼人 merfolk=人鱼族 fairyland=仙境 treasure-chest=宝箱 underworld=地下世界，冥界 gremlin=捣蛋的小妖精 fae=仙灵 lore=传说，背景知识
+n.|melee=近战，混战 teleporter=传送装置 sprite=精灵，图像 chasm=深渊，裂谷 wasteland=荒地，废土
+adj.|runic=符文的
+v.|teleport=传送，瞬间移动 teleports=传送，瞬间移动 teleported=传送了 teleporting=正在传送 despawn=消失，移除 respawn=重生，重新出现

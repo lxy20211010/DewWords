@@ -51,7 +51,7 @@ internal sealed class BindingsView
     {
         int w=Math.Clamp(width-16,294,640),h=Math.Clamp(height-8,192,500);
         int x=(width-w)/2,y=(height-h)/2;
-        scale=w>=536&&h>=380?2:1;
+        scale=w>=536&&h>=388?2:1;
         Bounds=new(x,y,w,h);
         int rows=keys.Length+3;
         stride=Math.Max(16*scale,(h-36)/rows);

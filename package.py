@@ -65,14 +65,15 @@ def check_paths(names):
         seen.add(key)
 
 
-shared = ["manifest.json","说明.txt","assets/lex.bin","assets/ipa.bin","assets/context.bin","assets/type.bin","assets/gramophone.png","assets/manual.png"]
+shared = ["manifest.json","说明.txt","assets/lex.bin","assets/extra.bin","assets/ipa.bin","assets/context.bin","assets/type.bin","assets/gramophone.png","assets/manual.png"]
+shared.append("assets/sve.tsv")
 shared.extend("licenses/" + p.name for p in sorted((src/"licenses").glob("*.txt")))
 tools = ["README.md","AGENTS.md","开发与验证.md","scan.cs","lexscan.cs","glyphs.cs","validate.cs",
          "preview.cjs","preview-template.html","check_html.cjs","package.py","bench/upgrade_test.py"]
 tools.extend("bench/" + p.name for p in sorted((project/"bench").glob("*.cs")))
 tools.extend([".gitignore","design/gramophone/gramophone.psd","design/gramophone/gramophone.png"])
 tools.extend("docs/" + name for name in ("guide.md","release.md","controls.pdf","lookup.png","record.png","manual.png","settings.png","bindings.png","hints.png"))
-tools.extend("lexicon/" + p for p in ("build.py","pronunciation.py","ipa.tsv","export.ps1","coverage.tsv","dialogue.tsv","evidence.tsv",
+tools.extend("lexicon/" + p for p in ("build.py","pronunciation.py","word_index.py","extension.py","extra-words.txt","mod-words.txt","ipa.tsv","export.ps1","coverage.tsv","dialogue.tsv","evidence.tsv",
                                      "phrases.tsv","neighbors.tsv","words.txt"))
 source = shared + sorted(p.name for p in src.glob("*.cs")) + [
     "DewWords.csproj","core.txt","extra-glyphs.txt","ipa-glyphs.txt","han-glyphs.txt","prepare.py"]
@@ -99,10 +100,10 @@ def build(dll, public):
             prefix = f"DewWords-{version}/"
             files = {name:project/name for name in tools}
             files.update({"src/"+name:src/name for name in source})
-        if any(path.name.lower() in ("config.json", "settings.json") or path.name.lower().startswith("record-")
+        if any(path.name.lower() in ("config.json", "settings.json") or path.name.lower().startswith(("record-", "favorites-"))
                for path in files.values()):
             raise ValueError("Player data must never be distributed.")
-        if mode == "Mod" and len(files) != 15:
+        if mode == "Mod" and len(files) != len(shared)+1:
             raise ValueError("Unexpected mod file count.")
         if mode == "源码" and any(k.lower().endswith((".dll",".exe",".wav")) for k in files):
             raise ValueError("Unexpected binary in source archive.")

@@ -44,7 +44,14 @@ public sealed class ModEntry: Mod,IHudBlit
     private readonly MenuTranslation translation=new();
     private readonly Pickups pickups=new();
     private Gramophone gramophone=null!;
+    private Favorites? favorites;
+    // Load only on an input edge, never from CreateReader (called while rendering).
+    internal Favorites? Favorites=>gramophone?.Today==null||Context.IsSplitScreen?null:
+        favorites??=new Favorites(Helper.Data,Game1.uniqueIDForThisGame,Game1.player.UniqueMultiplayerID,
+            message=>Monitor.Log(message,LogLevel.Warn));
     private TranslationPanel? caption;
+    private FavoriteButton? wordStar;
+    private int starIndex;
     private Board? board;
     private float opacity=1;
     private bool pickupFault;
@@ -76,7 +83,7 @@ public sealed class ModEntry: Mod,IHudBlit
         helper.Events.Display.RenderedActiveMenu+=Paint;
         helper.Events.Display.RenderedHud+=PaintHud;
         helper.Events.Content.AssetsInvalidated+=(_,_)=>{pickups.ClearLabels();translation.Clear();caption=null;};
-        helper.Events.GameLoop.SaveLoaded+=(_,_)=>Prepare(false);
+        helper.Events.GameLoop.SaveLoaded+=(_,_)=>{Prepare(false);StartTranslations();};
         helper.Events.GameLoop.DayStarted+=(_,_)=>{
             if(enabled&&config.GramophoneEnabled)gramophone.StartDay();
         };
@@ -90,9 +97,9 @@ public sealed class ModEntry: Mod,IHudBlit
             menus.Cancel();preview=false;Clear();
             if(e.NewMenu!=null)SetControls(StudyControls.ForMenu(config,e.NewMenu));
             if(English&&e.NewMenu is DialogueBox or Billboard)Prepare(true);
-            else if(art==null&&config.LookupHint&&Context.IsWorldReady&&English)Prepare(false);
+            else if(art==null&&Context.IsWorldReady&&ProbeMenus)Prepare(false);
         };
-        helper.Events.GameLoop.ReturnedToTitle+=(_,_)=>{menus.Cancel();preview=false;Clear();ReleaseSheet();};
+        helper.Events.GameLoop.ReturnedToTitle+=(_,_)=>{menus.Cancel();preview=false;Clear();ReleaseSheet();translation.Mods.Clear();favorites=null;};
         Monitor.Log($"DewWords {ModManifest.Version} | {keyHint}/{padHint} lookup, {config.PreviewKey} preview, {config.ToggleKey} on/off, controller {config.ControllerEnabled}",LogLevel.Info);
     }
 
@@ -149,8 +156,8 @@ public sealed class ModEntry: Mod,IHudBlit
         var old=(config.SpeechVolume,config.SpeechRate,config.PickupNames,config.LookupHint,config.Bindings);
         bool pending=config.PendingBindingHint;
         config.PendingBindingHint=false;
-        config.SpeechVolume=Math.Clamp(volume,0,Voice.MaxVolume);
-        config.SpeechRate=Math.Clamp(rate,-6,4);
+        config.SpeechVolume=Voice.ClampVolume(volume);
+        config.SpeechRate=Voice.ClampRate(rate);
         config.PickupNames=names;
         config.LookupHint=hint;
         config.Bindings=bindings;
@@ -168,36 +175,44 @@ public sealed class ModEntry: Mod,IHudBlit
     {
         var today=Today;
         Clear();
-        return new ReadingMenu(this,art!,lex!,voice,config with{Bindings=Controls},translation,today,capture,fromPad);
+        return new ReadingMenu(this,art!,lex!,voice,config with{Bindings=Controls},translation,today,capture,fromPad,favorites);
     }
     private void Clear()
     {
         gramophone?.Today?.NewPage();
         if(page!=null)voice.Stop();
         selection.Set(-1);panelForPad=controller=false;
-        owner=null;token=null;page=null;demo=null;board=null;caption=null;active=-1;mx=int.MinValue;
+        owner=null;token=null;page=null;demo=null;board=null;caption=null;wordStar=null;active=-1;mx=int.MinValue;
     }
     private void ReleaseSheet()
     {
         sheet?.Dispose();sheet=null;art=null;lex=null;
+        translation.Font=null;
         translation.Clear();pickups.Clear();
+    }
+    private void StartTranslations()
+    {
+        if(!enabled||broken||Context.IsSplitScreen||!Context.IsWorldReady||!config.ReadModTranslations||!(English||ChineseLookup))return;
+        try{translation.Mods.Start(Helper,ModManifest.UniqueID);}
+        catch(Exception ex){Monitor.Log("Local mod translations unavailable. "+ex.Message,LogLevel.Warn);}
     }
     // Resource I/O belongs to menu/activation events, never to either draw callback.
     private void Prepare(bool dictionary,bool record=false)
     {
         if(!enabled||broken||Context.IsSplitScreen)return;
         bool hud=config.PickupNames&&Context.IsWorldReady&&English&&!pickupFault;
-        if(!dictionary&&!hud&&!record&&!(config.LookupHint&&Context.IsWorldReady&&English))return;
+        if(!dictionary&&!hud&&!record&&!(Context.IsWorldReady&&ProbeMenus))return;
         try{
             var device=Game1.graphics.GraphicsDevice;
             if(sheet==null||sheet.IsDisposed||sheet.GraphicsDevice!=device){
                 ReleaseSheet();
                 art=new Artwork(Path.Combine(Helper.DirectoryPath,"assets","type.bin"),out var pixels);
+                translation.Font=art;
                 sheet=new Texture2D(device,Artwork.Width,art.Height,false,SurfaceFormat.Color);
                 sheet.SetData(pixels);
             }
             if(dictionary)lex??=new Lexicon(Path.Combine(Helper.DirectoryPath,"assets","lex.bin"),
-                message=>Monitor.Log(message,LogLevel.Warn));
+                message=>Monitor.Log(message,LogLevel.Warn),Helper.ModRegistry.IsLoaded);
         }catch(Exception ex){
             broken=true;
             Clear();ReleaseSheet();
@@ -213,7 +228,9 @@ public sealed class ModEntry: Mod,IHudBlit
         }
     }
     private bool Ready(SpriteBatch target)=>sheet!=null&&!sheet.IsDisposed&&sheet.GraphicsDevice==target.GraphicsDevice;
-    internal bool CanHint(SpriteBatch target)=>enabled&&config.LookupHint&&!broken&&English&&!Context.IsSplitScreen&&Ready(target);
+    private bool ProbeMenus=>English&&config.LookupHint||ChineseLookup;
+    internal bool CanProbe(SpriteBatch target)=>enabled&&!broken&&ProbeMenus&&!Context.IsSplitScreen&&Ready(target);
+    internal bool CanHint(SpriteBatch target)=>config.LookupHint&&CanProbe(target);
     internal Area DrawHint(SpriteBatch target)=>
         art!.Hint(Canvas(target),Game1.uiViewport.Width,Game1.uiViewport.Height,
             config.ControllerEnabled&&Game1.options.gamepadControls?padHint:keyHint);
@@ -232,6 +249,7 @@ public sealed class ModEntry: Mod,IHudBlit
         }finally{opacity=1;}
     }
     private static bool English=>LocalizedContentManager.CurrentLanguageCode==LocalizedContentManager.LanguageCode.en;
+    internal bool ChineseLookup=>config.EnglishInChinese&&LocalizedContentManager.CurrentLanguageCode==LocalizedContentManager.LanguageCode.zh;
     internal IBlit Canvas(SpriteBatch target){batch=target;return this;}
     private void HandleRecord(ButtonPressedEventArgs e)
     {
@@ -270,14 +288,12 @@ public sealed class ModEntry: Mod,IHudBlit
     private void Pressed(object? sender,ButtonPressedEventArgs e)
     {
         var input=Helper.Input;
-        if(broken||Context.IsSplitScreen||!Game1.game1.IsActiveNoOverlay||Game1.IsChatting||
-            Game1.textEntry!=null||Game1.activeClickableMenu is GameMenu&&GameMenu.forcePreventClose||
-            Game1.keyboardDispatcher?.Subscriber is TextBox {Selected:true}||input.IsSuppressed(e.Button))return;
+        if(broken||Context.IsSplitScreen||!StudyControls.AcceptsInput(Game1.activeClickableMenu)||input.IsSuppressed(e.Button))return;
         // Leave system shortcuts such as Cmd+Q alone, including while rebinding.
         if(CommandHeld&&!StudyControls.Pad(e.Button))return;
         if(Game1.activeClickableMenu is RecordMenu album){
             if(album.GetChildMenu()!=null)return;
-            if(album.Capturing||RecordMenu.LocalKey(e.Button)||e.Button==config.ReadKey&&e.Button.TryGetKeyboard(out _)
+            if(album.Capturing||RecordMenu.LocalKey(e.Button)||album.FavoriteKey(e.Button)||e.Button==config.ReadKey&&e.Button.TryGetKeyboard(out _)
                 ||config.ControllerEnabled&&RecordMenu.Handles(e.Button)){
                 Helper.Input.Suppress(e.Button);
                 album.Command(e.Button,input);
@@ -296,9 +312,11 @@ public sealed class ModEntry: Mod,IHudBlit
                 MenuLookup.Active?.exitThisMenu(false);
                 if(Game1.activeClickableMenu is RecordMenu menu)menu.exitThisMenu();
                 ReleaseSheet();
+                translation.Mods.Clear();
             }else{
                 if(config.GramophoneEnabled&&Context.IsWorldReady)gramophone.StartDay();
                 Prepare(Game1.activeClickableMenu is DialogueBox or Billboard);
+                StartTranslations();
             }
             string msg=enabled?"DewWords ON":"DewWords OFF";
             if(Context.IsWorldReady) Game1.showGlobalMessage(msg);
@@ -315,9 +333,12 @@ public sealed class ModEntry: Mod,IHudBlit
             return;
         }
         if(Game1.activeClickableMenu!=null&&page!=null&&NativeInput(e.Button,page,input))return;
-        if(Game1.activeClickableMenu!=null&&English&&!preview&&menus.TryOpen(e.Button)){
+        if(Game1.activeClickableMenu!=null&&(English||ChineseLookup)&&!preview&&menus.TryOpen(e.Button)){
             Prepare(true);
-            if(!broken&&lex!=null)SuppressMenuButton(input,e.Button);
+            if(!broken&&lex!=null){
+                _=Favorites;
+                SuppressMenuButton(input,e.Button);
+            }
             else menus.Cancel();
             return;
         }
@@ -340,14 +361,17 @@ public sealed class ModEntry: Mod,IHudBlit
     }
     private bool Male=>UseMaleVoice(owner?.characterDialogue?.speaker?.Gender);
     private ListeningDay? Today=>preview||Practice?null:gramophone.Today;
-    private void Speak(Page current,int index,bool slow)
+    private void Speak(Page current,StudyAction action)
     {
+        if(!config.VoiceEnabled)return;
+        int index=selection.SpeechIndex(action,active);
         bool male=Male;
-        string text=index<0?current.VoiceText:current.Lookup(index).Head;
-        try{voice.Say(text,slow,male);}
+        var word=index<0?default:current.Lookup(index);
+        string text=index<0?current.VoiceText:word.Head;
+        try{voice.Say(text,action==StudyAction.Slow,male);}
         catch(Exception ex){Monitor.Log("Speech unavailable: "+ex.Message,LogLevel.Warn);}
         if(Today is not ListeningDay day)return;
-        if(index>=0)day.Word(current.Lookup(index),male);
+        if(index>=0)day.Word(word,male);
         else{
             string? line=Translation.CurrentLine(owner?.characterDialogue);
             day.Line(text,line!=null&&line.Trim()==text.Trim()?translation.Resolve(line,owner):null,male);
@@ -355,6 +379,27 @@ public sealed class ModEntry: Mod,IHudBlit
     }
     internal static bool UseMaleVoice(Gender? gender)=>gender==Gender.Male;
     private bool Practice=>demo!=null||owner?.characterDialogue==null&&token==Sample.Practice;
+    private string? Speaker=>owner?.characterDialogue?.speaker?.Name;
+    private string FavoriteKey(bool pad)=>StudyControls.Label(Controls,pad,StudyAction.Favorite);
+    private FavoriteButton? WordStar(int index,Entry entry)
+    {
+        if(wordStar!=null&&starIndex==index)return wordStar;
+        starIndex=index;
+        return wordStar=Today is { } day?FavoriteButton.Word(favorites,day.Day,entry,Male,Speaker):null;
+    }
+    private (string English,string? Chinese) SelectedSentence(string? chinese)
+    {
+        string visible=page!.Text;
+        int position=page.Marks[selection.Index].Start;
+        string? line=Translation.CurrentLine(owner?.characterDialogue);
+        if(line==null||visible==line)return FavoriteSentence.Select(visible,position,chinese);
+        // A long speech can span several boxes. Only pair the full translation if
+        // the visible fragment has an unambiguous position in the original line.
+        int start=line.IndexOf(visible,StringComparison.Ordinal);
+        return start>=0&&start==line.LastIndexOf(visible,StringComparison.Ordinal)
+            ?FavoriteSentence.Select(line,start+position,chinese)
+            :FavoriteSentence.Select(visible,position,null);
+    }
     private void ShowTranslation(bool fromPad)
     {
         if(caption!=null){
@@ -362,11 +407,16 @@ public sealed class ModEntry: Mod,IHudBlit
             return;
         }
         string line=Translation.CurrentLine(owner?.characterDialogue)??page!.Text;
-        string? text=Practice?TranslationPanel.Example:board?.Translate()??translation.Resolve(line,owner);
+        bool fromMod=false;
+        string? text=Practice?TranslationPanel.Example:board?.Translate()??translation.Resolve(line,owner,out fromMod);
         Today?.Line(line,text,Male);
+        FavoriteButton? star=null;
+        if(selection.Active&&favorites!=null&&Today is { } day)
+            star=FavoriteButton.Sentence(favorites,day.Day,SelectedSentence(text),Male,Speaker);
         if(text!=null)text=MenuTranslation.MatchLayout(line,text);
         else text=MenuTranslation.Gloss(page!);
-        caption=new TranslationPanel(art!,text,sw,sh,dialogueTop,fromPad,StudyControls.Label(Controls,fromPad,StudyAction.Translate),showWordHint:selection.Active);
+        caption=new TranslationPanel(art!,text,sw,sh,dialogueTop,fromPad,StudyControls.Label(Controls,fromPad,StudyAction.Translate),
+            selection.Active,star,FavoriteKey(fromPad),fromMod);
     }
     internal static bool PlainDialogue(IClickableMenu? m,DialogueBox? box)=>
         box!=null&&m==box&&box.GetType()==typeof(DialogueBox)&&!box.isQuestion&&
@@ -384,8 +434,9 @@ public sealed class ModEntry: Mod,IHudBlit
     private bool NativeInput(SButton button,Page current,IInputHelper input)
     {
         bool locked=selection.Active;
-        bool sign=menus.Clicked(button);
-        var action=sign?StudyAction.Toggle:StudyControls.Resolve(button,config,input,Controls);
+        bool sign=!locked&&menus.Clicked(button);
+        var action=sign?StudyAction.Toggle:StudyControls.Resolve(button,config,input,Controls,passive:!locked);
+        var star=caption!=null?caption.Favorite:wordStar;
         if(!locked){
             // Passive hover never takes over the game's clicks, tool buttons or movement.
             if(action==StudyAction.Toggle){
@@ -396,6 +447,16 @@ public sealed class ModEntry: Mod,IHudBlit
             }
         }
         if(!Eligible())return false;
+        if(locked&&StudyControls.Mouse(button)){
+            var mouse=Game1.getMousePosition(true);
+            if(button==SButton.MouseLeft&&star?.Bounds.Hit(mouse.X,mouse.Y)==true)
+                action=StudyAction.Favorite;
+            else if(action==StudyAction.Word||action==StudyAction.Favorite&&caption==null){
+                int hit=current.Hit(mouse.X,mouse.Y,seen);
+                if(hit<0)action=StudyAction.Block;
+                else{selection.Set(hit);caption=null;}
+            }
+        }
         if(locked&&action==StudyAction.None&&(Bound(button,Game1.options.actionButton)||
             Bound(button,Game1.options.menuButton)||Bound(button,Game1.options.useToolButton)))action=StudyAction.Block;
         if(action==StudyAction.None)return false;
@@ -405,6 +466,8 @@ public sealed class ModEntry: Mod,IHudBlit
         if(action is StudyAction.Back or StudyAction.Toggle){
             if(action==StudyAction.Back&&caption!=null){caption=null;return true;}
             selection.Set(locked?-1:current.Visible(active,seen)?active:0);
+            if(!locked&&Today!=null)_=Favorites;
+            wordStar=null;
             controller=pad;
             active=-1;
             var cursor=Game1.getMousePosition(true);
@@ -414,23 +477,15 @@ public sealed class ModEntry: Mod,IHudBlit
             return true;
         }
         if(action==StudyAction.Block)return true;
-        if(locked&&StudyControls.Mouse(button)&&action==StudyAction.Word){
-            var mouse=Game1.getMousePosition(true);
-            int hit=current.Hit(mouse.X,mouse.Y,seen);
-            if(hit<0)return true;
-            selection.Set(hit);
-            caption=null;
-        }
-        if(controller!=pad)caption?.SetInput(art!,pad,StudyControls.Label(Controls,pad,StudyAction.Translate),showWordHint:locked);
+        if(controller!=pad)caption?.SetInput(art!,pad,StudyControls.Label(Controls,pad,StudyAction.Translate),locked,FavoriteKey(pad));
         controller=pad;
-        if(action==StudyAction.Translate)ShowTranslation(pad);
-        else if(action is StudyAction.Word or StudyAction.Page or StudyAction.Slow){
-            if(!config.VoiceEnabled)return true;
-            int index=locked?selection.Index:active;
-            bool full=action==StudyAction.Page||index<0||action==StudyAction.Slow&&selection.RepeatPage;
-            selection.RepeatPage=full;
-            Speak(current,full?-1:index,action==StudyAction.Slow);
-        }else if(selection.Move(action,current,seen)){
+        if(action==StudyAction.Favorite&&locked){
+            if(caption!=null)caption.Favorite?.Toggle();
+            else if(favorites!=null)
+                WordStar(selection.Index,current.Lookup(selection.Index))?.Toggle(SelectedSentence(null).English);
+        }else if(action==StudyAction.Translate)ShowTranslation(pad);
+        else if(action is StudyAction.Word or StudyAction.Page or StudyAction.Slow)Speak(current,action);
+        else if(selection.Move(action,current,seen)){
             caption=null;
             Today?.Focus(selection.Index,Environment.TickCount64);
         }
@@ -529,7 +584,7 @@ public sealed class ModEntry: Mod,IHudBlit
                     selected=page.Hit(mx,my,visible);
                     if(test&&selected<0)selected=demo!.DefaultIndex;
                     if(moved&&selected!=active&&caption==null){
-                        selection.RepeatPage=false;
+                        selection.Set(-1);
                         Today?.Focus(selected,Environment.TickCount64);
                     }
                 }
@@ -541,19 +596,24 @@ public sealed class ModEntry: Mod,IHudBlit
             }
             if(selected!=active||panelForPad!=usingPad){
                 active=selected;panelForPad=usingPad;
-                if(active>=0)panel=art!.Place(page.Lookup(active),page.Anchor(locked?selection.Focus:active),w,h,dialogueTop,
-                    usingPad?padKey:locked?key:config.VoiceEnabled?config.ReadKey.ToString():"",
-                    usingPad,locked&&!usingPad?keyGuide:null,Controls);
+                if(!locked)wordStar=null;
+                if(active>=0){
+                    var entry=page.Lookup(active);
+                    if(locked)WordStar(active,entry);
+                    panel=art!.Place(entry,page.Anchor(locked?selection.Focus:active),w,h,dialogueTop,
+                        usingPad?padKey:locked?key:config.VoiceEnabled?config.ReadKey.ToString():"",
+                        usingPad,locked&&!usingPad?keyGuide:null,Controls,wordStar,wordStar==null?"":FavoriteKey(usingPad));
+                }
             }
             if(config.LookupHint&&caption==null&&!locked&&(active<0||test&&panel.Y>80)&&page.Visible(0,visible)&&
                 (test||daily||PlainDialogue(menu,box))&&!Game1.IsChatting&&Game1.game1.IsActiveNoOverlay&&!Game1.game1.takingMapScreenshot)
                 menus.ShowSign(batch);
-            if(caption!=null)caption.Draw(this,art!);
-            else if(active>=0){
+            if(active>=0&&(caption==null||caption.Favorite!=null)){
                 Entry item=page.Lookup(active);
                 for(int n=active;n<=item.Last;n++)Artwork.Underline(this,page.Marks[n].Box);
-                art!.Bubble(this,item,panel);
+                if(caption==null)art!.Bubble(this,item,panel,wordStar);
             }
+            caption?.Draw(this,art!);
             string? problem=voice.TakeError();
             if(problem!=null){
                 Monitor.Log("Voice: "+problem,LogLevel.Warn);

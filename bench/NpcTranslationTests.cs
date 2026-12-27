@@ -145,6 +145,14 @@ internal static class NpcTranslationTests
             Speaker("Jas");
         }
 
+        // The selected answer's key is gone. Several branches can share the same reply.
+        const string repeated="$y 'Ready?_A_Later._B_Ready now._C_Ready now._D_Tomorrow.'";
+        const string agreed="$y '准备好了吗？_甲_等会儿。_乙_准备好了。_丙_准备好了。_丁_明天。'";
+        Line("Ready now.");
+        Require(MenuTranslation.QuickText(repeated,agreed,"Ready now.",box)=="准备好了。","matching duplicate replies");
+        Require(MenuTranslation.QuickText(repeated,agreed.Replace("丙_准备好了","丙_现在出发"),"Ready now.",box)==null,
+            "conflicting duplicate replies");
+
         const string asset="Characters/Dialogue/Abigail";
         pair=new OfficialText(asset);
         box.isQuestion=true;
@@ -160,6 +168,8 @@ internal static class NpcTranslationTests
                 Require(translator.Resolve(en[i],box)==zh[i].Trim(),"answer "+id);
                 box.responses=new[]{new Response("not-this-option",en[i])};
                 Require(translator.Resolve(en[i],box)==null,"wrong response key");
+                box.responses=new[]{new Response("not-this-option",en[i]),new Response(response,en[i])};
+                Require(translator.Resolve(en[i],box)==null,"first visible key for duplicate choices");
                 box.responses=Array.Empty<Response>();
                 Require(translator.Resolve(en[i],box)==null,"hidden option");
                 responses++;

@@ -44,8 +44,8 @@ sealed partial class Check
                     CheckThat(a.Hit(button.X,button.Y)&&a.Hit(button.X+button.W-1,button.Y+button.H-1),"button bounds");
                 foreach(bool pad in new[]{true,false}){
                     book.Turn(-1,pad);
-                    CheckThat(book.Page==6&&book.Pad==pad,"previous page wraps, correct device");
-                    for(int page=0;page<7;page++){
+                    CheckThat(book.Page==7&&book.Pad==pad,"previous page wraps, correct device");
+                    for(int page=0;page<8;page++){
                         book.Turn(1,pad);
                         CheckThat(book.Page==page&&book.Pad==pad,"manual navigation");
                         pic.Cmd.Clear();book.Draw(pic);
@@ -88,6 +88,8 @@ sealed partial class Check
                         if(page==5)CheckThat(shown.Contains(pad?"LB/RB翻页":"滚轮翻页"),"manual page shortcuts");
                         if(page==6)CheckThat(shown.Contains((pad?"X":"O")+"设置里改键")
                             &&shown.Contains("恢复默认按两次"+(pad?"A":"Enter")),"bindings and restore");
+                        if(page==7)CheckThat(shown.Contains(Key(StudyAction.Favorite)+"翻译时收藏句")
+                            &&shown.Contains((pad?"L3":"Z")+"撤销上次取消"),"favorite keys");
                         if(options.VoiceEnabled&&(w==1280||w==604))
                             File.WriteAllText($"art/book-{w}-{pad}-{page}-{options.VoiceEnabled}.json",
                                 JsonSerializer.Serialize(new{book.Bounds,book.Source.X,book.Source.Y,book.Source.Width,book.Source.Height,pic.Cmd}));

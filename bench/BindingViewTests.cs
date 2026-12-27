@@ -57,10 +57,10 @@ sealed partial class Check
                 if(cap!=null)CheckThat(hint[4]+hint[6]<=cap[4],"fallback hint overlaps button");
             }
         }
-        draft.Bindings=triggerKeys.With(true,triggerKeys.Gamepad.Bind(StudyAction.Slow,SButton.ControllerA));
+        draft.Bindings=triggerKeys.With(true,triggerKeys.Gamepad.Bind(StudyAction.Slow,SButton.LeftStick));
         view=new BindingsView(art,draft,options,true,1280,720);
         string available=Draw(true);
-        CheckThat(available.Contains("查词开关冲突时用R3LT")&&available.Contains("慢读A")&&available.Split("冲突时").Length==2,
+        CheckThat(available.Contains("查词开关冲突时用R3LT")&&available.Contains("慢读L3")&&available.Contains("收藏词句A")&&available.Split("冲突时").Length==2,
             "no fake second change when R3 is unbound");
         draft.Bindings=triggerKeys;
         view=new BindingsView(art,draft,options,true,1280,720);
